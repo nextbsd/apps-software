@@ -27,7 +27,7 @@
    Colloquy and Quassel (nextbsd/nextbsd#743, #744). Any not in the
    catalog are skipped. */
 #define SWHeroApps @"browser", @"server", @"colloquy", @"quassel"
-#define SWNewApps @"markdownviewer", @"world-clock", @"the-unarchiver", \
+#define SWNewApps @"quassel", @"world-clock", @"the-unarchiver", \
   @"scoremaker", @"server", @"stickies", @"colloquy", @"whisper", \
   @"flexisheet", @"laternamagica", @"talksoup", @"gomoku"
 #define SWFeaturedCount 7
