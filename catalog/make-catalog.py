@@ -94,7 +94,8 @@ def left_out(app, icons):
 def origin(repo):
     if repo.startswith("nu-gap/"):
         return "nu-gap"
-    if repo.startswith("nextbsd/"):
+    if repo.startswith("nextbsd/") or repo.startswith("pkgdemon/"):
+        # pkgdemon is NextBSD's author: those apps are NextBSD's own too.
         return "NextBSD"
     return "Gershwin"
 

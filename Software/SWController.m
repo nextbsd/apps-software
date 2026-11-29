@@ -23,10 +23,12 @@
 /* Where new apps go unless the Install pop-up says otherwise. */
 #define SWDefaultLocationKey @"SWDefaultLocation"
 
-/* The mockup's picks for Featured; any not in the catalog are skipped. */
-#define SWHeroApps @"colloquy", @"graphos", @"gschess"
-#define SWNewApps @"markdownviewer", @"world-clock", @"the-unarchiver", \
-  @"scoremaker", @"mandelbrot", @"stickies", @"camera", @"whisper", \
+/* Featured, in order: NextBSD's own Browser (WebKit) and Server, then
+   Colloquy and Quassel (nextbsd/nextbsd#743, #744). Any not in the
+   catalog are skipped. */
+#define SWHeroApps @"browser", @"server", @"colloquy", @"quassel"
+#define SWNewApps @"quassel", @"world-clock", @"the-unarchiver", \
+  @"scoremaker", @"server", @"stickies", @"colloquy", @"whisper", \
   @"flexisheet", @"laternamagica", @"talksoup", @"gomoku"
 #define SWFeaturedCount 7
 
@@ -530,10 +532,10 @@ SWTable (NSScrollView *scroll, NSArray *columns, id owner)
                                    initWithFrame:NSMakeRect (8, 8, 130, 102)
                                             mode:NSRadioModeMatrix
                                        prototype:prototype
-                                    numberOfRows:SWLocationCount
+                                    numberOfRows:SWLocationsOffered ()
                                  numberOfColumns:1]);
       [prefsMatrix setCellSize:NSMakeSize (130, 34)];
-      for (i = 0; i < SWLocationCount; i++)
+      for (i = 0; i < (int) SWLocationsOffered (); i++)
         {
           NSString *who = i == SWLocationUser ? @"just you"
             : (i == SWLocationLocal ? @"every user of this computer"
@@ -557,7 +559,8 @@ SWTable (NSScrollView *scroll, NSArray *columns, id owner)
       [[box contentView] addSubview:prefsMatrix];
       note = @"You can still choose a different place on each app's "
         @"Install pop-up. This computer and Network wait for Software's "
-        @"privileged helper; until it's there, apps install for User.";
+        @"privileged helper; until it's there, apps install for User. "
+        @"Network is offered when this computer is joined to a server.";
       [content addSubview:SWWrappingLabel (NSMakeRect (18, 16, 444, 52), note,
                                            SWSmallFont (),
                                            SWSecondaryTextColor ())];
@@ -1808,7 +1811,7 @@ SWAddFact (NSView *view, CGFloat y, CGFloat width, NSString *label,
       popup = AUTORELEASE ([[NSPopUpButton alloc]
                              initWithFrame:NSMakeRect (x + 15, y, w - 30, 22)
                                  pullsDown:NO]);
-      for (i = 0; i < SWLocationCount; i++)
+      for (i = 0; i < (int) SWLocationsOffered (); i++)
         [popup addItemWithTitle:SWLocationName ((SWLocation) i)];
       [popup selectItemAtIndex:location];
       [[popup cell] setRepresentedObject:identifier];
@@ -1901,9 +1904,12 @@ SWAddFact (NSView *view, CGFloat y, CGFloat width, NSString *label,
   ASSIGN (installedApps, list);
   view = [self titledView:frame title:@"Installed"
                  subtitle:[NSString stringWithFormat:
-                                      @"%lu catalog apps in your, this "
-                                    @"computer's and the network's "
-                                    @"Applications folders",
+                                      SWLocationsOffered () > SWLocationNetwork
+                                      ? @"%lu catalog apps in your, this "
+                                        @"computer's and the network's "
+                                        @"Applications folders"
+                                      : @"%lu catalog apps in your and this "
+                                        @"computer's Applications folders",
                                     (unsigned long) [list count]]
                      body:&body];
   b = [body bounds];
@@ -2031,8 +2037,10 @@ SWAddFact (NSView *view, CGFloat y, CGFloat width, NSString *label,
   NSInteger value = [[NSUserDefaults standardUserDefaults]
                       integerForKey:SWDefaultLocationKey];
 
-  return value >= 0 && value < SWLocationCount ? (SWLocation) value
-                                               : SWLocationUser;
+  /* Network, saved while this computer was joined to a server, falls back
+     to User once it isn't. */
+  return value >= 0 && (NSUInteger) value < SWLocationsOffered ()
+    ? (SWLocation) value : SWLocationUser;
 }
 
 - (SWLocation)locationFor:(NSDictionary *)app
@@ -2040,8 +2048,8 @@ SWAddFact (NSView *view, CGFloat y, CGFloat width, NSString *label,
   NSNumber *choice = [locationChoices objectForKey:
                                         [app objectForKey:@"Identifier"]];
 
-  return choice != nil ? (SWLocation) [choice intValue]
-                       : [self defaultLocation];
+  return choice != nil && (NSUInteger) [choice intValue] < SWLocationsOffered ()
+    ? (SWLocation) [choice intValue] : [self defaultLocation];
 }
 
 - (NSDictionary *)selectedApp
