@@ -40,6 +40,10 @@ NSString *SWLocationDisplayPath (SWLocation location);
 NSString *SWLocationPath (SWLocation location);
 /* This computer and Network need an administrator. */
 BOOL SWLocationNeedsAdmin (SWLocation location);
+/* How many of the locations, in order, this computer offers: Network only
+   when it is bound to a directory server (dsjoin), so User and This
+   computer otherwise. */
+NSUInteger SWLocationsOffered (void);
 
 @interface SWCatalog : NSObject
 {

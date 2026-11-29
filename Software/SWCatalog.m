@@ -42,6 +42,21 @@ SWLocationNeedsAdmin (SWLocation location)
   return location != SWLocationUser;
 }
 
+/* A computer bound to a directory server mounts the server's /Local on its
+   own /Network, and the server's Domain.plist comes with it; that marker is
+   how nextbsd-userland's dsstatus tells a client too (src/directory/ds.c).
+   A server, a standalone computer, and a client whose /Network isn't
+   mounted have no /Network/Applications to install into: on a server, the
+   applications it shares are its own /Local/Applications, This computer. */
+NSUInteger
+SWLocationsOffered (void)
+{
+  BOOL bound = [[NSFileManager defaultManager] fileExistsAtPath:
+                  @"/Network/Library/DirectoryServices/Domain.plist"];
+
+  return bound ? SWLocationCount : SWLocationNetwork;
+}
+
 NSString *
 SWCategoryLine (NSDictionary *app)
 {
