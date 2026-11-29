@@ -23,8 +23,10 @@
 /* Where new apps go unless the Install pop-up says otherwise. */
 #define SWDefaultLocationKey @"SWDefaultLocation"
 
-/* The mockup's picks for Featured; any not in the catalog are skipped. */
-#define SWHeroApps @"colloquy", @"graphos", @"gschess"
+/* Featured, in order: NextBSD's own Browser (WebKit) and Server, then
+   Colloquy (nextbsd/nextbsd#743, #744). Any not in the catalog are
+   skipped. */
+#define SWHeroApps @"browser", @"server", @"colloquy"
 #define SWNewApps @"markdownviewer", @"world-clock", @"the-unarchiver", \
   @"scoremaker", @"mandelbrot", @"stickies", @"camera", @"whisper", \
   @"flexisheet", @"laternamagica", @"talksoup", @"gomoku"

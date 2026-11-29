@@ -71,6 +71,12 @@
   "path": "Resources/Breakout.iconset/icon_512x512.png",
   "how": "GNUmakefile"
  },
+ "browser": {
+  "status": "ok",
+  "repo": "nextbsd/apps-browser",
+  "path": "Resources/Browser.tiff",
+  "how": "GNUmakefile"
+ },
  "brutus": {
   "status": "ok",
   "repo": "neoncortex/Brutus",
@@ -655,6 +661,12 @@
   "path": "Screenshot/Resources/Screenshot.png",
   "how": "GNUmakefile"
  },
+ "server": {
+  "status": "ok",
+  "repo": "nextbsd/apps-server",
+  "path": "Resources/Server.png",
+  "how": "GNUmakefile"
+ },
  "sharing": {
   "status": "ok",
   "repo": "gershwin-desktop/gershwin-components",
@@ -835,12 +847,6 @@
   "repo": "gnustep/gap",
   "note": "collection or screenshots only"
  },
- "vespucci": {
-  "status": "ok",
-  "repo": "nu-gap/apps-vespucci",
-  "path": "Resources/vespucci_pastel_64.tif",
-  "how": "GNUmakefile"
- },
  "vic20": {
   "status": "ok",
   "repo": "gcasa/VIC20",
@@ -867,12 +873,6 @@
   "status": "ok",
   "repo": "paulodelgado/Weather.app",
   "path": "Resources/icon.png",
-  "how": "GNUmakefile"
- },
- "webbrowser": {
-  "status": "ok",
-  "repo": "onflapp/gs-webbrowser",
-  "path": "Resources/WebBrowser.tiff",
   "how": "GNUmakefile"
  },
  "whisper": {

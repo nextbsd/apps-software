@@ -1,6 +1,22 @@
 {
  "apps": [
   {
+   "id": "browser",
+   "name": "Browser",
+   "description": "Browse the web with real WebKit: tabs, a smart address bar, and video and audio",
+   "category": "Internet",
+   "repo": "nextbsd/apps-browser",
+   "listedIn": "NextBSD"
+  },
+  {
+   "id": "server",
+   "name": "Server",
+   "description": "Manage this NextBSD computer and the others on your network from one window: users, storage, jails, updates and logs",
+   "category": "System",
+   "repo": "nextbsd/apps-server",
+   "listedIn": "NextBSD"
+  },
+  {
    "id": "aclock",
    "name": "AClock",
    "description": "Analog desktop clock",
@@ -1326,17 +1342,6 @@
    "listedIn": "Build.app"
   },
   {
-   "id": "vespucci",
-   "name": "Vespucci",
-   "description": "Web browser",
-   "category": "Internet",
-   "repo": "nu-gap/apps-vespucci",
-   "listedIn": "Build.app",
-   "requires": [
-    "libs-berkelium"
-   ]
-  },
-  {
    "id": "vic20",
    "name": "VIC20",
    "description": "Emulate a Commodore VIC-20 with a 6502 CPU, video chip, and BASIC interpreter",
@@ -1375,14 +1380,6 @@
    "description": "Shows weather forecasts and current conditions",
    "category": "Utilities",
    "repo": "paulodelgado/Weather.app",
-   "listedIn": "Build.app"
-  },
-  {
-   "id": "webbrowser",
-   "name": "WebBrowser",
-   "description": "Web browser for surfing the internet",
-   "category": "Internet",
-   "repo": "onflapp/gs-webbrowser",
    "listedIn": "Build.app"
   },
   {
@@ -1471,12 +1468,6 @@
    "name": "Oresme",
    "description": "A graph-drawing framework.",
    "repo": "nu-gap/libs-oresme"
-  },
-  {
-   "id": "libs-berkelium",
-   "name": "Berkelium",
-   "description": "Experimental browser integration framework from GAP.",
-   "repo": "nu-gap/libs-berkelium"
   },
   {
    "id": "libs-xcode",

@@ -19,6 +19,54 @@
 	<array>
 		<dict>
 			<key>Identifier</key>
+			<string>browser</string>
+			<key>Name</key>
+			<string>Browser</string>
+			<key>AppName</key>
+			<string>Browser</string>
+			<key>Description</key>
+			<string>Browse the web with real WebKit: tabs, a smart address bar, and video and audio</string>
+			<key>Category</key>
+			<string>Internet</string>
+			<key>Origin</key>
+			<string>NextBSD</string>
+			<key>ListedIn</key>
+			<string>NextBSD</string>
+			<key>Repository</key>
+			<string>nextbsd/apps-browser</string>
+			<key>GitURL</key>
+			<string>https://github.com/nextbsd/apps-browser</string>
+			<key>Icon</key>
+			<string>browser.tiff</string>
+			<key>IconSource</key>
+			<string>Resources/Browser.tiff</string>
+		</dict>
+		<dict>
+			<key>Identifier</key>
+			<string>server</string>
+			<key>Name</key>
+			<string>Server</string>
+			<key>AppName</key>
+			<string>Server</string>
+			<key>Description</key>
+			<string>Manage this NextBSD computer and the others on your network from one window: users, storage, jails, updates and logs</string>
+			<key>Category</key>
+			<string>System</string>
+			<key>Origin</key>
+			<string>NextBSD</string>
+			<key>ListedIn</key>
+			<string>NextBSD</string>
+			<key>Repository</key>
+			<string>nextbsd/apps-server</string>
+			<key>GitURL</key>
+			<string>https://github.com/nextbsd/apps-server</string>
+			<key>Icon</key>
+			<string>server.png</string>
+			<key>IconSource</key>
+			<string>Resources/Server.png</string>
+		</dict>
+		<dict>
+			<key>Identifier</key>
 			<string>aclock</string>
 			<key>Name</key>
 			<string>AClock</string>
@@ -2231,38 +2279,6 @@
 		</dict>
 		<dict>
 			<key>Identifier</key>
-			<string>vespucci</string>
-			<key>Name</key>
-			<string>Vespucci</string>
-			<key>AppName</key>
-			<string>Vespucci</string>
-			<key>Description</key>
-			<string>Web browser</string>
-			<key>Category</key>
-			<string>Internet</string>
-			<key>Origin</key>
-			<string>nu-gap</string>
-			<key>ListedIn</key>
-			<string>Build.app</string>
-			<key>Repository</key>
-			<string>nu-gap/apps-vespucci</string>
-			<key>GitURL</key>
-			<string>https://github.com/nu-gap/apps-vespucci</string>
-			<key>Alternatives</key>
-			<array>
-				<string>gnustep/gap/user-apps/Vespucci</string>
-			</array>
-			<key>Requires</key>
-			<array>
-				<string>libs-berkelium</string>
-			</array>
-			<key>Icon</key>
-			<string>vespucci.tiff</string>
-			<key>IconSource</key>
-			<string>Resources/vespucci_pastel_64.tif</string>
-		</dict>
-		<dict>
-			<key>Identifier</key>
 			<string>videoplayer</string>
 			<key>Name</key>
 			<string>VideoPlayer</string>
@@ -2332,30 +2348,6 @@
 			<string>weather-paulo.png</string>
 			<key>IconSource</key>
 			<string>Resources/icon.png</string>
-		</dict>
-		<dict>
-			<key>Identifier</key>
-			<string>webbrowser</string>
-			<key>Name</key>
-			<string>WebBrowser</string>
-			<key>AppName</key>
-			<string>WebBrowser</string>
-			<key>Description</key>
-			<string>Web browser for surfing the internet</string>
-			<key>Category</key>
-			<string>Internet</string>
-			<key>Origin</key>
-			<string>Gershwin</string>
-			<key>ListedIn</key>
-			<string>Build.app</string>
-			<key>Repository</key>
-			<string>onflapp/gs-webbrowser</string>
-			<key>GitURL</key>
-			<string>https://github.com/onflapp/gs-webbrowser</string>
-			<key>Icon</key>
-			<string>webbrowser.tiff</string>
-			<key>IconSource</key>
-			<string>Resources/WebBrowser.tiff</string>
 		</dict>
 		<dict>
 			<key>Identifier</key>
@@ -2531,18 +2523,6 @@
 			<string>nu-gap/libs-oresme</string>
 			<key>GitURL</key>
 			<string>https://github.com/nu-gap/libs-oresme</string>
-		</dict>
-		<dict>
-			<key>Identifier</key>
-			<string>libs-berkelium</string>
-			<key>Name</key>
-			<string>Berkelium</string>
-			<key>Description</key>
-			<string>Experimental browser integration framework from GAP.</string>
-			<key>Repository</key>
-			<string>nu-gap/libs-berkelium</string>
-			<key>GitURL</key>
-			<string>https://github.com/nu-gap/libs-berkelium</string>
 		</dict>
 		<dict>
 			<key>Identifier</key>

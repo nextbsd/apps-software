@@ -12,6 +12,18 @@ code, not these.
 
 Made by catalog/fetch-icons.py.
 
+browser.tiff
+  App:      Browser
+  Project:  https://github.com/nextbsd/apps-browser
+  Source:   Resources/Browser.tiff
+  License:  MIT (LICENSE)
+
+server.png
+  App:      Server
+  Project:  https://github.com/nextbsd/apps-server
+  Source:   Resources/Server.png
+  License:  BSD-2-Clause (LICENSE)
+
 aclock.tiff
   App:      AClock
   Project:  https://github.com/nu-gap/apps-aclock
@@ -528,12 +540,6 @@ timemon.tiff
   Source:   TimeMon.tiff
   License:  no LICENSE or COPYING file found
 
-vespucci.tiff
-  App:      Vespucci
-  Project:  https://github.com/nu-gap/apps-vespucci
-  Source:   Resources/vespucci_pastel_64.tif
-  License:  no LICENSE or COPYING file found
-
 videoplayer.png
   App:      VideoPlayer
   Project:  https://github.com/gnustep/apps-videoplayer
@@ -551,12 +557,6 @@ weather-paulo.png
   Project:  https://github.com/paulodelgado/Weather.app
   Source:   Resources/icon.png
   License:  no LICENSE or COPYING file found
-
-webbrowser.tiff
-  App:      WebBrowser
-  Project:  https://github.com/onflapp/gs-webbrowser
-  Source:   Resources/WebBrowser.tiff
-  License:  MIT (LICENSE)
 
 whisper.png
   App:      Whisper
