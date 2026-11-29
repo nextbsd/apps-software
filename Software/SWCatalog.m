@@ -263,6 +263,9 @@ SWBundleVersion (NSDictionary *info)
 }
 
 #define SWInstalledAppsKey @"SWInstalledApps"
+/* identifier -> {Commit, Date (seconds since 1970)}: kept apart from
+   SWInstalledApps, whose values are paths. */
+#define SWInstalledCommitsKey @"SWInstalledCommits"
 
 - (void)rescanInstalled
 {
@@ -336,6 +339,46 @@ SWBundleVersion (NSDictionary *info)
   [receipts setObject:path forKey:[app objectForKey:@"Identifier"]];
   [defaults setObject:receipts forKey:SWInstalledAppsKey];
   [defaults synchronize];
+}
+
+- (void)recordInstall:(NSDictionary *)app atPath:(NSString *)path
+               commit:(NSString *)commit date:(NSDate *)date
+{
+  NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
+  NSMutableDictionary *commits = [NSMutableDictionary dictionaryWithDictionary:
+                                    [defaults dictionaryForKey:
+                                                SWInstalledCommitsKey]];
+  NSString *identifier = [app objectForKey:@"Identifier"];
+
+  [self recordInstall:app atPath:path];
+  if ([commit length] > 0 && date != nil)
+    [commits setObject:[NSDictionary dictionaryWithObjectsAndKeys:
+                                       commit, @"Commit",
+                                     [NSNumber numberWithDouble:
+                                                 [date timeIntervalSince1970]],
+                                     @"Date", nil]
+                forKey:identifier];
+  else
+    [commits removeObjectForKey:identifier];
+  [defaults setObject:commits forKey:SWInstalledCommitsKey];
+  [defaults synchronize];
+}
+
+- (NSDictionary *)builtCommitForApp:(NSDictionary *)app
+{
+  NSDictionary *entry = [[[NSUserDefaults standardUserDefaults]
+                           dictionaryForKey:SWInstalledCommitsKey]
+                          objectForKey:[app objectForKey:@"Identifier"]];
+  NSString *commit = [entry objectForKey:@"Commit"];
+  id date = [entry objectForKey:@"Date"];
+
+  if (![commit isKindOfClass:[NSString class]]
+      || ![date respondsToSelector:@selector (doubleValue)])
+    return nil;
+  return [NSDictionary dictionaryWithObjectsAndKeys:
+                         commit, @"Commit",
+                       [NSDate dateWithTimeIntervalSince1970:
+                                 [date doubleValue]], @"Date", nil];
 }
 
 - (BOOL)isInstalled:(NSDictionary *)app

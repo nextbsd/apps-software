@@ -15,8 +15,8 @@ include $(GNUSTEP_MAKEFILES)/common.make
 
 APP_NAME = Software
 Software_OBJC_FILES = main.m SWController.m SWCatalog.m SWInstaller.m \
-	SWViews.m
-Software_HEADER_FILES = SWController.h SWCatalog.h SWInstaller.h SWViews.h
+	SWUpdates.m SWViews.m
+Software_HEADER_FILES = SWController.h SWCatalog.h SWInstaller.h SWUpdates.h SWViews.h
 Software_RESOURCE_FILES = Resources/Software.png Resources/Catalog.plist \
 	Resources/CatalogIcons
 Software_APPLICATION_ICON = Software.png

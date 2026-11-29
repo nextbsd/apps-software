@@ -80,6 +80,12 @@ NSUInteger SWLocationsOffered (void);
 - (BOOL)isNextBSDAppName:(NSString *)name;
 /* Remembers that Software installed app at path. */
 - (void)recordInstall:(NSDictionary *)app atPath:(NSString *)path;
+/* ... built from commit (its date): what updates are compared with. */
+- (void)recordInstall:(NSDictionary *)app atPath:(NSString *)path
+               commit:(NSString *)commit date:(NSDate *)date;
+/* Commit and Date (an NSDate) the installed app was built from, or nil
+   for one installed before Software recorded them. */
+- (NSDictionary *)builtCommitForApp:(NSDictionary *)app;
 
 @end
 

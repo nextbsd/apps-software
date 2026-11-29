@@ -42,6 +42,7 @@ SWGNUstepScript (void)
 - (void)log:(NSString *)text;
 - (int)runTool:(NSArray *)arguments inDirectory:(NSString *)directory;
 - (BOOL)clone:(NSDictionary *)entry into:(NSString *)directory;
+- (void)noteCommitIn:(NSString *)source;
 - (BOOL)make:(NSArray *)targets
           in:(NSString *)directory
        entry:(NSDictionary *)entry;
@@ -83,6 +84,8 @@ SWGNUstepScript (void)
   RELEASE (step);
   RELEASE (result);
   RELEASE (installedPath);
+  RELEASE (builtCommit);
+  RELEASE (builtCommitDate);
   [super dealloc];
 }
 
@@ -175,6 +178,16 @@ SWGNUstepScript (void)
   return installedPath;
 }
 
+- (NSString *)builtCommit
+{
+  return builtCommit;
+}
+
+- (NSDate *)builtCommitDate
+{
+  return builtCommitDate;
+}
+
 @end
 
 @implementation SWInstaller (Thread)
@@ -248,6 +261,7 @@ SWGNUstepScript (void)
       return NO;
     }
   [self setProgress:SWCloneDone];
+  [self noteCommitIn:source];
 
   for (i = 0; i < [libraries count]; i++)
     {
@@ -496,6 +510,42 @@ SWGNUstepScript (void)
   [args addObject:[entry objectForKey:@"GitURL"]];
   [args addObject:directory];
   return [self runTool:args inDirectory:workDir] == 0;
+}
+
+/* Which commit the clone is, and when it was made, for updates. */
+- (void)noteCommitIn:(NSString *)source
+{
+  NSTask *t = AUTORELEASE ([[NSTask alloc] init]);
+  NSPipe *pipe = [NSPipe pipe];
+  NSString *out;
+  NSArray *fields;
+
+  [t setLaunchPath:@"/usr/bin/git"];
+  [t setCurrentDirectoryPath:source];
+  [t setArguments:[NSArray arrayWithObjects:@"-C", source, @"log", @"-1",
+                           @"--format=%H %ct", nil]];
+  [t setStandardOutput:pipe];
+  [t setStandardError:[NSFileHandle fileHandleWithNullDevice]];
+  NS_DURING
+    [t launch];
+  NS_HANDLER
+    return;
+  NS_ENDHANDLER
+  out = AUTORELEASE ([[NSString alloc]
+                       initWithData:[[pipe fileHandleForReading]
+                                      readDataToEndOfFile]
+                           encoding:NSUTF8StringEncoding]);
+  [t waitUntilExit];
+  fields = [[out stringByTrimmingCharactersInSet:
+                   [NSCharacterSet whitespaceAndNewlineCharacterSet]]
+             componentsSeparatedByString:@" "];
+  if ([t terminationStatus] != 0 || [fields count] != 2
+      || [[fields objectAtIndex:0] length] != 40)
+    return;
+  ASSIGN (builtCommit, [fields objectAtIndex:0]);
+  ASSIGN (builtCommitDate, [NSDate dateWithTimeIntervalSince1970:
+                                     [[fields objectAtIndex:1] doubleValue]]);
+  [self log:[NSString stringWithFormat:@"Commit %@\n", builtCommit]];
 }
 
 - (BOOL)make:(NSArray *)targets

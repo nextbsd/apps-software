@@ -59,6 +59,8 @@
   BOOL succeeded;
   NSString *result;		/* the last line shown when it's done */
   NSString *installedPath;
+  NSString *builtCommit;	/* the app's commit, from its clone */
+  NSDate *builtCommitDate;
 }
 
 - (id)initWithApp:(NSDictionary *)app
@@ -76,5 +78,9 @@
 - (NSString *)result;
 - (NSString *)logPath;		/* ~/Library/Logs/Software/<Identifier>.log */
 - (NSString *)installedPath;
+/* The commit the app was built from and its date; nil if git couldn't
+   say. */
+- (NSString *)builtCommit;
+- (NSDate *)builtCommitDate;
 
 @end

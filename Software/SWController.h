@@ -18,8 +18,8 @@
  * installed; there are no ratings, download counts, sizes or made-up
  * versions. Installing builds the app from source for the user
  * (SWInstaller); This computer and Network are shown, but wait for the
- * privileged helper (nextbsd/apps-software#4). Updates aren't checked
- * yet (#6).
+ * privileged helper (nextbsd/apps-software#4). Updates are checked at
+ * launch and on request (SWUpdates); updating builds the app again.
  *
  * Where the window is (route) is a dictionary: View (Featured,
  * Categories, List, Installed, Updates, Libraries), and for the list a
@@ -30,8 +30,9 @@
 #import <AppKit/AppKit.h>
 #import "SWCatalog.h"
 #import "SWInstaller.h"
+#import "SWUpdates.h"
 
-@interface SWController : NSObject <SWInstallerDelegate>
+@interface SWController : NSObject <SWInstallerDelegate, SWUpdatesDelegate>
 {
   SWCatalog *catalog;
   NSWindow *window;
@@ -72,6 +73,11 @@
   NSArray *installedApps;
   NSTableView *libraryTable;
 
+  /* Updates. */
+  SWUpdates *updates;
+  NSTableView *updatesTable;
+  NSArray *updateApps;
+
   NSMutableDictionary *installers;	/* identifier -> SWInstaller */
   NSMutableDictionary *logs;		/* identifier -> NSMutableString */
   NSMutableDictionary *locationChoices;	/* identifier -> NSNumber */
@@ -82,4 +88,10 @@
   NSTextView *logView;
   NSString *logShown;		/* whose log the panel shows */
 }
+
+/* Installs the app, or builds an installed one again: an update. */
+- (void)installIdentifier:(NSString *)identifier;
+- (void)checkForUpdates:(id)sender;
+- (void)updateSelected:(id)sender;
+- (void)updateAll:(id)sender;
 @end

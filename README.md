@@ -32,8 +32,16 @@ and `gmake install` with the catalog's make arguments and
 `~/Applications` even for gershwin-components. The build runs on a thread of
 its own, with progress and a log (also in `~/Library/Logs/Software`). This
 computer and Network are shown but wait for the privileged helper
-([#4](https://github.com/nextbsd/apps-software/issues/4)); Updates waits for
-[#6](https://github.com/nextbsd/apps-software/issues/6).
+([#4](https://github.com/nextbsd/apps-software/issues/4)).
+
+**Updates:** Software records the commit each app was built from. At
+launch, and when you click Check Now, it compares that commit with the newest
+one in the app's repository: for a GitHub repository, from the GitHub API
+(for an app in one folder of a larger repository, only commits touching that
+folder), and otherwise from `git ls-remote`. Apps installed before Software
+recorded commits are compared by when they were built. **Update** builds the
+app again from its newest source. Removal and shared libraries are still
+to come ([#6](https://github.com/nextbsd/apps-software/issues/6)).
 
 Installed apps are found in `~/Applications`, `/Local/Applications` and
 `/Network/Applications`. Software doesn't install an app that would take

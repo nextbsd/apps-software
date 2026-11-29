@@ -210,6 +210,8 @@ SWTable (NSScrollView *scroll, NSArray *columns, id owner)
   RELEASE (listApps);
   RELEASE (sortKey);
   RELEASE (installedApps);
+  RELEASE (updates);
+  RELEASE (updateApps);
   RELEASE (installers);
   RELEASE (logs);
   RELEASE (locationChoices);
@@ -236,8 +238,10 @@ SWTable (NSScrollView *scroll, NSArray *columns, id owner)
   [self buildMenu];
   [self buildSourceItems];
   [self buildWindow];
+  updates = [[SWUpdates alloc] initWithDelegate:self];
   [self go:SWRoute (@"Featured", nil, nil)];
   [window makeKeyAndOrderFront:self];
+  [self checkForUpdates:nil];
 }
 
 - (BOOL)applicationShouldTerminateAfterLastWindowClosed:(NSApplication *)app
@@ -382,7 +386,14 @@ SWTable (NSScrollView *scroll, NSArray *columns, id owner)
 
 - (void)install:(id)sender
 {
-  NSDictionary *app = [catalog appWithIdentifier:[[sender cell] representedObject]];
+  [self installIdentifier:[[sender cell] representedObject]];
+}
+
+/* Installing an installed app builds it again from its newest source:
+   that's how it's updated. */
+- (void)installIdentifier:(NSString *)wanted
+{
+  NSDictionary *app = [catalog appWithIdentifier:wanted];
   NSString *identifier = [app objectForKey:@"Identifier"];
   NSMutableArray *libraries = [NSMutableArray array];
   NSArray *requires = [app objectForKey:@"Requires"];
@@ -455,7 +466,10 @@ SWTable (NSScrollView *scroll, NSArray *columns, id owner)
   [installers setObject:installer forKey:identifier];
   [logs setObject:[NSMutableString string] forKey:identifier];
   [installer start];
-  [self setStatus:[NSString stringWithFormat:@"Installing %@ for you…",
+  [self setStatus:[NSString stringWithFormat:
+                              [catalog isInstalled:app]
+                              ? @"Updating %@ for you…"
+                              : @"Installing %@ for you…",
                             [app objectForKey:@"Name"]]];
   /* The Install button is in the detail: not from inside its action. */
   [self performSelector:@selector (showDetail) withObject:nil afterDelay:0];
@@ -613,7 +627,12 @@ SWTable (NSScrollView *scroll, NSArray *columns, id owner)
   NSString *name = [[installer app] objectForKey:@"Name"];
 
   if ([installer succeeded])
-    [catalog recordInstall:[installer app] atPath:[installer installedPath]];
+    {
+      [catalog recordInstall:[installer app] atPath:[installer installedPath]
+                      commit:[installer builtCommit]
+                        date:[installer builtCommitDate]];
+      [updates markCurrent:[[installer app] objectForKey:@"Identifier"]];
+    }
   [catalog rescanInstalled];
   if ([installer succeeded])
     [self setStatus:[NSString stringWithFormat:@"%@ is installed. %@", name,
@@ -631,6 +650,58 @@ SWTable (NSScrollView *scroll, NSArray *columns, id owner)
     [self show];
 }
 
+/* ---- updates ---- */
+
+- (void)checkForUpdates:(id)sender
+{
+  NSMutableArray *list = [NSMutableArray array];
+  NSUInteger i;
+
+  for (i = 0; i < [[catalog apps] count]; i++)
+    if ([catalog isInstalled:[[catalog apps] objectAtIndex:i]])
+      [list addObject:[[catalog apps] objectAtIndex:i]];
+  [updates checkApps:list catalog:catalog];
+  if (sender != nil)
+    [self setStatus:@"Checking for updates…"];
+  if ([[route objectForKey:@"View"] isEqual:@"Updates"])
+    [self show];
+}
+
+- (void)updatesFinished:(SWUpdates *)checker
+{
+  NSUInteger n = [[checker identifiersWithUpdates] count];
+
+  [sourceList reloadData];
+  [self setStatus:n == 0 ? @"Your apps are up to date."
+                  : [NSString stringWithFormat:
+                                n == 1 ? @"An update is available."
+                              : @"%lu updates are available.",
+                              (unsigned long) n]];
+  if ([[route objectForKey:@"View"] isEqual:@"Updates"])
+    [self show];
+}
+
+- (void)updateSelected:(id)sender
+{
+  NSInteger row = [updatesTable selectedRow];
+
+  if (row < 0 && [updateApps count] == 1)
+    row = 0;
+  if (row >= 0 && row < (NSInteger) [updateApps count])
+    [self installIdentifier:[[updateApps objectAtIndex:row]
+                              objectForKey:@"Identifier"]];
+}
+
+- (void)updateAll:(id)sender
+{
+  NSArray *list = AUTORELEASE (RETAIN (updateApps));
+  NSUInteger i;
+
+  for (i = 0; i < [list count]; i++)
+    [self installIdentifier:[[list objectAtIndex:i]
+                              objectForKey:@"Identifier"]];
+}
+
 /* ---- tables ---- */
 
 - (NSInteger)numberOfRowsInTableView:(NSTableView *)table
@@ -641,6 +712,8 @@ SWTable (NSScrollView *scroll, NSArray *columns, id owner)
     return (NSInteger) [installedApps count];
   if (table == libraryTable)
     return (NSInteger) [[catalog libraries] count];
+  if (table == updatesTable)
+    return (NSInteger) [updateApps count];
   return 0;
 }
 
@@ -665,6 +738,59 @@ SWTable (NSScrollView *scroll, NSArray *columns, id owner)
         [names addObject:[[users objectAtIndex:i] objectForKey:@"Name"]];
       return [names count] > 0 ? [names componentsJoinedByString:@", "]
         : @"No catalog app yet";
+    }
+  if (table == updatesTable)
+    {
+      NSDictionary *r;
+      NSDate *date;
+
+      item = [updateApps objectAtIndex:row];
+      if ([key isEqual:@"Name"])
+        return [installers objectForKey:[item objectForKey:@"Identifier"]]
+          && [[installers objectForKey:[item objectForKey:@"Identifier"]]
+               isRunning]
+          ? [NSString stringWithFormat:@"%@  (updating…)",
+                      [item objectForKey:@"Name"]]
+          : [item objectForKey:@"Name"];
+      r = [[updates results] objectForKey:[item objectForKey:@"Identifier"]];
+      if ([key isEqual:@"Built"])
+        {
+          date = [[catalog builtCommitForApp:item] objectForKey:@"Date"];
+          if (date == nil)
+            {
+              /* Installed before Software recorded commits: when it was
+                 built. */
+              NSString *exe = [[[catalog installInfoForApp:item]
+                                 objectForKey:@"Path"]
+                                stringByAppendingPathComponent:
+                                  [item objectForKey:@"AppName"]];
+
+              date = [[[NSFileManager defaultManager]
+                        attributesOfItemAtPath:exe error:NULL]
+                       fileModificationDate];
+              if (date != nil)
+                return [NSString stringWithFormat:@"built %@",
+                                 [date descriptionWithCalendarFormat:
+                                         @"%b %e, %Y" timeZone:nil
+                                                              locale:nil]];
+            }
+          return date != nil
+            ? [date descriptionWithCalendarFormat:@"%b %e, %Y" timeZone:nil
+                                           locale:nil]
+            : @"—";
+        }
+      if ([key isEqual:@"Newest"])
+        {
+          date = [r objectForKey:SWUpdateDateKey];
+          return date != nil
+            ? [NSString stringWithFormat:@"%@   %@",
+                        [date descriptionWithCalendarFormat:@"%b %e, %Y"
+                                                   timeZone:nil locale:nil],
+                        [[r objectForKey:SWUpdateCommitKey]
+                          substringToIndex:7]]
+            : [[r objectForKey:SWUpdateCommitKey] substringToIndex:7];
+        }
+      return nil;
     }
   item = (table == appTable ? listApps : installedApps) != nil
     ? [(table == appTable ? listApps : installedApps) objectAtIndex:row] : nil;
@@ -702,7 +828,8 @@ SWTable (NSScrollView *scroll, NSArray *columns, id owner)
               row:(NSInteger)row
 {
   NSArray *list = table == appTable ? listApps
-    : (table == installedTable ? installedApps : nil);
+    : (table == installedTable ? installedApps
+       : (table == updatesTable ? updateApps : nil));
 
   if ([cell isKindOfClass:[SWIconTextCell class]] && list != nil
       && row < (NSInteger) [list count])
@@ -817,6 +944,11 @@ SWTable (NSScrollView *scroll, NSArray *columns, id owner)
     count = [catalog installedCount];
   else if ([key isEqual:@"libraries"])
     count = [[catalog libraries] count];
+  else if ([key isEqual:@"updates"])
+    {
+      count = [[updates identifiersWithUpdates] count];
+      counted = count > 0;
+    }
   else
     counted = NO;
   [cell setBadge:counted ? [NSString stringWithFormat:@"%lu",
@@ -1156,6 +1288,7 @@ SWTable (NSScrollView *scroll, NSArray *columns, id owner)
   detailStep = nil;
   installedTable = nil;
   libraryTable = nil;
+  updatesTable = nil;
   [AUTORELEASE ([[host subviews] copy]) makeObjectsPerformSelector:
                             @selector (removeFromSuperview)];
   if ([view isEqual:@"List"])
@@ -1958,7 +2091,7 @@ SWAddFact (NSView *view, CGFloat y, CGFloat width, NSString *label,
   [button setAutoresizingMask:NSViewMinXMargin | NSViewMaxYMargin];
   [body addSubview:button];
   [body addSubview:SWLabel (NSMakeRect (0, 4, NSWidth (b) - 250, 16),
-                            @"Removing apps comes with updates and removal "
+                            @"Removing apps comes with removal "
                             @"(nextbsd/apps-software#6).", SWFont (11),
                             SWSecondaryTextColor ())];
   return view;
@@ -1966,37 +2099,98 @@ SWAddFact (NSView *view, CGFloat y, CGFloat width, NSString *label,
 
 - (NSView *)updatesView:(NSRect)frame
 {
-  NSView *view = AUTORELEASE ([[NSView alloc] initWithFrame:frame]);
-  CGFloat cx = NSWidth (frame) / 2, cy = NSHeight (frame) * 0.62;
-  NSImageView *glyph;
+  NSView *body, *view;
+  NSScrollView *scroll;
+  NSTableColumn *name;
+  SWIconTextCell *cell;
+  NSButton *button;
   NSTextField *label;
-  NSUInteger mask = NSViewMinXMargin | NSViewMaxXMargin | NSViewMinYMargin
-    | NSViewMaxYMargin;
+  NSRect b;
+  NSMutableArray *list = [NSMutableArray array];
+  NSArray *ids = [updates identifiersWithUpdates];
+  NSUInteger i, unknown = [updates unknownCount];
+  NSString *subtitle, *footnote;
 
-  glyph = AUTORELEASE ([[NSImageView alloc]
-                         initWithFrame:NSMakeRect (cx - 28, cy, 56, 56)]);
-  [glyph setImage:SWGlyph (@"update", 56, SWSecondaryTextColor ())];
-  [glyph setEditable:NO];
-  [glyph setAutoresizingMask:mask];
-  [view addSubview:glyph];
-  label = SWLabel (NSMakeRect (cx - 250, cy - 34, 500, 22),
-                   @"Software doesn't check for updates yet.", SWBoldFont (16),
-                   SWTextColor ());
-  [label setAlignment:NSCenterTextAlignment];
-  [label setAutoresizingMask:mask];
-  [view addSubview:label];
-  label = SWWrappingLabel (NSMakeRect (cx - 250, cy - 80, 500, 40),
-                           [NSString stringWithFormat:
-                                       @"Comparing installed apps with their "
-                                     @"repositories comes with "
-                                     @"nextbsd/apps-software#6. %lu catalog "
-                                     @"apps are installed now; installing "
-                                     @"one again builds its latest source.",
-                                     (unsigned long) [catalog installedCount]],
-                           SWFont (12), SWSecondaryTextColor ());
-  [label setAlignment:NSCenterTextAlignment];
-  [label setAutoresizingMask:mask];
-  [view addSubview:label];
+  for (i = 0; i < [[catalog apps] count]; i++)
+    {
+      NSDictionary *app = [[catalog apps] objectAtIndex:i];
+
+      if ([ids containsObject:[app objectForKey:@"Identifier"]]
+          && [catalog isInstalled:app])
+        [list addObject:app];
+    }
+  ASSIGN (updateApps, list);
+  if ([updates isChecking])
+    subtitle = @"Checking your apps' sources…";
+  else if ([updates lastChecked] == nil)
+    subtitle = @"Not checked yet";
+  else
+    subtitle = [NSString stringWithFormat:@"Checked at %@",
+                         [[updates lastChecked]
+                           descriptionWithCalendarFormat:@"%H:%M"
+                                                timeZone:nil locale:nil]];
+  view = [self titledView:frame title:@"Updates" subtitle:subtitle
+                     body:&body];
+  b = [body bounds];
+  footnote = unknown == 0 ? @""
+    : [NSString stringWithFormat:
+                  unknown == 1 ? @"1 app couldn't be checked."
+                : @"%lu apps couldn't be checked.",
+                (unsigned long) unknown];
+  button = SWButton (NSMakeRect (NSWidth (b) - 120, 0, 120, 24),
+                     @"Check Now", self, @selector (checkForUpdates:));
+  [button setEnabled:![updates isChecking]];
+  [button setAutoresizingMask:NSViewMinXMargin | NSViewMaxYMargin];
+  [body addSubview:button];
+  if ([list count] == 0)
+    {
+      label = SWLabel (NSMakeRect (0, NSHeight (b) - 30, NSWidth (b), 18),
+                       [updates isChecking] ? @"Checking for updates…"
+                       : ([updates lastChecked] == nil
+                          ? @"Updates haven't been checked yet."
+                          : @"Your apps are up to date."),
+                       SWFont (13), SWSecondaryTextColor ());
+      [label setAutoresizingMask:NSViewMinYMargin | NSViewWidthSizable];
+      [body addSubview:label];
+      [body addSubview:SWLabel (NSMakeRect (0, 4, NSWidth (b) - 130, 16),
+                                footnote, SWFont (11),
+                                SWSecondaryTextColor ())];
+      return view;
+    }
+  scroll = SWScroll (NSMakeRect (0, 34, NSWidth (b), NSHeight (b) - 34));
+  updatesTable = SWTable (scroll, [NSArray arrayWithObjects:
+                                             @"Name", @"Name",
+                                           [NSNumber numberWithFloat:
+                                                       NSWidth (b) * 0.4],
+                                           @"Built", @"Installed",
+                                           [NSNumber numberWithFloat:
+                                                       NSWidth (b) * 0.22],
+                                           @"Newest", @"Available",
+                                           [NSNumber numberWithFloat:
+                                                       NSWidth (b) * 0.3],
+                                           nil],
+                          self);
+  [updatesTable setRowHeight:30];
+  [updatesTable reloadData];
+  [updatesTable setDoubleAction:@selector (updateSelected:)];
+  name = [updatesTable tableColumnWithIdentifier:@"Name"];
+  cell = AUTORELEASE ([[SWIconTextCell alloc] initTextCell:@""]);
+  [cell setEditable:NO];
+  [name setDataCell:cell];
+  [body addSubview:scroll];
+  button = SWButton (NSMakeRect (NSWidth (b) - 228, 0, 100, 24), @"Update",
+                     self, @selector (updateSelected:));
+  [button setAutoresizingMask:NSViewMinXMargin | NSViewMaxYMargin];
+  [body addSubview:button];
+  button = SWButton (NSMakeRect (NSWidth (b) - 336, 0, 100, 24),
+                     @"Update All", self, @selector (updateAll:));
+  [button setAutoresizingMask:NSViewMinXMargin | NSViewMaxYMargin];
+  [body addSubview:button];
+  [body addSubview:SWLabel (NSMakeRect (0, 4, NSWidth (b) - 344, 16),
+                            [NSString stringWithFormat:
+                                        @"Updating builds the app again from "
+                                      @"its newest source. %@", footnote],
+                            SWFont (11), SWSecondaryTextColor ())];
   return view;
 }
 
