@@ -67,6 +67,30 @@
 		</dict>
 		<dict>
 			<key>Identifier</key>
+			<string>quassel</string>
+			<key>Name</key>
+			<string>Quassel</string>
+			<key>AppName</key>
+			<string>Quassel</string>
+			<key>Description</key>
+			<string>Chat on IRC through your Quassel core: your networks and channels, the whole chat log and who's in each channel</string>
+			<key>Category</key>
+			<string>Internet</string>
+			<key>Origin</key>
+			<string>NextBSD</string>
+			<key>ListedIn</key>
+			<string>NextBSD</string>
+			<key>Repository</key>
+			<string>pkgdemon/iquassel</string>
+			<key>GitURL</key>
+			<string>https://github.com/pkgdemon/iquassel</string>
+			<key>Icon</key>
+			<string>quassel.png</string>
+			<key>IconSource</key>
+			<string>gnustep/UI/Quassel.png</string>
+		</dict>
+		<dict>
+			<key>Identifier</key>
 			<string>aclock</string>
 			<key>Name</key>
 			<string>AClock</string>

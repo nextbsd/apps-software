@@ -627,6 +627,12 @@
   "path": "Images/ProjectCenter.tiff",
   "how": "GNUmakefile"
  },
+ "quassel": {
+  "status": "ok",
+  "repo": "pkgdemon/iquassel",
+  "path": "gnustep/UI/Quassel.png",
+  "how": "GNUmakefile"
+ },
  "remotedesk": {
   "status": "ok",
   "repo": "nu-gap/apps-remotedesk",

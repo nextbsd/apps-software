@@ -24,11 +24,11 @@
 #define SWDefaultLocationKey @"SWDefaultLocation"
 
 /* Featured, in order: NextBSD's own Browser (WebKit) and Server, then
-   Colloquy (nextbsd/nextbsd#743, #744). Any not in the catalog are
-   skipped. */
-#define SWHeroApps @"browser", @"server", @"colloquy"
+   Colloquy and Quassel (nextbsd/nextbsd#743, #744). Any not in the
+   catalog are skipped. */
+#define SWHeroApps @"browser", @"server", @"colloquy", @"quassel"
 #define SWNewApps @"markdownviewer", @"world-clock", @"the-unarchiver", \
-  @"scoremaker", @"mandelbrot", @"stickies", @"camera", @"whisper", \
+  @"scoremaker", @"server", @"stickies", @"colloquy", @"whisper", \
   @"flexisheet", @"laternamagica", @"talksoup", @"gomoku"
 #define SWFeaturedCount 7
 

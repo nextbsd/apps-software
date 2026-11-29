@@ -17,6 +17,14 @@
    "listedIn": "NextBSD"
   },
   {
+   "id": "quassel",
+   "name": "Quassel",
+   "description": "Chat on IRC through your Quassel core: your networks and channels, the whole chat log and who's in each channel",
+   "category": "Internet",
+   "repo": "pkgdemon/iquassel",
+   "listedIn": "NextBSD"
+  },
+  {
    "id": "aclock",
    "name": "AClock",
    "description": "Analog desktop clock",
