@@ -44,8 +44,10 @@
   "how": "GNUmakefile"
  },
  "billiards": {
-  "status": "missing",
-  "repo": "gcasa/Billiards"
+  "status": "ok",
+  "repo": "gcasa/Billiards",
+  "path": "Billiards/Assets.xcassets/AppIcon.appiconset/AppIcon-128.png",
+  "how": "filename"
  },
  "bluetooth": {
   "status": "ok",
@@ -236,16 +238,6 @@
   "repo": "nu-gap/apps-ftp",
   "path": "Resources/FTP_icon_gs.tif",
   "how": "GNUmakefile"
- },
- "games-ported": {
-  "status": "missing",
-  "repo": "gnustep/gap",
-  "note": "collection or screenshots only"
- },
- "games-user": {
-  "status": "missing",
-  "repo": "gnustep/gap",
-  "note": "collection or screenshots only"
  },
  "gem": {
   "status": "ok",
@@ -466,8 +458,10 @@
   "how": "GNUmakefile"
  },
  "menuprefpane": {
-  "status": "missing",
-  "repo": "gershwin-desktop/gershwin-components"
+  "status": "ok",
+  "repo": "gershwin-desktop/gershwin-components",
+  "path": "MenuPrefPane/Menu.png",
+  "how": "GNUmakefile"
  },
  "midimon": {
   "status": "missing",
@@ -535,9 +529,17 @@
   "status": "missing",
   "repo": "gershwin-desktop/gershwin-components"
  },
+ "nextspim": {
+  "status": "ok",
+  "repo": "nu-gap/apps-nextspim",
+  "path": "spim.tiff",
+  "how": "GNUmakefile"
+ },
  "nfsconfig": {
-  "status": "missing",
-  "repo": "nu-gap/apps-nfsconfig"
+  "status": "ok",
+  "repo": "nu-gap/apps-nfsconfig",
+  "path": "NFSConfig.png",
+  "how": "GNUmakefile"
  },
  "nfsmanager": {
   "status": "ok",
@@ -556,7 +558,7 @@
   "how": "Info plist"
  },
  "notes": {
-  "status": "missing",
+  "status": "unreachable",
   "repo": "nu-gap/apps-notes"
  },
  "nx-void": {
@@ -847,11 +849,6 @@
   "repo": "gnustep/apps-topbar",
   "path": "Divers/Separator.tiff",
   "how": "GNUmakefile"
- },
- "util": {
-  "status": "missing",
-  "repo": "gnustep/gap",
-  "note": "collection or screenshots only"
  },
  "vic20": {
   "status": "ok",

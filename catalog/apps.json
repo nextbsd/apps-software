@@ -1,30 +1,6 @@
 {
  "apps": [
   {
-   "id": "browser",
-   "name": "Browser",
-   "description": "Browse the web with real WebKit: tabs, a smart address bar, and video and audio",
-   "category": "Internet",
-   "repo": "nextbsd/apps-browser",
-   "listedIn": "NextBSD"
-  },
-  {
-   "id": "server",
-   "name": "Server",
-   "description": "Manage this NextBSD computer and the others on your network from one window: users, storage, jails, updates and logs",
-   "category": "System",
-   "repo": "nextbsd/apps-server",
-   "listedIn": "NextBSD"
-  },
-  {
-   "id": "quassel",
-   "name": "Quassel",
-   "description": "Chat on IRC through your Quassel core: your networks and channels, the whole chat log and who's in each channel",
-   "category": "Internet",
-   "repo": "pkgdemon/iquassel",
-   "listedIn": "NextBSD"
-  },
-  {
    "id": "aclock",
    "name": "AClock",
    "description": "Analog desktop clock",
@@ -142,6 +118,14 @@
    "category": "Games",
    "repo": "gcasa/Breakout",
    "listedIn": "Build.app"
+  },
+  {
+   "id": "browser",
+   "name": "Browser",
+   "description": "Browse the web with real WebKit: tabs, a smart address bar, and video and audio",
+   "category": "Internet",
+   "repo": "nextbsd/apps-browser",
+   "listedIn": "NextBSD"
   },
   {
    "id": "brutus",
@@ -382,22 +366,6 @@
    "description": "Client for transferring files over FTP",
    "category": "Internet",
    "repo": "nu-gap/apps-ftp",
-   "listedIn": "Build.app"
-  },
-  {
-   "id": "games-ported",
-   "name": "Games (ported)",
-   "description": "Ported classic games",
-   "category": "Games",
-   "repo": "gnustep/gap",
-   "listedIn": "Build.app"
-  },
-  {
-   "id": "games-user",
-   "name": "Games (user)",
-   "description": "Play a collection of small games",
-   "category": "Games",
-   "repo": "gnustep/gap",
    "listedIn": "Build.app"
   },
   {
@@ -858,6 +826,14 @@
    "listedIn": "gershwin-components"
   },
   {
+   "id": "nextspim",
+   "name": "NeXTspim",
+   "description": "An AppKit front end for the SPIM MIPS simulator, with debugging controls.",
+   "category": "Developer Tools",
+   "repo": "nu-gap/apps-nextspim",
+   "listedIn": "nu-gap"
+  },
+  {
    "id": "nfsconfig",
    "name": "NFSConfig",
    "description": "Tool for configuring NFS file sharing",
@@ -897,7 +873,8 @@
    "description": "Keep quick notes in a simple list",
    "category": "Productivity",
    "repo": "nu-gap/apps-notes",
-   "listedIn": "nu-gap"
+   "listedIn": "nu-gap",
+   "appName": "Folio"
   },
   {
    "id": "nx-void",
@@ -1014,6 +991,14 @@
    "listedIn": "Build.app"
   },
   {
+   "id": "quassel",
+   "name": "Quassel",
+   "description": "Chat on IRC through your Quassel core: your networks and channels, the whole chat log and who's in each channel",
+   "category": "Internet",
+   "repo": "pkgdemon/iquassel",
+   "listedIn": "NextBSD"
+  },
+  {
    "id": "remotedesk",
    "name": "RemoteDesk",
    "description": "Remote desktop and VNC client",
@@ -1062,6 +1047,14 @@
    "repo": "gershwin-desktop/gershwin-components",
    "path": "Screenshot",
    "listedIn": "gershwin-components"
+  },
+  {
+   "id": "server",
+   "name": "Server",
+   "description": "Manage this NextBSD computer and the others on your network from one window: users, storage, jails, updates and logs",
+   "category": "System",
+   "repo": "nextbsd/apps-server",
+   "listedIn": "NextBSD"
   },
   {
    "id": "sharing",
@@ -1339,14 +1332,6 @@
    "description": "Keep a persistent bar pinned at the top of the screen",
    "category": "System",
    "repo": "gnustep/apps-topbar",
-   "listedIn": "Build.app"
-  },
-  {
-   "id": "util",
-   "name": "Util",
-   "description": "Ported utility applications",
-   "category": "Utilities",
-   "repo": "gnustep/gap",
    "listedIn": "Build.app"
   },
   {
