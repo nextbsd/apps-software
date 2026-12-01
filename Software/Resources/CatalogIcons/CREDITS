@@ -12,24 +12,6 @@ code, not these.
 
 Made by catalog/fetch-icons.py.
 
-browser.tiff
-  App:      Browser
-  Project:  https://github.com/nextbsd/apps-browser
-  Source:   Resources/Browser.tiff
-  License:  MIT (LICENSE)
-
-server.png
-  App:      Server
-  Project:  https://github.com/nextbsd/apps-server
-  Source:   Resources/Server.png
-  License:  BSD-2-Clause (LICENSE)
-
-quassel.png
-  App:      Quassel
-  Project:  https://github.com/pkgdemon/iquassel
-  Source:   gnustep/UI/Quassel.png
-  License:  see file (LICENSE)
-
 aclock.tiff
   App:      AClock
   Project:  https://github.com/nu-gap/apps-aclock
@@ -60,6 +42,12 @@ bean.png
   Source:   icn-beanapp.icns
   License:  no LICENSE or COPYING file found
 
+billiards.png
+  App:      Billiards
+  Project:  https://github.com/gcasa/Billiards
+  Source:   Billiards/Assets.xcassets/AppIcon.appiconset/AppIcon-128.png
+  License:  GPL-3.0 (LICENSE)
+
 books.png
   App:      Books
   Project:  https://github.com/gershwin-desktop/gershwin-components
@@ -71,6 +59,12 @@ breakout.png
   Project:  https://github.com/gcasa/Breakout
   Source:   Resources/Breakout.iconset/icon_512x512.png
   License:  GPL-3.0 (LICENSE)
+
+browser.tiff
+  App:      Browser
+  Project:  https://github.com/nextbsd/apps-browser
+  Source:   Resources/Browser.tiff
+  License:  MIT (LICENSE)
 
 brutus.png
   App:      Brutus
@@ -270,12 +264,6 @@ helpviewer.tiff
   Source:   Resources/HelpViewer.tiff
   License:  GPL-2.0 (COPYING)
 
-installer.tiff
-  App:      Installer
-  Project:  https://github.com/nu-gap/apps-installer
-  Source:   Installer.app.tiff
-  License:  GPL-2.0 (COPYING)
-
 jigsaw.tiff
   App:      Jigsaw
   Project:  https://github.com/nu-gap/apps-jigsaw
@@ -372,6 +360,18 @@ netcheck.tiff
   Source:   Resources/NetCheck.tiff
   License:  no LICENSE or COPYING file found
 
+nextspim.tiff
+  App:      NeXTspim
+  Project:  https://github.com/nu-gap/apps-nextspim
+  Source:   spim.tiff
+  License:  no LICENSE or COPYING file found
+
+nfsconfig.png
+  App:      NFSConfig
+  Project:  https://github.com/nu-gap/apps-nfsconfig
+  Source:   NFSConfig.png
+  License:  GPL-2.0 (COPYING)
+
 nfsmanager.png
   App:      NFSManager
   Project:  https://github.com/gnustep/apps-nfsmanager
@@ -420,6 +420,12 @@ projectcenter.tiff
   Source:   Images/ProjectCenter.tiff
   License:  GPL-3.0 (COPYING)
 
+quassel.png
+  App:      Quassel
+  Project:  https://github.com/pkgdemon/iquassel
+  Source:   gnustep/UI/Quassel.png
+  License:  see LICENSE
+
 remotedesk.tiff
   App:      RemoteDesk
   Project:  https://github.com/nu-gap/apps-remotedesk
@@ -442,6 +448,12 @@ screenshot.png
   App:      Screenshot
   Project:  https://github.com/gershwin-desktop/gershwin-components
   Source:   Screenshot/Resources/Screenshot.png
+  License:  BSD-2-Clause (LICENSE)
+
+server.png
+  App:      Server
+  Project:  https://github.com/nextbsd/apps-server
+  Source:   Resources/Server.png
   License:  BSD-2-Clause (LICENSE)
 
 simpleagenda.tiff

@@ -19,78 +19,6 @@
 	<array>
 		<dict>
 			<key>Identifier</key>
-			<string>browser</string>
-			<key>Name</key>
-			<string>Browser</string>
-			<key>AppName</key>
-			<string>Browser</string>
-			<key>Description</key>
-			<string>Browse the web with real WebKit: tabs, a smart address bar, and video and audio</string>
-			<key>Category</key>
-			<string>Internet</string>
-			<key>Origin</key>
-			<string>NextBSD</string>
-			<key>ListedIn</key>
-			<string>NextBSD</string>
-			<key>Repository</key>
-			<string>nextbsd/apps-browser</string>
-			<key>GitURL</key>
-			<string>https://github.com/nextbsd/apps-browser</string>
-			<key>Icon</key>
-			<string>browser.tiff</string>
-			<key>IconSource</key>
-			<string>Resources/Browser.tiff</string>
-		</dict>
-		<dict>
-			<key>Identifier</key>
-			<string>server</string>
-			<key>Name</key>
-			<string>Server</string>
-			<key>AppName</key>
-			<string>Server</string>
-			<key>Description</key>
-			<string>Manage this NextBSD computer and the others on your network from one window: users, storage, jails, updates and logs</string>
-			<key>Category</key>
-			<string>System</string>
-			<key>Origin</key>
-			<string>NextBSD</string>
-			<key>ListedIn</key>
-			<string>NextBSD</string>
-			<key>Repository</key>
-			<string>nextbsd/apps-server</string>
-			<key>GitURL</key>
-			<string>https://github.com/nextbsd/apps-server</string>
-			<key>Icon</key>
-			<string>server.png</string>
-			<key>IconSource</key>
-			<string>Resources/Server.png</string>
-		</dict>
-		<dict>
-			<key>Identifier</key>
-			<string>quassel</string>
-			<key>Name</key>
-			<string>Quassel</string>
-			<key>AppName</key>
-			<string>Quassel</string>
-			<key>Description</key>
-			<string>Chat on IRC through your Quassel core: your networks and channels, the whole chat log and who's in each channel</string>
-			<key>Category</key>
-			<string>Internet</string>
-			<key>Origin</key>
-			<string>NextBSD</string>
-			<key>ListedIn</key>
-			<string>NextBSD</string>
-			<key>Repository</key>
-			<string>pkgdemon/iquassel</string>
-			<key>GitURL</key>
-			<string>https://github.com/pkgdemon/iquassel</string>
-			<key>Icon</key>
-			<string>quassel.png</string>
-			<key>IconSource</key>
-			<string>gnustep/UI/Quassel.png</string>
-		</dict>
-		<dict>
-			<key>Identifier</key>
 			<string>aclock</string>
 			<key>Name</key>
 			<string>AClock</string>
@@ -227,6 +155,34 @@
 		</dict>
 		<dict>
 			<key>Identifier</key>
+			<string>billiards</string>
+			<key>Name</key>
+			<string>Billiards</string>
+			<key>AppName</key>
+			<string>Billiards</string>
+			<key>Description</key>
+			<string>Play pool with smooth, animated ball physics</string>
+			<key>Category</key>
+			<string>Games</string>
+			<key>Origin</key>
+			<string>Gershwin</string>
+			<key>ListedIn</key>
+			<string>Build.app</string>
+			<key>Repository</key>
+			<string>gcasa/Billiards</string>
+			<key>GitURL</key>
+			<string>https://github.com/gcasa/Billiards</string>
+			<key>Alternatives</key>
+			<array>
+				<string>nu-gap/Billiards</string>
+			</array>
+			<key>Icon</key>
+			<string>billiards.png</string>
+			<key>IconSource</key>
+			<string>Billiards/Assets.xcassets/AppIcon.appiconset/AppIcon-128.png</string>
+		</dict>
+		<dict>
+			<key>Identifier</key>
 			<string>books</string>
 			<key>Name</key>
 			<string>Books</string>
@@ -276,6 +232,30 @@
 			<string>breakout.png</string>
 			<key>IconSource</key>
 			<string>Resources/Breakout.iconset/icon_512x512.png</string>
+		</dict>
+		<dict>
+			<key>Identifier</key>
+			<string>browser</string>
+			<key>Name</key>
+			<string>Browser</string>
+			<key>AppName</key>
+			<string>Browser</string>
+			<key>Description</key>
+			<string>Browse the web with real WebKit: tabs, a smart address bar, and video and audio</string>
+			<key>Category</key>
+			<string>Internet</string>
+			<key>Origin</key>
+			<string>NextBSD</string>
+			<key>ListedIn</key>
+			<string>NextBSD</string>
+			<key>Repository</key>
+			<string>nextbsd/apps-browser</string>
+			<key>GitURL</key>
+			<string>https://github.com/nextbsd/apps-browser</string>
+			<key>Icon</key>
+			<string>browser.tiff</string>
+			<key>IconSource</key>
+			<string>Resources/Browser.tiff</string>
 		</dict>
 		<dict>
 			<key>Identifier</key>
@@ -1549,6 +1529,58 @@
 		</dict>
 		<dict>
 			<key>Identifier</key>
+			<string>nextspim</string>
+			<key>Name</key>
+			<string>NeXTspim</string>
+			<key>AppName</key>
+			<string>NeXTspim</string>
+			<key>Description</key>
+			<string>An AppKit front end for the SPIM MIPS simulator, with debugging controls.</string>
+			<key>Category</key>
+			<string>Developer Tools</string>
+			<key>Origin</key>
+			<string>nu-gap</string>
+			<key>ListedIn</key>
+			<string>nu-gap</string>
+			<key>Repository</key>
+			<string>nu-gap/apps-nextspim</string>
+			<key>GitURL</key>
+			<string>https://github.com/nu-gap/apps-nextspim</string>
+			<key>Icon</key>
+			<string>nextspim.tiff</string>
+			<key>IconSource</key>
+			<string>spim.tiff</string>
+		</dict>
+		<dict>
+			<key>Identifier</key>
+			<string>nfsconfig</string>
+			<key>Name</key>
+			<string>NFSConfig</string>
+			<key>AppName</key>
+			<string>NFSConfig</string>
+			<key>Description</key>
+			<string>Tool for configuring NFS file sharing</string>
+			<key>Category</key>
+			<string>System</string>
+			<key>Origin</key>
+			<string>nu-gap</string>
+			<key>ListedIn</key>
+			<string>Build.app</string>
+			<key>Repository</key>
+			<string>nu-gap/apps-nfsconfig</string>
+			<key>GitURL</key>
+			<string>https://github.com/nu-gap/apps-nfsconfig</string>
+			<key>Alternatives</key>
+			<array>
+				<string>gnustep/gap/system-apps/NFSConfig</string>
+			</array>
+			<key>Icon</key>
+			<string>nfsconfig.png</string>
+			<key>IconSource</key>
+			<string>NFSConfig.png</string>
+		</dict>
+		<dict>
+			<key>Identifier</key>
 			<string>nfsmanager</string>
 			<key>Name</key>
 			<string>NFSManager</string>
@@ -1757,6 +1789,30 @@
 		</dict>
 		<dict>
 			<key>Identifier</key>
+			<string>quassel</string>
+			<key>Name</key>
+			<string>Quassel</string>
+			<key>AppName</key>
+			<string>Quassel</string>
+			<key>Description</key>
+			<string>Chat on IRC through your Quassel core: your networks and channels, the whole chat log and who's in each channel</string>
+			<key>Category</key>
+			<string>Internet</string>
+			<key>Origin</key>
+			<string>NextBSD</string>
+			<key>ListedIn</key>
+			<string>NextBSD</string>
+			<key>Repository</key>
+			<string>pkgdemon/iquassel</string>
+			<key>GitURL</key>
+			<string>https://github.com/pkgdemon/iquassel</string>
+			<key>Icon</key>
+			<string>quassel.png</string>
+			<key>IconSource</key>
+			<string>gnustep/UI/Quassel.png</string>
+		</dict>
+		<dict>
+			<key>Identifier</key>
 			<string>remotedesk</string>
 			<key>Name</key>
 			<string>RemoteDesk</string>
@@ -1862,6 +1918,30 @@
 			<string>screenshot.png</string>
 			<key>IconSource</key>
 			<string>Screenshot/Resources/Screenshot.png</string>
+		</dict>
+		<dict>
+			<key>Identifier</key>
+			<string>server</string>
+			<key>Name</key>
+			<string>Server</string>
+			<key>AppName</key>
+			<string>Server</string>
+			<key>Description</key>
+			<string>Manage this NextBSD computer and the others on your network from one window: users, storage, jails, updates and logs</string>
+			<key>Category</key>
+			<string>System</string>
+			<key>Origin</key>
+			<string>NextBSD</string>
+			<key>ListedIn</key>
+			<string>NextBSD</string>
+			<key>Repository</key>
+			<string>nextbsd/apps-server</string>
+			<key>GitURL</key>
+			<string>https://github.com/nextbsd/apps-server</string>
+			<key>Icon</key>
+			<string>server.png</string>
+			<key>IconSource</key>
+			<string>Resources/Server.png</string>
 		</dict>
 		<dict>
 			<key>Identifier</key>
