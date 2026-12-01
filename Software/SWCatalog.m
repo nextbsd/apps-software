@@ -3,6 +3,13 @@
  * SPDX-License-Identifier: BSD-2-Clause
  */
 
+#include <sys/stat.h>
+#include <errno.h>
+#include <fcntl.h>
+#include <string.h>
+#include <time.h>
+#include <unistd.h>
+
 #import "SWCatalog.h"
 #import <GNUstepBase/GNUstep.h>
 
@@ -316,6 +323,149 @@ SWBundleVersion (NSDictionary *info)
         }
     }
   ASSIGN (installed, found);
+}
+
+/* The user's Trash, as File Viewer keeps it (FVOperations +homeTrash). */
+static NSString *
+SWHomeTrash (void)
+{
+  NSString *base = [[[NSProcessInfo processInfo] environment]
+                      objectForKey:@"XDG_DATA_HOME"];
+
+  if (![base isAbsolutePath])
+    base = [NSHomeDirectory () stringByAppendingPathComponent:@".local/share"];
+  return [base stringByAppendingPathComponent:@"Trash"];
+}
+
+/* Moves path into the Trash with its .trashinfo, as File Viewer does, so
+   the Trash can put it back. */
+static BOOL
+SWTrashPath (NSString *path, NSString **why)
+{
+  NSString *root = SWHomeTrash ();
+  NSString *dirs[3];
+  NSString *name, *info, *dest;
+  NSMutableString *encoded = [NSMutableString string];
+  const unsigned char *bytes;
+  struct stat st;
+  char date[40];
+  time_t now;
+  struct tm local;
+  NSData *data;
+  int i, fd;
+  BOOL ok;
+
+  dirs[0] = root;
+  dirs[1] = [root stringByAppendingPathComponent:@"files"];
+  dirs[2] = [root stringByAppendingPathComponent:@"info"];
+  [[NSFileManager defaultManager]
+    createDirectoryAtPath:[root stringByDeletingLastPathComponent]
+    withIntermediateDirectories:YES attributes:nil error:NULL];
+  for (i = 0; i < 3; i++)
+    {
+      if (mkdir ([dirs[i] fileSystemRepresentation], 0700) != 0 && errno != EEXIST)
+        {
+          *why = [NSString stringWithFormat:@"The Trash can't be made: %s.",
+                           strerror (errno)];
+          return NO;
+        }
+      if (lstat ([dirs[i] fileSystemRepresentation], &st) != 0
+          || !S_ISDIR (st.st_mode) || st.st_uid != getuid ())
+        {
+          *why = @"The Trash isn't a folder of yours.";
+          return NO;
+        }
+    }
+  name = [[NSProcessInfo processInfo] globallyUniqueString];
+  info = [dirs[2] stringByAppendingPathComponent:
+                    [name stringByAppendingString:@".trashinfo"]];
+  dest = [dirs[1] stringByAppendingPathComponent:name];
+  for (bytes = (const unsigned char *)[path fileSystemRepresentation];
+       *bytes; bytes++)
+    {
+      unsigned char c = *bytes;
+      if ((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z')
+          || (c >= '0' && c <= '9') || c == '/' || c == '-' || c == '_'
+          || c == '.' || c == '~')
+        [encoded appendFormat:@"%c", c];
+      else
+        [encoded appendFormat:@"%%%02X", c];
+    }
+  now = time (NULL);
+  localtime_r (&now, &local);
+  strftime (date, sizeof (date), "%Y-%m-%dT%H:%M:%S", &local);
+  data = [[NSString stringWithFormat:@"[Trash Info]\nPath=%@\nDeletionDate=%s\n",
+                    encoded, date] dataUsingEncoding:NSUTF8StringEncoding];
+  fd = open ([info fileSystemRepresentation],
+             O_WRONLY | O_CREAT | O_EXCL | O_NOFOLLOW, 0600);
+  if (fd < 0)
+    {
+      *why = @"The Trash's record of it can't be written.";
+      return NO;
+    }
+  ok = write (fd, [data bytes], [data length]) == (ssize_t)[data length];
+  if (close (fd) != 0)
+    ok = NO;
+  if (!ok || rename ([path fileSystemRepresentation],
+                     [dest fileSystemRepresentation]) != 0)
+    {
+      *why = [NSString stringWithFormat:@"It can't be moved to the Trash: %s.",
+                       strerror (errno)];
+      unlink ([info fileSystemRepresentation]);
+      return NO;
+    }
+  return YES;
+}
+
+- (BOOL)canRemoveApp:(NSDictionary *)app
+{
+  NSDictionary *info = [self installInfoForApp:app];
+  NSString *path = [info objectForKey:@"Path"];
+  struct stat st;
+
+  if (info == nil
+      || SWLocationNeedsAdmin ([[info objectForKey:@"Location"] intValue]))
+    return NO;
+  /* Not Workspace's links to NextBSD's own apps (~/Applications/TextEdit.app
+     -> /System/Applications/TextEdit.app), nor anything under /System. */
+  if (lstat ([path fileSystemRepresentation], &st) != 0 || S_ISLNK (st.st_mode))
+    return NO;
+  path = [path stringByResolvingSymlinksInPath];
+  return ![path hasPrefix:@"/System/"];
+}
+
+- (BOOL)removeApp:(NSDictionary *)app error:(NSString **)why
+{
+  NSDictionary *info = [self installInfoForApp:app];
+  NSString *identifier = [app objectForKey:@"Identifier"];
+  NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
+  NSMutableDictionary *d;
+  NSString *keys[2] = { SWInstalledAppsKey, SWInstalledCommitsKey };
+  int i;
+
+  if (info == nil)
+    {
+      *why = @"It isn't installed.";
+      return NO;
+    }
+  if (![self canRemoveApp:app])
+    {
+      *why = @"It's installed for everyone, and removing it needs an "
+             @"administrator.";
+      return NO;
+    }
+  if (!SWTrashPath ([info objectForKey:@"Path"], why))
+    return NO;
+  for (i = 0; i < 2; i++)
+    {
+      d = [NSMutableDictionary dictionaryWithDictionary:
+                                 [defaults dictionaryForKey:keys[i]]];
+      [d removeObjectForKey:identifier];
+      [defaults setObject:d forKey:keys[i]];
+    }
+  [defaults synchronize];
+  [self rescanInstalled];
+  return YES;
 }
 
 - (BOOL)isNextBSDAppName:(NSString *)name

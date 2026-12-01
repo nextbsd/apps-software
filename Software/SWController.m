@@ -504,6 +504,71 @@ SWTable (NSScrollView *scroll, NSArray *columns, id owner)
     [self openApp:[installedApps objectAtIndex:row]];
 }
 
+/* Remove…: asks, then moves the app to the Trash (SWCatalog
+   -removeApp:error:). Its documents and preferences stay, as on a Mac. */
+- (void)removeApp:(NSDictionary *)app
+{
+  NSString *name = [app objectForKey:@"Name"];
+  NSString *why = nil;
+
+  if (app == nil)
+    return;
+  if (![catalog canRemoveApp:app])
+    {
+      NSDictionary *info = [catalog installInfoForApp:app];
+
+      if (SWLocationNeedsAdmin ([[info objectForKey:@"Location"] intValue]))
+        NSRunAlertPanel (@"Software",
+                         @"%@ is installed for everyone on this computer. "
+                         @"Removing it needs an administrator.",
+                         @"OK", nil, nil, name);
+      else
+        NSRunAlertPanel (@"Software",
+                         @"%@ comes with NextBSD and can't be removed.",
+                         @"OK", nil, nil, name);
+      return;
+    }
+  /* not while it's being built (a finished installer stays for its log) */
+  if ([[installers objectForKey:[app objectForKey:@"Identifier"]] isRunning])
+    return;
+  if (NSRunAlertPanel ([NSString stringWithFormat:@"Remove %@?", name],
+                       @"%@ is moved to the Trash. Your documents and its "
+                       @"preferences stay.",
+                       @"Move to Trash", @"Cancel", nil, name)
+      != NSAlertDefaultReturn)
+    return;
+  if (![catalog removeApp:app error:&why])
+    {
+      NSRunAlertPanel (@"Software", @"%@ couldn't be removed. %@",
+                       @"OK", nil, nil, name, why ?: @"");
+      return;
+    }
+  [updates markCurrent:[app objectForKey:@"Identifier"]];
+  [self setStatus:[NSString stringWithFormat:@"%@ was moved to the Trash.",
+                            name]];
+  [sourceList reloadData];
+  if ([[route objectForKey:@"View"] isEqual:@"List"])
+    {
+      [appTable reloadData];
+      [self showDetail];
+    }
+  else if (![[route objectForKey:@"View"] isEqual:@"Featured"])
+    [self show];
+}
+
+- (void)remove:(id)sender
+{
+  [self removeApp:[catalog appWithIdentifier:[[sender cell] representedObject]]];
+}
+
+- (void)removeInstalled:(id)sender
+{
+  NSInteger row = [installedTable selectedRow];
+
+  if (row >= 0 && row < (NSInteger) [installedApps count])
+    [self removeApp:[installedApps objectAtIndex:row]];
+}
+
 - (void)showInstalledInStore:(id)sender
 {
   NSInteger row = [installedTable selectedRow];
@@ -1922,6 +1987,16 @@ SWAddFact (NSView *view, CGFloat y, CGFloat width, NSString *label,
       [label setAlignment:NSCenterTextAlignment];
       [view addSubview:label];
       y += 15 + NSHeight ([label frame]) + 6;
+      /* Removing: the user's own apps; the others need an administrator
+         (nextbsd/apps-software#4). */
+      if ([catalog canRemoveApp:app])
+        {
+          button = SWButton (NSMakeRect (x + 15, y, w - 30, 24), @"Remove…",
+                             self, @selector (remove:));
+          [[button cell] setRepresentedObject:identifier];
+          [view addSubview:button];
+          y += 30;
+        }
     }
   else
     {
@@ -2090,10 +2165,10 @@ SWAddFact (NSView *view, CGFloat y, CGFloat width, NSString *label,
                      @"Show in Store", self, @selector (showInstalledInStore:));
   [button setAutoresizingMask:NSViewMinXMargin | NSViewMaxYMargin];
   [body addSubview:button];
-  [body addSubview:SWLabel (NSMakeRect (0, 4, NSWidth (b) - 250, 16),
-                            @"Removing apps comes with removal "
-                            @"(nextbsd/apps-software#6).", SWFont (11),
-                            SWSecondaryTextColor ())];
+  button = SWButton (NSMakeRect (NSWidth (b) - 344, 0, 100, 24),
+                     @"Remove…", self, @selector (removeInstalled:));
+  [button setAutoresizingMask:NSViewMinXMargin | NSViewMaxYMargin];
+  [body addSubview:button];
   return view;
 }
 
