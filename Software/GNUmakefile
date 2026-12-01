@@ -22,4 +22,17 @@ Software_RESOURCE_FILES = Resources/Software.png Resources/Catalog.plist \
 Software_APPLICATION_ICON = Software.png
 Software_OBJCFLAGS = -Wall -Wextra -Wno-unused-parameter
 
+# This computer and Network (nextbsd/apps-software#4) go through
+# SettingsHelper's SoftwareInstall and SoftwareRemove, with an
+# administrator's approval: NBSettings/ is apps-settings'
+# Frameworks/NBSettings, copied unchanged (nextbsd/apps-settings#28), its
+# client and authorization panel.
+Software_SUBPROJECTS = NBSettings
+Software_INCLUDE_DIRS = -INBSettings
+
+# NextBSD's system libraries live in /usr/lib/system.
+SYSTEM_LIBDIR = /usr/lib/system
+ADDITIONAL_LDFLAGS += -L$(SYSTEM_LIBDIR) -Wl,-rpath,$(SYSTEM_LIBDIR)
+Software_GUI_LIBS += -llaunch -lsystem_kernel
+
 include $(GNUSTEP_MAKEFILES)/application.make

@@ -90,10 +90,14 @@ NSUInteger SWLocationsOffered (void);
 /* Removing an app (nextbsd/apps-software#6): its bundle goes to the
    user's Trash, as File Viewer trashes files (the freedesktop.org Trash,
    which File Viewer's Trash shows and can put back), and its receipts
-   are forgotten. Documents and preferences stay. Only an app in the
-   user's own Applications folder: This computer and Network need an
-   administrator (#4). NO and *why when it can't. */
+   are forgotten. Documents and preferences stay. -removeApp:error: is
+   for the user's own Applications folder; This computer and Network are
+   removed by SettingsHelper with an administrator (SWController, #4).
+   canRemoveApp: never NextBSD's own apps. NO and *why when it can't. */
 - (BOOL)canRemoveApp:(NSDictionary *)app;
+/* Forget an app's receipts (it was removed some other way: SettingsHelper
+   for This computer and Network). */
+- (void)forgetApp:(NSDictionary *)app;
 - (BOOL)removeApp:(NSDictionary *)app error:(NSString **)why;
 
 @end

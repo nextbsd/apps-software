@@ -5,7 +5,14 @@
 
 #import "SWController.h"
 #import "SWViews.h"
+#import "NBAuthorization.h"
+#import "NBAuthorizationPanel.h"
+#import "NBSettingsHelper.h"
 #import <GNUstepBase/GNUstep.h>
+
+/* This computer and Network (nextbsd/apps-software#4): SettingsHelper's
+   SoftwareInstall and SoftwareRemove, an administrator's. */
+#define SWSoftwareRight @"org.nextbsd.settings.software"
 
 /* Layout, in points, from the mockup. */
 #define SWWindowWidth 1120.0
@@ -397,31 +404,21 @@ SWTable (NSScrollView *scroll, NSArray *columns, id owner)
   NSString *identifier = [app objectForKey:@"Identifier"];
   NSMutableArray *libraries = [NSMutableArray array];
   NSArray *requires = [app objectForKey:@"Requires"];
-  SWLocation location = [self locationFor:app];
+  NSDictionary *info = [catalog installInfoForApp:app];
+  /* An update goes where the app is; a new install where it's chosen. */
+  SWLocation location = info != nil
+    ? (SWLocation) [[info objectForKey:@"Location"] intValue]
+    : [self locationFor:app];
   SWInstaller *installer;
   NSString *bundle;
   NSUInteger i;
 
   if (app == nil || [[installers objectForKey:identifier] isRunning])
     return;
-  if (location != SWLocationUser)
-    {
-      NSRunAlertPanel (@"Needs an Administrator",
-                       [NSString stringWithFormat:
-                                   @"Installing for %@ (%@) needs Software's "
-                                 @"privileged helper, which isn't available "
-                                 @"yet. Choose User to install %@ in your "
-                                 @"own Applications folder.",
-                                 SWLocationName (location),
-                                 SWLocationDisplayPath (location),
-                                 [app objectForKey:@"Name"]],
-                       @"OK", nil, nil);
-      return;
-    }
-  /* Installing puts AppName.app in ~/Applications, over whatever is
-     there: never over NextBSD's own app, and only over another app when
-     the user says so. */
-  bundle = [[SWLocationPath (SWLocationUser)
+  /* Installing puts AppName.app in the location's Applications, over
+     whatever is there: never over NextBSD's own app, and only over
+     another app when the user says so. */
+  bundle = [[SWLocationPath (location)
               stringByAppendingPathComponent:[app objectForKey:@"AppName"]]
              stringByAppendingPathExtension:@"app"];
   if ([catalog isNextBSDAppName:[app objectForKey:@"AppName"]]
@@ -443,10 +440,11 @@ SWTable (NSScrollView *scroll, NSArray *columns, id owner)
       && NSRunAlertPanel (@"Replace It?",
                           [NSString stringWithFormat:
                                       @"There's already a %@.app in "
-                                    @"~/Applications that Software didn't "
+                                    @"%@ that Software didn't "
                                     @"install for %@. Installing %@ "
                                     @"replaces it.",
                                     [app objectForKey:@"AppName"],
+                                    SWLocationDisplayPath (location),
                                     [app objectForKey:@"Name"],
                                     [app objectForKey:@"Name"]],
                           @"Cancel", @"Replace", nil)
@@ -462,6 +460,7 @@ SWTable (NSScrollView *scroll, NSArray *columns, id owner)
     }
   installer = AUTORELEASE ([[SWInstaller alloc] initWithApp:app
                                                   libraries:libraries
+                                                   location:location
                                                    delegate:self]);
   [installers setObject:installer forKey:identifier];
   [logs setObject:[NSMutableString string] forKey:identifier];
@@ -515,19 +514,62 @@ SWTable (NSScrollView *scroll, NSArray *columns, id owner)
     return;
   if (![catalog canRemoveApp:app])
     {
-      NSDictionary *info = [catalog installInfoForApp:app];
-
-      if (SWLocationNeedsAdmin ([[info objectForKey:@"Location"] intValue]))
-        NSRunAlertPanel (@"Software",
-                         @"%@ is installed for everyone on this computer. "
-                         @"Removing it needs an administrator.",
-                         @"OK", nil, nil, name);
-      else
-        NSRunAlertPanel (@"Software",
-                         @"%@ comes with NextBSD and can't be removed.",
-                         @"OK", nil, nil, name);
+      NSRunAlertPanel (@"Software",
+                       @"%@ comes with NextBSD and can't be removed.",
+                       @"OK", nil, nil, name);
       return;
     }
+  /* This computer, Network: an administrator, and SettingsHelper removes
+     it (no Trash: it isn't the user's). */
+  {
+    NSDictionary *info = [catalog installInfoForApp:app];
+    SWLocation where = (SWLocation) [[info objectForKey:@"Location"] intValue];
+
+    if (SWLocationNeedsAdmin (where))
+      {
+        NBAuthorization *auth;
+        int status;
+
+        if ([[installers objectForKey:[app objectForKey:@"Identifier"]] isRunning])
+          return;
+        if (NSRunAlertPanel ([NSString stringWithFormat:@"Remove %@?", name],
+                             @"%@ is removed from %@ for everyone on this "
+                             @"computer. Their documents and preferences stay.",
+                             @"Remove", @"Cancel", nil, name,
+                             SWLocationDisplayPath (where))
+            != NSAlertDefaultReturn)
+          return;
+        auth = [NBAuthorization authorizationWithRight:SWSoftwareRight];
+        if (![NBAuthorizationPanel obtainAuthorization:auth
+                                                reason:[NSString stringWithFormat:
+                                                                   @"remove %@", name]
+                                             forWindow:window])
+          return;
+        status = [NBSettingsHelper removeSoftware:
+                                     [[info objectForKey:@"Path"] lastPathComponent]
+                                         location:(int) where
+                                    authorization:auth];
+        if (status != NBAuthorizationOK)
+          {
+            NSRunAlertPanel (@"Software", @"%@ couldn't be removed: %@",
+                             @"OK", nil, nil, name,
+                             [NBAuthorization messageForStatus:status]);
+            return;
+          }
+        [catalog forgetApp:app];
+        [updates markCurrent:[app objectForKey:@"Identifier"]];
+        [self setStatus:[NSString stringWithFormat:@"%@ was removed.", name]];
+        [sourceList reloadData];
+        if ([[route objectForKey:@"View"] isEqual:@"List"])
+          {
+            [appTable reloadData];
+            [self showDetail];
+          }
+        else if (![[route objectForKey:@"View"] isEqual:@"Featured"])
+          [self show];
+        return;
+      }
+  }
   /* not while it's being built (a finished installer stays for its log) */
   if ([[installers objectForKey:[app objectForKey:@"Identifier"]] isRunning])
     return;
@@ -637,9 +679,9 @@ SWTable (NSScrollView *scroll, NSArray *columns, id owner)
       [prefsMatrix setAction:@selector (defaultLocationChanged:)];
       [[box contentView] addSubview:prefsMatrix];
       note = @"You can still choose a different place on each app's "
-        @"Install pop-up. This computer and Network wait for Software's "
-        @"privileged helper; until it's there, apps install for User. "
-        @"Network is offered when this computer is joined to a server.";
+        @"Install pop-up. This computer and Network ask an administrator "
+        @"to approve each install and removal. Network is offered when "
+        @"this computer is joined to a server.";
       [content addSubview:SWWrappingLabel (NSMakeRect (18, 16, 444, 52), note,
                                            SWSmallFont (),
                                            SWSecondaryTextColor ())];
@@ -687,10 +729,51 @@ SWTable (NSScrollView *scroll, NSArray *columns, id owner)
   [detailStep setStringValue:[installer step]];
 }
 
+/* This computer, Network: the build is in the installer's staging folder.
+   An administrator approves (NBAuthorizationPanel), then SettingsHelper
+   copies it into place. The staging folder goes either way. */
+- (void)installStaged:(SWInstaller *)installer
+{
+  NSString *name = [[installer app] objectForKey:@"Name"];
+  SWLocation where = [installer location];
+  NBAuthorization *auth = [NBAuthorization authorizationWithRight:SWSoftwareRight];
+  int status;
+
+  if (![NBAuthorizationPanel obtainAuthorization:auth
+                                          reason:[NSString stringWithFormat:
+                                                             @"install %@ for %@",
+                                                           name,
+                                                           [SWLocationName (where)
+                                                             lowercaseString]]
+                                       forWindow:window])
+    {
+      [installer failAfterBuild:[NSString stringWithFormat:
+                                            @"Not installed: installing for %@ "
+                                          @"needs an administrator's approval.",
+                                          SWLocationName (where)]];
+      [installer removeStaging];
+      return;
+    }
+  status = [NBSettingsHelper installSoftwareFrom:[installer stagingPath]
+                                        location:(int) where
+                                   authorization:auth];
+  [installer removeStaging];
+  if (status == NBAuthorizationOK)
+    [installer noteInstalled];
+  else
+    [installer failAfterBuild:[NSString stringWithFormat:
+                                          @"Built, but it couldn't be copied "
+                                        @"into %@: %@",
+                                        SWLocationDisplayPath (where),
+                                        [NBAuthorization messageForStatus:status]]];
+}
+
 - (void)installerFinished:(SWInstaller *)installer
 {
   NSString *name = [[installer app] objectForKey:@"Name"];
 
+  if ([installer succeeded] && [installer stagingPath] != nil)
+    [self installStaged:installer];
   if ([installer succeeded])
     {
       [catalog recordInstall:[installer app] atPath:[installer installedPath]
@@ -2007,7 +2090,6 @@ SWAddFact (NSView *view, CGFloat y, CGFloat width, NSString *label,
       button = SWButton (NSMakeRect (x + 15, y, w - 30, 26), @"Install", self,
                          @selector (install:));
       [button setKeyEquivalent:@"\r"];
-      [button setEnabled:!SWLocationNeedsAdmin (location)];
       [[button cell] setRepresentedObject:identifier];
       [view addSubview:button];
       y += 32;
@@ -2036,10 +2118,9 @@ SWAddFact (NSView *view, CGFloat y, CGFloat width, NSString *label,
       if (SWLocationNeedsAdmin (location))
         {
           label = SWWrappingLabel (NSMakeRect (x, y, w, 16),
-                                   @"Needs an administrator, through "
-                                   @"Software's privileged helper, which "
-                                   @"isn't available yet.",
-                                   SWFont (11), SWWarningColor ());
+                                   @"For everyone: an administrator "
+                                   @"approves it.",
+                                   SWFont (11), SWSecondaryTextColor ());
           [label setAlignment:NSCenterTextAlignment];
           [view addSubview:label];
           y += NSHeight ([label frame]) + 4;
