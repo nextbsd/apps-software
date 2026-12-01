@@ -423,8 +423,7 @@ SWTrashPath (NSString *path, NSString **why)
   NSString *path = [info objectForKey:@"Path"];
   struct stat st;
 
-  if (info == nil
-      || SWLocationNeedsAdmin ([[info objectForKey:@"Location"] intValue]))
+  if (info == nil)
     return NO;
   /* Not Workspace's links to NextBSD's own apps (~/Applications/TextEdit.app
      -> /System/Applications/TextEdit.app), nor anything under /System. */
@@ -432,6 +431,24 @@ SWTrashPath (NSString *path, NSString **why)
     return NO;
   path = [path stringByResolvingSymlinksInPath];
   return ![path hasPrefix:@"/System/"];
+}
+
+- (void)forgetApp:(NSDictionary *)app
+{
+  NSString *identifier = [app objectForKey:@"Identifier"];
+  NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
+  NSString *keys[2] = { SWInstalledAppsKey, SWInstalledCommitsKey };
+  int i;
+
+  for (i = 0; i < 2; i++)
+    {
+      NSMutableDictionary *d = [NSMutableDictionary dictionaryWithDictionary:
+                                  [defaults dictionaryForKey:keys[i]]];
+      [d removeObjectForKey:identifier];
+      [defaults setObject:d forKey:keys[i]];
+    }
+  [defaults synchronize];
+  [self rescanInstalled];
 }
 
 - (BOOL)removeApp:(NSDictionary *)app error:(NSString **)why
@@ -448,7 +465,8 @@ SWTrashPath (NSString *path, NSString **why)
       *why = @"It isn't installed.";
       return NO;
     }
-  if (![self canRemoveApp:app])
+  if (![self canRemoveApp:app]
+      || SWLocationNeedsAdmin ([[info objectForKey:@"Location"] intValue]))
     {
       *why = @"It's installed for everyone, and removing it needs an "
              @"administrator.";

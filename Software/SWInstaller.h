@@ -14,13 +14,16 @@
  *      (or a GNUmakefile.in);
  *   4. gmake with the catalog's MakeArgs, then gmake install.
  *
- * Every make runs with GNUSTEP_INSTALLATION_DOMAIN=USER on its command
- * line, which overrides a makefile's own value (gershwin-components set
- * SYSTEM), so the app lands in ~/Applications; and with NextBSD's library
- * folders (ADDITIONAL_LIB_DIRS). Nothing runs as root and nothing is
- * written under /System. This computer and Network need the privileged
- * helper (nextbsd/apps-software#4) to copy the built app into place, so
- * only USER is offered for now.
+ * Every make runs with GNUSTEP_INSTALLATION_DOMAIN on its command line,
+ * which overrides a makefile's own value (gershwin-components set
+ * SYSTEM), and with NextBSD's library folders (ADDITIONAL_LIB_DIRS).
+ * For the user, USER: the app lands in ~/Applications. For This computer
+ * and Network (nextbsd/apps-software#4), LOCAL or NETWORK with
+ * DESTDIR=<build folder>/stage: the app and its libraries land in the
+ * staging folder, which the libraries' headers and the app's build are
+ * pointed at, and SettingsHelper's SoftwareInstall copies it into /Local
+ * or /Network once an administrator approves (SWController). Nothing runs
+ * as root here and nothing is written under /System.
  *
  * The tools run through GNUstep.sh, so gmake and gnustep-config are found
  * whatever the session's PATH. Progress is a share for each step, and in
@@ -29,6 +32,7 @@
  */
 
 #import <Foundation/Foundation.h>
+#import "SWCatalog.h"
 
 @class SWInstaller;
 
@@ -61,10 +65,18 @@
   NSString *installedPath;
   NSString *builtCommit;	/* the app's commit, from its clone */
   NSDate *builtCommitDate;
+  SWLocation location;
+  NSString *stagingDir;		/* This computer, Network: DESTDIR */
 }
 
 - (id)initWithApp:(NSDictionary *)app
         libraries:(NSArray *)libraries
+         delegate:(id<SWInstallerDelegate>)delegate;
+/* For This computer or Network: built into a staging folder for
+   SettingsHelper to copy into place. */
+- (id)initWithApp:(NSDictionary *)app
+        libraries:(NSArray *)libraries
+         location:(SWLocation)location
          delegate:(id<SWInstallerDelegate>)delegate;
 
 - (void)start;
@@ -77,7 +89,19 @@
 - (NSString *)step;		/* "Building GMines…" */
 - (NSString *)result;
 - (NSString *)logPath;		/* ~/Library/Logs/Software/<Identifier>.log */
-- (NSString *)installedPath;
+- (NSString *)installedPath;	/* where it is, or goes for an admin
+				   location */
+- (SWLocation)location;
+/* This computer, Network: the DESTDIR the build installed into, whose
+   Local (or Network) folder SoftwareInstall copies; nil for the user. */
+- (NSString *)stagingPath;
+/* Done with the staging folder (copied, or given up): the build folder
+   goes. */
+- (void)removeStaging;
+/* The copy into place failed or wasn't approved. */
+- (void)failAfterBuild:(NSString *)reason;
+/* The copy into place is done. */
+- (void)noteInstalled;
 /* The commit the app was built from and its date; nil if git couldn't
    say. */
 - (NSString *)builtCommit;

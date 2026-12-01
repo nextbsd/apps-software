@@ -9,9 +9,27 @@
 #include <stdlib.h>
 #include <string.h>
 
-/* The domain Software builds for until the helper can copy into
-   /Local/Applications and /Network/Applications. */
-#define SWDomainArgument @"GNUSTEP_INSTALLATION_DOMAIN=USER"
+/* The GNUstep domain for a location, and its top folder in a staging
+   folder (DESTDIR) and on disk. */
+static NSString *
+SWDomainArgument (SWLocation location)
+{
+  switch (location)
+    {
+    case SWLocationLocal:
+      return @"GNUSTEP_INSTALLATION_DOMAIN=LOCAL";
+    case SWLocationNetwork:
+      return @"GNUSTEP_INSTALLATION_DOMAIN=NETWORK";
+    default:
+      return @"GNUSTEP_INSTALLATION_DOMAIN=USER";
+    }
+}
+
+static NSString *
+SWDomainFolder (SWLocation location)
+{
+  return location == SWLocationNetwork ? @"Network" : @"Local";
+}
 
 /* Where NextBSD keeps the libraries apps link besides GNUstep's own
    (libBlocksRuntime and friends, and X11's). In the environment, not on
@@ -60,8 +78,18 @@ SWGNUstepScript (void)
         libraries:(NSArray *)theLibraries
          delegate:(id<SWInstallerDelegate>)aDelegate
 {
+  return [self initWithApp:anApp libraries:theLibraries
+                  location:SWLocationUser delegate:aDelegate];
+}
+
+- (id)initWithApp:(NSDictionary *)anApp
+        libraries:(NSArray *)theLibraries
+         location:(SWLocation)aLocation
+         delegate:(id<SWInstallerDelegate>)aDelegate
+{
   if ((self = [super init]) != nil)
     {
+      location = aLocation;
       app = RETAIN (anApp);
       libraries = RETAIN (theLibraries);
       delegate = aDelegate;
@@ -86,7 +114,41 @@ SWGNUstepScript (void)
   RELEASE (installedPath);
   RELEASE (builtCommit);
   RELEASE (builtCommitDate);
+  RELEASE (stagingDir);
   [super dealloc];
+}
+
+- (SWLocation)location
+{
+  return location;
+}
+
+- (NSString *)stagingPath
+{
+  return stagingDir;
+}
+
+- (void)removeStaging
+{
+  if (workDir != nil)
+    [[NSFileManager defaultManager] removeItemAtPath:workDir error:NULL];
+  DESTROY (stagingDir);
+}
+
+- (void)noteInstalled
+{
+  ASSIGN (result, ([NSString stringWithFormat:@"Installed in %@.",
+                             installedPath]));
+  ASSIGN (step, result);
+  [self log:[NSString stringWithFormat:@"\n%@\n", result]];
+}
+
+- (void)failAfterBuild:(NSString *)reason
+{
+  succeeded = NO;
+  ASSIGN (result, reason);
+  ASSIGN (step, reason);
+  [self log:[NSString stringWithFormat:@"\n%@\n", reason]];
 }
 
 - (void)start
@@ -204,8 +266,9 @@ SWGNUstepScript (void)
     ok = NO;
   [lock unlock];
   succeeded = ok;
-  /* A failed build's folder stays for a look; the log says where. */
-  if (ok && workDir != nil)
+  /* A failed build's folder stays for a look; the log says where. A
+     staged one stays for SettingsHelper to copy (-removeStaging). */
+  if (ok && workDir != nil && stagingDir == nil)
     [[NSFileManager defaultManager] removeItemAtPath:workDir error:NULL];
   [self performSelectorOnMainThread:@selector (mainFinished:)
                          withObject:nil
@@ -249,6 +312,21 @@ SWGNUstepScript (void)
   free (path);
   [self log:[NSString stringWithFormat:@"Building %@ (%@) in %@\n", name,
                       [app objectForKey:@"GitURL"], workDir]];
+  /* This computer, Network: everything installs into a staging folder in
+     the build folder (which mkdtemp made the user's, 0700), for
+     SettingsHelper to copy into place. */
+  if (location != SWLocationUser)
+    {
+      ASSIGN (stagingDir, [workDir stringByAppendingPathComponent:@"stage"]);
+      if (![[NSFileManager defaultManager] createDirectoryAtPath:stagingDir
+                                     withIntermediateDirectories:NO
+                                                      attributes:nil
+                                                           error:NULL])
+        {
+          [self fail:@"Couldn't make a folder to install into."];
+          return NO;
+        }
+    }
 
   [self setStep:[NSString stringWithFormat:@"Downloading %@…", name]
        progress:0.02];
@@ -337,6 +415,31 @@ SWGNUstepScript (void)
       return NO;
     }
 
+  if (stagingDir != nil)
+    {
+      NSString *staged = [[[stagingDir
+                             stringByAppendingPathComponent:SWDomainFolder (location)]
+                            stringByAppendingPathComponent:@"Applications"]
+                           stringByAppendingPathComponent:
+                             [appName stringByAppendingPathExtension:@"app"]];
+
+      if (![[NSFileManager defaultManager] fileExistsAtPath:staged])
+        {
+          [self fail:[NSString stringWithFormat:
+                                 @"%@ built, but installed no %@.app. The "
+                               @"log says where it went.", name, appName]];
+          return NO;
+        }
+      ASSIGN (installedPath, [SWLocationPath (location)
+                               stringByAppendingPathComponent:
+                                 [appName stringByAppendingPathExtension:@"app"]]);
+      ASSIGN (result, ([NSString stringWithFormat:
+                                   @"Built. Installing it for %@ needs an "
+                                 @"administrator.", SWLocationName (location)]));
+      [self log:[NSString stringWithFormat:@"\n%@\n", result]];
+      [self setStep:result progress:SWBuildDone];
+      return YES;
+    }
   product = [[home stringByAppendingPathComponent:@"Applications"]
               stringByAppendingPathComponent:
                 [appName stringByAppendingPathExtension:@"app"]];
@@ -413,7 +516,24 @@ SWGNUstepScript (void)
 
   [argv addObjectsFromArray:arguments];
   [env setObject:@"0" forKey:@"GIT_TERMINAL_PROMPT"];
-  [env setObject:SWLibraryDirs forKey:@"ADDITIONAL_LIB_DIRS"];
+  if (stagingDir != nil)
+    {
+      /* The libraries built for this app are in the staging folder, not
+         yet in /Local: build against them there. */
+      NSString *lib = [[stagingDir stringByAppendingPathComponent:
+                                     SWDomainFolder (location)]
+                        stringByAppendingPathComponent:@"Library"];
+
+      [env setObject:[NSString stringWithFormat:@"%@ -L%@/Libraries",
+                               SWLibraryDirs, lib]
+              forKey:@"ADDITIONAL_LIB_DIRS"];
+      [env setObject:[NSString stringWithFormat:@"-I%@/Headers", lib]
+              forKey:@"ADDITIONAL_INCLUDE_DIRS"];
+      [env setObject:[NSString stringWithFormat:@"%@/Libraries", lib]
+              forKey:@"LD_LIBRARY_PATH"];
+    }
+  else
+    [env setObject:SWLibraryDirs forKey:@"ADDITIONAL_LIB_DIRS"];
   t = AUTORELEASE ([[NSTask alloc] init]);
   [t setLaunchPath:@"/bin/sh"];
   [t setArguments:argv];
@@ -557,7 +677,9 @@ SWGNUstepScript (void)
 
   if ([extra isKindOfClass:[NSArray class]])
     [args addObjectsFromArray:extra];
-  [args addObject:SWDomainArgument];
+  [args addObject:SWDomainArgument (location)];
+  if (stagingDir != nil)
+    [args addObject:[@"DESTDIR=" stringByAppendingString:stagingDir]];
   [args addObjectsFromArray:targets];
   return [self runTool:args inDirectory:directory] == 0;
 }
