@@ -481,8 +481,13 @@ SWTable (NSScrollView *scroll, NSArray *columns, id owner)
 
 - (void)locationChanged:(id)sender
 {
-  NSString *identifier = [[sender cell] representedObject];
+  /* Each item carries the app's identifier: GNUstep's pop-up cell keeps
+     its represented object in the selected item, so the cell's own is
+     the new choice's, not the one set when the pop-up was made. */
+  NSString *identifier = [[sender selectedItem] representedObject];
 
+  if (identifier == nil)
+    return;
   [locationChoices setObject:[NSNumber numberWithInteger:
                                          [sender indexOfSelectedItem]]
                       forKey:identifier];
@@ -2102,9 +2107,11 @@ SWAddFact (NSView *view, CGFloat y, CGFloat width, NSString *label,
                              initWithFrame:NSMakeRect (x + 15, y, w - 30, 22)
                                  pullsDown:NO]);
       for (i = 0; i < (int) SWLocationsOffered (); i++)
-        [popup addItemWithTitle:SWLocationName ((SWLocation) i)];
+        {
+          [popup addItemWithTitle:SWLocationName ((SWLocation) i)];
+          [[popup lastItem] setRepresentedObject:identifier];
+        }
       [popup selectItemAtIndex:location];
-      [[popup cell] setRepresentedObject:identifier];
       [popup setTarget:self];
       [popup setAction:@selector (locationChanged:)];
       [popup setFont:SWFont (12)];
