@@ -56,7 +56,9 @@ DOES_NOT_BUILD = {
     "build",    # links PackageManager.framework from /System, which
                 # Software can't install (it copies into /System itself)
     "thelounge",  # QuasselSocket.m passes an fd as an object, an ARC error
-                  # (nextbsd/nextbsd E65, 28.0)
+                  # (nextbsd/nextbsd#808, 28.0)
+    "timemon",  # loadave.c: strerror without string.h, an error in
+                # clang 19 (nextbsd/nextbsd#809, 28.0)
 }
 
 # Apps that can't work on NextBSD as written; listed again if they gain a

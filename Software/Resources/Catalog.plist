@@ -2034,34 +2034,6 @@
 		</dict>
 		<dict>
 			<key>Identifier</key>
-			<string>timemon</string>
-			<key>Name</key>
-			<string>TimeMon</string>
-			<key>AppName</key>
-			<string>TimeMon</string>
-			<key>Description</key>
-			<string>A graphical CPU load monitor.</string>
-			<key>Category</key>
-			<string>System</string>
-			<key>Origin</key>
-			<string>nu-gap</string>
-			<key>ListedIn</key>
-			<string>nu-gap</string>
-			<key>Repository</key>
-			<string>nu-gap/apps-timemon</string>
-			<key>GitURL</key>
-			<string>https://github.com/nu-gap/apps-timemon</string>
-			<key>Requires</key>
-			<array>
-				<string>libs-timeui</string>
-			</array>
-			<key>Icon</key>
-			<string>timemon.tiff</string>
-			<key>IconSource</key>
-			<string>TimeMon.tiff</string>
-		</dict>
-		<dict>
-			<key>Identifier</key>
 			<string>videoplayer</string>
 			<key>Name</key>
 			<string>VideoPlayer</string>
