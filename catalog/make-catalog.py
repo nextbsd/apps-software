@@ -95,17 +95,18 @@ NEEDS_LIBRARY = {
 REPLACED_BY_NEXTBSD = {
     "mail",       # GNUMail; NextBSD's own Mail is planned
     "addresses",  # AddressManager; NextBSD's own Contacts is planned
+    "nfsmanager",  # NFS shares; NextBSD's Server.app manages file sharing
 }
 
 # What NextBSD ships: the NextBSD-desktop package's apps in
 # /System/Applications, and its system UI in /System/Library/CoreServices
-# (Workspace, the Dock, loginwindow, ScreenCaptureAgent, and NextBSD-gnustep's
-# GSSpeechServer), which nextbsd-gnustep-apps also installs in ~/Applications
+# (Workspace, the Dock, loginwindow, Help, ScreenCaptureAgent, and
+# NextBSD-gnustep's GSSpeechServer), which nextbsd-gnustep-apps also installs in ~/Applications
 # for now. An app that builds one of these names isn't listed, since it would
 # take NextBSD's app's place; and Software doesn't take a bundle of one of
 # these names for a catalog app it didn't install itself.
 NEXTBSD_APPS = ["Bluetooth", "Date & Time", "Displays", "Dock", "Energy",
-                "GSSpeechServer", "InnerSpace", "Installer", "Keyboard",
+                "GSSpeechServer", "Help", "InnerSpace", "Installer", "Keyboard",
                 "Language & Region", "loginwindow", "Mouse", "Network",
                 "Printers", "ScreenCaptureAgent", "Software", "Sound",
                 "Terminal", "Trackpad", "Update", "Users & Login", "Webcam",
