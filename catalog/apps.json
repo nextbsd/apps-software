@@ -76,11 +76,13 @@
    "name": "Billiards",
    "description": "Play pool with smooth, animated ball physics",
    "category": "Games",
-   "repo": "gcasa/Billiards",
+   "repo": "nextbsd/Billiards",
    "listedIn": "Build.app",
    "alternatives": [
     "nu-gap/Billiards"
-   ]
+   ],
+   "origin": "Gershwin",
+   "basedOn": "gcasa's Billiards"
   },
   {
    "id": "bluetooth",
@@ -974,9 +976,14 @@
    "name": "Processes",
    "description": "See running processes and quit the ones that misbehave",
    "category": "Utilities",
-   "repo": "gershwin-desktop/gershwin-components",
+   "repo": "nextbsd/gershwin-components",
    "path": "Processes",
-   "listedIn": "gershwin-components"
+   "listedIn": "gershwin-components",
+   "origin": "Gershwin",
+   "basedOn": "Gershwin's Processes",
+   "alternatives": [
+    "gershwin-desktop/gershwin-components/Processes"
+   ]
   },
   {
    "id": "profiler",
