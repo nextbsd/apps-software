@@ -937,9 +937,14 @@
    "name": "Player",
    "description": "Play music and video files",
    "category": "Music & Video",
-   "repo": "gershwin-desktop/gershwin-components",
+   "repo": "nextbsd/gershwin-components",
    "path": "Player",
    "listedIn": "gershwin-components",
+   "origin": "Gershwin",
+   "basedOn": "Gershwin's Player",
+   "alternatives": [
+     "gershwin-desktop/gershwin-components/Player"
+   ],
    "requires": [
     "itemflow"
    ]
@@ -1173,9 +1178,14 @@
    "name": "Stickies",
    "description": "Keep short notes on colored sticky notes on the desktop",
    "category": "Productivity",
-   "repo": "gershwin-desktop/gershwin-components",
+   "repo": "nextbsd/gershwin-components",
    "path": "Stickies",
-   "listedIn": "gershwin-components"
+   "listedIn": "gershwin-components",
+   "origin": "Gershwin",
+   "basedOn": "Gershwin's Stickies",
+   "alternatives": [
+     "gershwin-desktop/gershwin-components/Stickies"
+   ]
   },
   {
    "id": "sudedito",

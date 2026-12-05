@@ -87,7 +87,8 @@ simulated.
   `/System/Library/CoreServices` (Workspace, the Dock, loginwindow); the
   desktop's own parts (Menu, Dock, file managers, virtual desktops, login
   panels, window managers); preference panes, which NextBSD's settings apps
-  cover; and apps without an app icon.
+  cover; apps without an app icon; and apps that change the desktop's
+  settings for every app (MarkdownViewer sets its own theme, #824).
 - **Every app shows its origin** (nu-gap or Gershwin) after its category.
 - **The catalog ships with Software.** The catalog and every listed app's icon
   are bundled in Software.app, so the store opens instantly and offline.
