@@ -79,34 +79,6 @@
 		</dict>
 		<dict>
 			<key>Identifier</key>
-			<string>audiomixer</string>
-			<key>Name</key>
-			<string>AudioMixer</string>
-			<key>AppName</key>
-			<string>AudioMixer</string>
-			<key>Description</key>
-			<string>Audio mixer control app</string>
-			<key>Category</key>
-			<string>Music &amp; Video</string>
-			<key>Origin</key>
-			<string>nu-gap</string>
-			<key>ListedIn</key>
-			<string>Build.app</string>
-			<key>Repository</key>
-			<string>nu-gap/apps-audiomixer</string>
-			<key>GitURL</key>
-			<string>https://github.com/nu-gap/apps-audiomixer</string>
-			<key>Alternatives</key>
-			<array>
-				<string>gnustep/gap/system-apps/AudioMixer</string>
-			</array>
-			<key>Icon</key>
-			<string>audiomixer.png</string>
-			<key>IconSource</key>
-			<string>Resources/AudioMixer.png</string>
-		</dict>
-		<dict>
-			<key>Identifier</key>
 			<string>batmon</string>
 			<key>Name</key>
 			<string>BatMon</string>
@@ -1890,34 +1862,6 @@
 			<string>scoremaker.png</string>
 			<key>IconSource</key>
 			<string>Resources/ScoreMakerAppIcon.png</string>
-		</dict>
-		<dict>
-			<key>Identifier</key>
-			<string>screenshot</string>
-			<key>Name</key>
-			<string>Screenshot</string>
-			<key>AppName</key>
-			<string>Screenshot</string>
-			<key>Description</key>
-			<string>Capture the screen, a window or a selection</string>
-			<key>Category</key>
-			<string>Graphics</string>
-			<key>Origin</key>
-			<string>Gershwin</string>
-			<key>ListedIn</key>
-			<string>gershwin-components</string>
-			<key>Repository</key>
-			<string>gershwin-desktop/gershwin-components</string>
-			<key>GitURL</key>
-			<string>https://github.com/gershwin-desktop/gershwin-components</string>
-			<key>RepositoryPath</key>
-			<string>Screenshot</string>
-			<key>MakefilePath</key>
-			<string>Screenshot/GNUmakefile</string>
-			<key>Icon</key>
-			<string>screenshot.png</string>
-			<key>IconSource</key>
-			<string>Screenshot/Resources/Screenshot.png</string>
 		</dict>
 		<dict>
 			<key>Identifier</key>

@@ -57,6 +57,14 @@ DOES_NOT_BUILD = {
                 # Software can't install (it copies into /System itself)
 }
 
+# Apps that can't work on NextBSD as written; listed again if they gain a
+# NextBSD backend (nextbsd/apps-software#26).
+NOT_FOR_NEXTBSD = {
+    "screenshot",  # captures only through Xlib, which can't see
+                   # WindowServer's screen; NextBSD has ScreenCaptureAgent
+    "audiomixer",  # Linux only: linux/soundcard.h
+}
+
 # What NextBSD ships: the NextBSD-desktop package's apps in
 # /System/Applications, and its system UI in /System/Library/CoreServices
 # (Workspace, the Dock, loginwindow, ScreenCaptureAgent, and NextBSD-gnustep's
@@ -83,6 +91,8 @@ def left_out(app, icons):
         return "copies files into /System itself"
     if app["id"] in DOES_NOT_BUILD:
         return "doesn't build from its repository"
+    if app["id"] in NOT_FOR_NEXTBSD:
+        return "can't work on NextBSD as written"
     if app.get("appName", app["name"]) in NEXTBSD_APPS:
         return "builds %s.app, which NextBSD ships" % app.get("appName",
                                                               app["name"])

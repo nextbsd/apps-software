@@ -35,6 +35,9 @@ SWDomainFolder (SWLocation location)
    (libBlocksRuntime and friends, and X11's). In the environment, not on
    the command line, so a makefile's own += still adds to it. */
 #define SWLibraryDirs @"-L/Developer/Link -L/usr/X11/lib"
+/* And their headers: X11's and GL's live in /usr/X11/include, which the
+   compiler doesn't search on its own (Books, Screenshot: #22). */
+#define SWIncludeDirs @"-I/usr/X11/include"
 
 /* Each step's share of the progress bar. */
 #define SWCloneDone 0.08
@@ -527,13 +530,17 @@ SWGNUstepScript (void)
       [env setObject:[NSString stringWithFormat:@"%@ -L%@/Libraries",
                                SWLibraryDirs, lib]
               forKey:@"ADDITIONAL_LIB_DIRS"];
-      [env setObject:[NSString stringWithFormat:@"-I%@/Headers", lib]
+      [env setObject:[NSString stringWithFormat:@"%@ -I%@/Headers",
+                               SWIncludeDirs, lib]
               forKey:@"ADDITIONAL_INCLUDE_DIRS"];
       [env setObject:[NSString stringWithFormat:@"%@/Libraries", lib]
               forKey:@"LD_LIBRARY_PATH"];
     }
   else
-    [env setObject:SWLibraryDirs forKey:@"ADDITIONAL_LIB_DIRS"];
+    {
+      [env setObject:SWLibraryDirs forKey:@"ADDITIONAL_LIB_DIRS"];
+      [env setObject:SWIncludeDirs forKey:@"ADDITIONAL_INCLUDE_DIRS"];
+    }
   t = AUTORELEASE ([[NSTask alloc] init]);
   [t setLaunchPath:@"/bin/sh"];
   [t setArguments:argv];
