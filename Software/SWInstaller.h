@@ -16,7 +16,10 @@
  *
  * Every make runs with GNUSTEP_INSTALLATION_DOMAIN on its command line,
  * which overrides a makefile's own value (gershwin-components set
- * SYSTEM), and with NextBSD's library folders (ADDITIONAL_LIB_DIRS).
+ * SYSTEM), and for This computer and Network with the domain's
+ * Applications folder (GNUSTEP_LOCAL_APPS/GNUSTEP_NETWORK_APPS), which
+ * overrides a makefile that moves the app into Applications/Utilities;
+ * and with NextBSD's library folders (ADDITIONAL_LIB_DIRS).
  * For the user, USER: the app lands in ~/Applications. For This computer
  * and Network (nextbsd/apps-software#4), LOCAL or NETWORK with
  * DESTDIR=<build folder>/stage: the app and its libraries land in the
