@@ -89,6 +89,14 @@ NEEDS_LIBRARY = {
     "mpdcon": "libmpdclient",
 }
 
+# Apps NextBSD is replacing with its own Mail and Contacts (planned for
+# 28.0 with Calendar and Chat). Libraries only they used are gone from
+# apps.json too.
+REPLACED_BY_NEXTBSD = {
+    "mail",       # GNUMail; NextBSD's own Mail is planned
+    "addresses",  # AddressManager; NextBSD's own Contacts is planned
+}
+
 # What NextBSD ships: the NextBSD-desktop package's apps in
 # /System/Applications, and its system UI in /System/Library/CoreServices
 # (Workspace, the Dock, loginwindow, ScreenCaptureAgent, and NextBSD-gnustep's
@@ -117,6 +125,8 @@ def left_out(app, icons):
         return "doesn't build from its repository"
     if app["id"] in NOT_FOR_NEXTBSD:
         return "can't work on NextBSD as written"
+    if app["id"] in REPLACED_BY_NEXTBSD:
+        return "NextBSD is replacing it with its own app"
     if app["id"] in NEEDS_LIBRARY:
         return "needs %s, which NextBSD doesn't ship yet" % NEEDS_LIBRARY[app["id"]]
     if app.get("appName", app["name"]) in NEXTBSD_APPS:
