@@ -25,6 +25,25 @@ SWDomainArgument (SWLocation location)
     }
 }
 
+/* The domain's Applications folder, also on the command line: a makefile
+   can't move the app elsewhere with its own := (gershwin-components'
+   Stickies, Processes and others put it in Applications/Utilities, where
+   Software doesn't look and the store doesn't list it). nil for USER,
+   which none of them change. */
+static NSString *
+SWAppsArgument (SWLocation location)
+{
+  switch (location)
+    {
+    case SWLocationLocal:
+      return @"GNUSTEP_LOCAL_APPS=/Local/Applications";
+    case SWLocationNetwork:
+      return @"GNUSTEP_NETWORK_APPS=/Network/Applications";
+    default:
+      return nil;
+    }
+}
+
 static NSString *
 SWDomainFolder (SWLocation location)
 {
@@ -693,6 +712,8 @@ SWGNUstepScript (void)
   if ([extra isKindOfClass:[NSArray class]])
     [args addObjectsFromArray:extra];
   [args addObject:SWDomainArgument (location)];
+  if (SWAppsArgument (location) != nil)
+    [args addObject:SWAppsArgument (location)];
   if (stagingDir != nil)
     [args addObject:[@"DESTDIR=" stringByAppendingString:stagingDir]];
   [args addObjectsFromArray:targets];
