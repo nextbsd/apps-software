@@ -87,15 +87,20 @@ NEEDS_LIBRARY = {
     "dingusppc": "SDL2",
     "whisper": "whisper.cpp",
     "mpdcon": "libmpdclient",
+    "diskutility": "util-linux (libblkid, libmount, libfdisk) and e2fsprogs",
 }
 
-# Apps NextBSD is replacing with its own Mail and Contacts (planned for
-# 28.0 with Calendar and Chat). Libraries only they used are gone from
-# apps.json too.
+# Apps NextBSD replaces with its own: TextEdit and Help ship in
+# /System/Applications, Server.app manages file sharing, and its own Mail
+# and Contacts are planned for 28.0 with Calendar and Chat. Libraries only
+# they used are gone from apps.json too.
 REPLACED_BY_NEXTBSD = {
     "mail",       # GNUMail; NextBSD's own Mail is planned
     "addresses",  # AddressManager; NextBSD's own Contacts is planned
     "nfsmanager",  # NFS shares; NextBSD's Server.app manages file sharing
+    "nfsconfig",   # NFS sharing too: Server.app's job
+    "helpviewer",  # NextBSD ships Help.app
+    "textedit",    # NextBSD ships its own TextEdit (nextbsd/apps-textedit)
 }
 
 # Apps that change the desktop's settings for every app of the user
@@ -122,8 +127,9 @@ INSTALLS_WITHOUT_ICON = {
 NEXTBSD_APPS = ["Bluetooth", "Date & Time", "Displays", "Dock", "Energy",
                 "GSSpeechServer", "Help", "InnerSpace", "Installer", "Keyboard",
                 "Language & Region", "loginwindow", "Mouse", "Network",
-                "Printers", "ScreenCaptureAgent", "Software", "Sound",
-                "Terminal", "Trackpad", "Update", "Users & Login", "Webcam",
+                "Preview", "Printers", "Scanner", "ScreenCaptureAgent",
+                "Screenshot", "Software", "Sound", "Terminal", "TextEdit",
+                "Trackpad", "Update", "Users & Login", "Video", "Webcam",
                 "Workspace", "XLibre"]
 
 

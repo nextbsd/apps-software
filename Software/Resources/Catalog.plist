@@ -370,13 +370,19 @@
 			<key>ListedIn</key>
 			<string>gershwin-components</string>
 			<key>Repository</key>
-			<string>gershwin-desktop/gershwin-components</string>
+			<string>nextbsd/gershwin-components</string>
 			<key>GitURL</key>
-			<string>https://github.com/gershwin-desktop/gershwin-components</string>
+			<string>https://github.com/nextbsd/gershwin-components</string>
 			<key>RepositoryPath</key>
 			<string>Console</string>
 			<key>MakefilePath</key>
 			<string>Console/GNUmakefile</string>
+			<key>Alternatives</key>
+			<array>
+				<string>gershwin-desktop/gershwin-components/Console</string>
+			</array>
+			<key>BasedOn</key>
+			<string>Gershwin's Console</string>
 			<key>Icon</key>
 			<string>console.png</string>
 			<key>IconSource</key>
@@ -461,34 +467,6 @@
 			<string>dictionary.tiff</string>
 			<key>IconSource</key>
 			<string>Dictionary.tiff</string>
-		</dict>
-		<dict>
-			<key>Identifier</key>
-			<string>diskutility</string>
-			<key>Name</key>
-			<string>DiskUtility</string>
-			<key>AppName</key>
-			<string>DiskUtility</string>
-			<key>Description</key>
-			<string>Inspect, partition, format and mount disks</string>
-			<key>Category</key>
-			<string>Utilities</string>
-			<key>Origin</key>
-			<string>Gershwin</string>
-			<key>ListedIn</key>
-			<string>gershwin-components</string>
-			<key>Repository</key>
-			<string>gershwin-desktop/gershwin-components</string>
-			<key>GitURL</key>
-			<string>https://github.com/gershwin-desktop/gershwin-components</string>
-			<key>RepositoryPath</key>
-			<string>DiskUtility</string>
-			<key>MakefilePath</key>
-			<string>DiskUtility/GNUmakefile</string>
-			<key>Icon</key>
-			<string>diskutility.png</string>
-			<key>IconSource</key>
-			<string>DiskUtility/Resources/DiskUtility.png</string>
 		</dict>
 		<dict>
 			<key>Identifier</key>
@@ -860,34 +838,6 @@
 		</dict>
 		<dict>
 			<key>Identifier</key>
-			<string>helpviewer</string>
-			<key>Name</key>
-			<string>HelpViewer</string>
-			<key>AppName</key>
-			<string>HelpViewer</string>
-			<key>Description</key>
-			<string>Help and documentation viewer</string>
-			<key>Category</key>
-			<string>Utilities</string>
-			<key>Origin</key>
-			<string>nu-gap</string>
-			<key>ListedIn</key>
-			<string>Build.app</string>
-			<key>Repository</key>
-			<string>nu-gap/apps-helpviewer</string>
-			<key>GitURL</key>
-			<string>https://github.com/nu-gap/apps-helpviewer</string>
-			<key>Alternatives</key>
-			<array>
-				<string>gnustep/gap/system-apps/HelpViewer</string>
-			</array>
-			<key>Icon</key>
-			<string>helpviewer.tiff</string>
-			<key>IconSource</key>
-			<string>Resources/HelpViewer.tiff</string>
-		</dict>
-		<dict>
-			<key>Identifier</key>
 			<string>jigsaw</string>
 			<key>Name</key>
 			<string>Jigsaw</string>
@@ -1173,34 +1123,6 @@
 			<string>nextspim.tiff</string>
 			<key>IconSource</key>
 			<string>spim.tiff</string>
-		</dict>
-		<dict>
-			<key>Identifier</key>
-			<string>nfsconfig</string>
-			<key>Name</key>
-			<string>NFSConfig</string>
-			<key>AppName</key>
-			<string>NFSConfig</string>
-			<key>Description</key>
-			<string>Tool for configuring NFS file sharing</string>
-			<key>Category</key>
-			<string>System</string>
-			<key>Origin</key>
-			<string>nu-gap</string>
-			<key>ListedIn</key>
-			<string>Build.app</string>
-			<key>Repository</key>
-			<string>nu-gap/apps-nfsconfig</string>
-			<key>GitURL</key>
-			<string>https://github.com/nu-gap/apps-nfsconfig</string>
-			<key>Alternatives</key>
-			<array>
-				<string>gnustep/gap/system-apps/NFSConfig</string>
-			</array>
-			<key>Icon</key>
-			<string>nfsconfig.png</string>
-			<key>IconSource</key>
-			<string>NFSConfig.png</string>
 		</dict>
 		<dict>
 			<key>Identifier</key>
@@ -1726,30 +1648,6 @@
 		</dict>
 		<dict>
 			<key>Identifier</key>
-			<string>textedit</string>
-			<key>Name</key>
-			<string>TextEdit</string>
-			<key>AppName</key>
-			<string>TextEdit</string>
-			<key>Description</key>
-			<string>Editor for plain and rich text documents</string>
-			<key>Category</key>
-			<string>Productivity</string>
-			<key>Origin</key>
-			<string>Gershwin</string>
-			<key>ListedIn</key>
-			<string>Build.app</string>
-			<key>Repository</key>
-			<string>onflapp/gs-textedit</string>
-			<key>GitURL</key>
-			<string>https://github.com/onflapp/gs-textedit</string>
-			<key>Icon</key>
-			<string>textedit.tiff</string>
-			<key>IconSource</key>
-			<string>Edit.tiff</string>
-		</dict>
-		<dict>
-			<key>Identifier</key>
 			<string>the-unarchiver</string>
 			<key>Name</key>
 			<string>The Unarchiver</string>
@@ -2095,14 +1993,19 @@
 		<string>loginwindow</string>
 		<string>Mouse</string>
 		<string>Network</string>
+		<string>Preview</string>
 		<string>Printers</string>
+		<string>Scanner</string>
 		<string>ScreenCaptureAgent</string>
+		<string>Screenshot</string>
 		<string>Software</string>
 		<string>Sound</string>
 		<string>Terminal</string>
+		<string>TextEdit</string>
 		<string>Trackpad</string>
 		<string>Update</string>
 		<string>Users &amp; Login</string>
+		<string>Video</string>
 		<string>Webcam</string>
 		<string>Workspace</string>
 		<string>XLibre</string>
