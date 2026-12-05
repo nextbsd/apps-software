@@ -98,6 +98,13 @@ REPLACED_BY_NEXTBSD = {
     "nfsmanager",  # NFS shares; NextBSD's Server.app manages file sharing
 }
 
+# Apps that change the desktop's settings for every app of the user
+# (nextbsd/nextbsd#824, 28.0).
+CHANGES_DESKTOP_SETTINGS = {
+    "markdownviewer",  # writes GSTheme=Adwaita and Windows-95 menus into
+                       # NSGlobalDomain on first launch
+}
+
 # Apps that build and install but whose bundle has no usable icon, so the
 # Dock shows GNUstep's generic one (nextbsd/nextbsd#816, 28.0).
 INSTALLS_WITHOUT_ICON = {
@@ -133,6 +140,8 @@ def left_out(app, icons):
         return "doesn't build from its repository"
     if app["id"] in NOT_FOR_NEXTBSD:
         return "can't work on NextBSD as written"
+    if app["id"] in CHANGES_DESKTOP_SETTINGS:
+        return "changes the desktop's settings for every app"
     if app["id"] in INSTALLS_WITHOUT_ICON:
         return "installs without an icon"
     if app["id"] in REPLACED_BY_NEXTBSD:

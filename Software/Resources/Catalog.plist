@@ -1044,36 +1044,6 @@
 		</dict>
 		<dict>
 			<key>Identifier</key>
-			<string>markdownviewer</string>
-			<key>Name</key>
-			<string>MarkdownViewer</string>
-			<key>AppName</key>
-			<string>MarkdownViewer</string>
-			<key>Description</key>
-			<string>Read, edit and preview Markdown documents with a rendered view, a syntax-highlighted source editor and a file explorer</string>
-			<key>Category</key>
-			<string>Productivity</string>
-			<key>Origin</key>
-			<string>Gershwin</string>
-			<key>ListedIn</key>
-			<string>Build.app</string>
-			<key>Repository</key>
-			<string>danjboyd/ObjcMarkdown</string>
-			<key>GitURL</key>
-			<string>https://github.com/danjboyd/ObjcMarkdown</string>
-			<key>MakeArgs</key>
-			<array>
-				<string>OMD_SKIP_TESTS=1</string>
-			</array>
-			<key>Submodules</key>
-			<true/>
-			<key>Icon</key>
-			<string>markdownviewer.png</string>
-			<key>IconSource</key>
-			<string>Resources/markdown_icon.png</string>
-		</dict>
-		<dict>
-			<key>Identifier</key>
 			<string>memwatch</string>
 			<key>Name</key>
 			<string>MemWatch</string>
@@ -1300,13 +1270,19 @@
 			<key>ListedIn</key>
 			<string>gershwin-components</string>
 			<key>Repository</key>
-			<string>gershwin-desktop/gershwin-components</string>
+			<string>nextbsd/gershwin-components</string>
 			<key>GitURL</key>
-			<string>https://github.com/gershwin-desktop/gershwin-components</string>
+			<string>https://github.com/nextbsd/gershwin-components</string>
 			<key>RepositoryPath</key>
 			<string>Player</string>
 			<key>MakefilePath</key>
 			<string>Player/GNUmakefile</string>
+			<key>Alternatives</key>
+			<array>
+				<string>gershwin-desktop/gershwin-components/Player</string>
+			</array>
+			<key>BasedOn</key>
+			<string>Gershwin's Player</string>
 			<key>Requires</key>
 			<array>
 				<string>itemflow</string>
@@ -1650,13 +1626,19 @@
 			<key>ListedIn</key>
 			<string>gershwin-components</string>
 			<key>Repository</key>
-			<string>gershwin-desktop/gershwin-components</string>
+			<string>nextbsd/gershwin-components</string>
 			<key>GitURL</key>
-			<string>https://github.com/gershwin-desktop/gershwin-components</string>
+			<string>https://github.com/nextbsd/gershwin-components</string>
 			<key>RepositoryPath</key>
 			<string>Stickies</string>
 			<key>MakefilePath</key>
 			<string>Stickies/GNUmakefile</string>
+			<key>Alternatives</key>
+			<array>
+				<string>gershwin-desktop/gershwin-components/Stickies</string>
+			</array>
+			<key>BasedOn</key>
+			<string>Gershwin's Stickies</string>
 			<key>Icon</key>
 			<string>stickies.png</string>
 			<key>IconSource</key>
