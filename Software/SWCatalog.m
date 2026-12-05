@@ -64,12 +64,13 @@ SWLocationsOffered (void)
   return bound ? SWLocationCount : SWLocationNetwork;
 }
 
+/* What the store shows under an app's name: its category only. Where it
+   comes from is in the details (Source, Based on, Catalog), not in every
+   list row and card. */
 NSString *
 SWCategoryLine (NSDictionary *app)
 {
-  return [NSString stringWithFormat:@"%@ · %@",
-                   [app objectForKey:@"Category"],
-                   [app objectForKey:@"Origin"]];
+  return [app objectForKey:@"Category"];
 }
 
 /* The version an installed bundle says it is. */
