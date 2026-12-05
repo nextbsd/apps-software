@@ -279,30 +279,6 @@
 		</dict>
 		<dict>
 			<key>Identifier</key>
-			<string>camera</string>
-			<key>Name</key>
-			<string>Camera</string>
-			<key>AppName</key>
-			<string>Camera</string>
-			<key>Description</key>
-			<string>Capture photos and video from a connected camera</string>
-			<key>Category</key>
-			<string>Graphics</string>
-			<key>Origin</key>
-			<string>Gershwin</string>
-			<key>ListedIn</key>
-			<string>Build.app</string>
-			<key>Repository</key>
-			<string>gsimageapps/Camera</string>
-			<key>GitURL</key>
-			<string>https://github.com/gsimageapps/Camera</string>
-			<key>Icon</key>
-			<string>camera.png</string>
-			<key>IconSource</key>
-			<string>Images/Camera.png</string>
-		</dict>
-		<dict>
-			<key>Identifier</key>
 			<string>cellconnect</string>
 			<key>Name</key>
 			<string>CellConnect</string>
@@ -507,30 +483,6 @@
 		</dict>
 		<dict>
 			<key>Identifier</key>
-			<string>dingusppc</string>
-			<key>Name</key>
-			<string>DingusPPC</string>
-			<key>AppName</key>
-			<string>DingusPPC</string>
-			<key>Description</key>
-			<string>PowerPC emulator for running classic PowerPC-era operating systems and applications</string>
-			<key>Category</key>
-			<string>System</string>
-			<key>Origin</key>
-			<string>Gershwin</string>
-			<key>ListedIn</key>
-			<string>Build.app</string>
-			<key>Repository</key>
-			<string>probonopd/DingusPPC.app</string>
-			<key>GitURL</key>
-			<string>https://github.com/probonopd/DingusPPC.app</string>
-			<key>Icon</key>
-			<string>dingusppc.png</string>
-			<key>IconSource</key>
-			<string>Resources/DingusPPC.png</string>
-		</dict>
-		<dict>
-			<key>Identifier</key>
 			<string>diskutility</string>
 			<key>Name</key>
 			<string>DiskUtility</string>
@@ -556,30 +508,6 @@
 			<string>diskutility.png</string>
 			<key>IconSource</key>
 			<string>DiskUtility/Resources/DiskUtility.png</string>
-		</dict>
-		<dict>
-			<key>Identifier</key>
-			<string>droidtransfer</string>
-			<key>Name</key>
-			<string>DroidTransfer</string>
-			<key>AppName</key>
-			<string>DroidTransfer</string>
-			<key>Description</key>
-			<string>Transfer files between an Android device and the desktop</string>
-			<key>Category</key>
-			<string>Utilities</string>
-			<key>Origin</key>
-			<string>Gershwin</string>
-			<key>ListedIn</key>
-			<string>Build.app</string>
-			<key>Repository</key>
-			<string>probonopd/DroidTransfer</string>
-			<key>GitURL</key>
-			<string>https://github.com/probonopd/DroidTransfer</string>
-			<key>Icon</key>
-			<string>droidtransfer.png</string>
-			<key>IconSource</key>
-			<string>Resources/DroidTransfer.png</string>
 		</dict>
 		<dict>
 			<key>Identifier</key>
@@ -632,30 +560,6 @@
 			<string>flexisheet.png</string>
 			<key>IconSource</key>
 			<string>Images/Application.icns</string>
-		</dict>
-		<dict>
-			<key>Identifier</key>
-			<string>fontbook</string>
-			<key>Name</key>
-			<string>FontBook</string>
-			<key>AppName</key>
-			<string>FontBook</string>
-			<key>Description</key>
-			<string>Browse and manage the fonts installed on your system</string>
-			<key>Category</key>
-			<string>Utilities</string>
-			<key>Origin</key>
-			<string>Gershwin</string>
-			<key>ListedIn</key>
-			<string>Build.app</string>
-			<key>Repository</key>
-			<string>gnustep/apps-fontbook</string>
-			<key>GitURL</key>
-			<string>https://github.com/gnustep/apps-fontbook</string>
-			<key>Icon</key>
-			<string>fontbook.png</string>
-			<key>IconSource</key>
-			<string>FontBook/Assets.xcassets/AppIcon.appiconset/font_book.png</string>
 		</dict>
 		<dict>
 			<key>Identifier</key>
@@ -1317,30 +1221,6 @@
 		</dict>
 		<dict>
 			<key>Identifier</key>
-			<string>mediaplayer</string>
-			<key>Name</key>
-			<string>MediaPlayer</string>
-			<key>AppName</key>
-			<string>MediaPlayer</string>
-			<key>Description</key>
-			<string>Play media through a simple front end for the mpv player</string>
-			<key>Category</key>
-			<string>Music &amp; Video</string>
-			<key>Origin</key>
-			<string>Gershwin</string>
-			<key>ListedIn</key>
-			<string>Build.app</string>
-			<key>Repository</key>
-			<string>anthonyc-r/MediaPlayer</string>
-			<key>GitURL</key>
-			<string>https://github.com/anthonyc-r/MediaPlayer</string>
-			<key>Icon</key>
-			<string>mediaplayer.tiff</string>
-			<key>IconSource</key>
-			<string>Resources/MediaPlayer.tiff</string>
-		</dict>
-		<dict>
-			<key>Identifier</key>
 			<string>memwatch</string>
 			<key>Name</key>
 			<string>MemWatch</string>
@@ -1366,30 +1246,6 @@
 			<string>memwatch.tiff</string>
 			<key>IconSource</key>
 			<string>Resources/MemWatch.tiff</string>
-		</dict>
-		<dict>
-			<key>Identifier</key>
-			<string>modplugplay</string>
-			<key>Name</key>
-			<string>ModPlugPlay</string>
-			<key>AppName</key>
-			<string>ModPlugPlay</string>
-			<key>Description</key>
-			<string>Player for tracker modules using libmodplug/libopenmpt</string>
-			<key>Category</key>
-			<string>Music &amp; Video</string>
-			<key>Origin</key>
-			<string>Gershwin</string>
-			<key>ListedIn</key>
-			<string>Build.app</string>
-			<key>Repository</key>
-			<string>alexmyczko/ModPlugPlay.app</string>
-			<key>GitURL</key>
-			<string>https://github.com/alexmyczko/ModPlugPlay.app</string>
-			<key>Icon</key>
-			<string>modplugplay.tiff</string>
-			<key>IconSource</key>
-			<string>ModPlugPlay.tiff</string>
 		</dict>
 		<dict>
 			<key>Identifier</key>
@@ -1813,34 +1669,6 @@
 		</dict>
 		<dict>
 			<key>Identifier</key>
-			<string>remotedesktop</string>
-			<key>Name</key>
-			<string>RemoteDesktop</string>
-			<key>AppName</key>
-			<string>RemoteDesktop</string>
-			<key>Description</key>
-			<string>Connect to other computers' screens over VNC and RDP</string>
-			<key>Category</key>
-			<string>Internet</string>
-			<key>Origin</key>
-			<string>Gershwin</string>
-			<key>ListedIn</key>
-			<string>gershwin-components</string>
-			<key>Repository</key>
-			<string>gershwin-desktop/gershwin-components</string>
-			<key>GitURL</key>
-			<string>https://github.com/gershwin-desktop/gershwin-components</string>
-			<key>RepositoryPath</key>
-			<string>RemoteDesktop</string>
-			<key>MakefilePath</key>
-			<string>RemoteDesktop/GNUmakefile</string>
-			<key>Icon</key>
-			<string>remotedesktop.png</string>
-			<key>IconSource</key>
-			<string>RemoteDesktop/RemoteDesktop.icns</string>
-		</dict>
-		<dict>
-			<key>Identifier</key>
 			<string>scoremaker</string>
 			<key>Name</key>
 			<string>ScoreMaker</string>
@@ -1886,30 +1714,6 @@
 			<string>server.png</string>
 			<key>IconSource</key>
 			<string>Resources/Server.png</string>
-		</dict>
-		<dict>
-			<key>Identifier</key>
-			<string>simpleagenda</string>
-			<key>Name</key>
-			<string>SimpleAgenda</string>
-			<key>AppName</key>
-			<string>SimpleAgenda</string>
-			<key>Description</key>
-			<string>Easy-to-use agenda and calendar</string>
-			<key>Category</key>
-			<string>Productivity</string>
-			<key>Origin</key>
-			<string>Gershwin</string>
-			<key>ListedIn</key>
-			<string>Build.app</string>
-			<key>Repository</key>
-			<string>poroussel/simpleagenda</string>
-			<key>GitURL</key>
-			<string>https://github.com/poroussel/simpleagenda</string>
-			<key>Icon</key>
-			<string>simpleagenda.tiff</string>
-			<key>IconSource</key>
-			<string>Resources/Calendar.tiff</string>
 		</dict>
 		<dict>
 			<key>Identifier</key>
@@ -2372,34 +2176,6 @@
 			<string>weather-paulo.png</string>
 			<key>IconSource</key>
 			<string>Resources/icon.png</string>
-		</dict>
-		<dict>
-			<key>Identifier</key>
-			<string>whisper</string>
-			<key>Name</key>
-			<string>Whisper</string>
-			<key>AppName</key>
-			<string>Whisper</string>
-			<key>Description</key>
-			<string>Transcribe speech to text on this computer</string>
-			<key>Category</key>
-			<string>Productivity</string>
-			<key>Origin</key>
-			<string>Gershwin</string>
-			<key>ListedIn</key>
-			<string>gershwin-components</string>
-			<key>Repository</key>
-			<string>gershwin-desktop/gershwin-components</string>
-			<key>GitURL</key>
-			<string>https://github.com/gershwin-desktop/gershwin-components</string>
-			<key>RepositoryPath</key>
-			<string>Whisper</string>
-			<key>MakefilePath</key>
-			<string>Whisper/GNUmakefile</string>
-			<key>Icon</key>
-			<string>whisper.png</string>
-			<key>IconSource</key>
-			<string>Whisper/Resources/Whisper.png</string>
 		</dict>
 		<dict>
 			<key>Identifier</key>
