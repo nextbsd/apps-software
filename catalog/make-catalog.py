@@ -98,6 +98,13 @@ REPLACED_BY_NEXTBSD = {
     "nfsmanager",  # NFS shares; NextBSD's Server.app manages file sharing
 }
 
+# Apps that build and install but whose bundle has no usable icon, so the
+# Dock shows GNUstep's generic one (nextbsd/nextbsd#816, 28.0).
+INSTALLS_WITHOUT_ICON = {
+    "mandelbrot",  # NSIcon names assets/Mandelbrot.svg; installed flat, and SVG
+    "nx-void",     # no NSIcon; NX_Void.tiff isn't named
+}
+
 # What NextBSD ships: the NextBSD-desktop package's apps in
 # /System/Applications, and its system UI in /System/Library/CoreServices
 # (Workspace, the Dock, loginwindow, Help, ScreenCaptureAgent, and
@@ -126,6 +133,8 @@ def left_out(app, icons):
         return "doesn't build from its repository"
     if app["id"] in NOT_FOR_NEXTBSD:
         return "can't work on NextBSD as written"
+    if app["id"] in INSTALLS_WITHOUT_ICON:
+        return "installs without an icon"
     if app["id"] in REPLACED_BY_NEXTBSD:
         return "NextBSD is replacing it with its own app"
     if app["id"] in NEEDS_LIBRARY:
