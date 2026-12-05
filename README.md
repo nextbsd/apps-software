@@ -30,9 +30,9 @@ clone`, the libraries it needs, `configure` where there is one, then `gmake`
 and `gmake install` with the catalog's make arguments and
 `GNUSTEP_INSTALLATION_DOMAIN=USER` on the command line, so it lands in
 `~/Applications` even for gershwin-components. The build runs on a thread of
-its own, with progress and a log (also in `~/Library/Logs/Software`). This
-computer and Network are shown but wait for the privileged helper
-([#4](https://github.com/nextbsd/apps-software/issues/4)).
+its own, with progress and a log (also in `~/Library/Logs/Software`). For
+This computer and Network, the app is built into a staging folder and
+SettingsHelper copies it into place after an administrator approves.
 
 **Updates:** Software records the commit each app was built from. At
 launch, and when you click Check Now, it compares that commit with the newest
@@ -40,8 +40,21 @@ one in the app's repository: for a GitHub repository, from the GitHub API
 (for an app in one folder of a larger repository, only commits touching that
 folder), and otherwise from `git ls-remote`. Apps installed before Software
 recorded commits are compared by when they were built. **Update** builds the
-app again from its newest source. Removal and shared libraries are still
-to come ([#6](https://github.com/nextbsd/apps-software/issues/6)).
+app again from its newest source, and **Update All** does every app with
+an update.
+
+**Removal:** Remove… takes an app away from its location, asking an
+administrator for `/Local/Applications` and `/Network/Applications`. Its
+documents and preferences stay.
+
+**Libraries:** an app's required libraries are built and installed with it,
+in the same domain, from a folder of a larger repository where that's where
+they live. Catalog → Libraries lists each one with the apps that use it.
+Libraries stay installed when their last app is removed.
+
+**Forks:** where an app needs a fix to build or show its icon on NextBSD,
+the catalog uses a NextBSD fork and says whose work it's based on
+(`origin` and `basedOn` in `catalog/apps.json`).
 
 Installed apps are found in `~/Applications`, `/Local/Applications` and
 `/Network/Applications`. Software doesn't install an app that would take
