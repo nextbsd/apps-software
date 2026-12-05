@@ -18,7 +18,7 @@ The first version of the app is in [`Software/`](Software).
 ## Building
 
 ```sh
-gmake ADDITIONAL_LIB_DIRS="-L/Developer/Link -L/usr/X11/lib"
+gmake ADDITIONAL_LIB_DIRS="-L/usr/X11/lib"
 gmake install    # Software.app in ~/Applications
 ```
 

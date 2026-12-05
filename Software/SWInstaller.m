@@ -31,10 +31,12 @@ SWDomainFolder (SWLocation location)
   return location == SWLocationNetwork ? @"Network" : @"Local";
 }
 
-/* Where NextBSD keeps the libraries apps link besides GNUstep's own
-   (libBlocksRuntime and friends, and X11's). In the environment, not on
-   the command line, so a makefile's own += still adds to it. */
-#define SWLibraryDirs @"-L/Developer/Link -L/usr/X11/lib"
+/* Where NextBSD keeps the libraries apps link besides GNUstep's own: X11's,
+   which the linker doesn't search on its own. In the environment, not on
+   the command line, so a makefile's own += still adds to it. GNUstep links
+   the blocks runtime and libdispatch under NextBSD's own names
+   (nextbsd/nextbsd#817). */
+#define SWLibraryDirs @"-L/usr/X11/lib"
 /* And their headers: X11's and GL's live in /usr/X11/include, which the
    compiler doesn't search on its own (Books, Screenshot: #22). */
 #define SWIncludeDirs @"-I/usr/X11/include"
