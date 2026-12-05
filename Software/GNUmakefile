@@ -18,7 +18,7 @@ Software_OBJC_FILES = main.m SWController.m SWCatalog.m SWInstaller.m \
 	SWUpdates.m SWViews.m
 Software_HEADER_FILES = SWController.h SWCatalog.h SWInstaller.h SWUpdates.h SWViews.h
 Software_RESOURCE_FILES = Resources/Software.png Resources/Catalog.plist \
-	Resources/CatalogIcons
+	Resources/CatalogIcons Resources/Software.help
 Software_APPLICATION_ICON = Software.png
 Software_OBJCFLAGS = -Wall -Wextra -Wno-unused-parameter
 
