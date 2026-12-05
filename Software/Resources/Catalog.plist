@@ -113,13 +113,16 @@
 			<key>ListedIn</key>
 			<string>Build.app</string>
 			<key>Repository</key>
-			<string>gcasa/Billiards</string>
+			<string>nextbsd/Billiards</string>
 			<key>GitURL</key>
-			<string>https://github.com/gcasa/Billiards</string>
+			<string>https://github.com/nextbsd/Billiards</string>
 			<key>Alternatives</key>
 			<array>
 				<string>nu-gap/Billiards</string>
+				<string>gcasa/Billiards</string>
 			</array>
+			<key>BasedOn</key>
+			<string>gcasa's Billiards</string>
 			<key>Icon</key>
 			<string>billiards.png</string>
 			<key>IconSource</key>
@@ -1357,13 +1360,19 @@
 			<key>ListedIn</key>
 			<string>gershwin-components</string>
 			<key>Repository</key>
-			<string>gershwin-desktop/gershwin-components</string>
+			<string>nextbsd/gershwin-components</string>
 			<key>GitURL</key>
-			<string>https://github.com/gershwin-desktop/gershwin-components</string>
+			<string>https://github.com/nextbsd/gershwin-components</string>
 			<key>RepositoryPath</key>
 			<string>Processes</string>
 			<key>MakefilePath</key>
 			<string>Processes/GNUmakefile</string>
+			<key>Alternatives</key>
+			<array>
+				<string>gershwin-desktop/gershwin-components/Processes</string>
+			</array>
+			<key>BasedOn</key>
+			<string>Gershwin's Processes</string>
 			<key>Icon</key>
 			<string>processes.png</string>
 			<key>IconSource</key>
