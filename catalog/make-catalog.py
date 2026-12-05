@@ -63,6 +63,8 @@ NOT_FOR_NEXTBSD = {
     "screenshot",  # captures only through Xlib, which can't see
                    # WindowServer's screen; NextBSD has ScreenCaptureAgent
     "audiomixer",  # Linux only: linux/soundcard.h
+    "systememulator",  # a QEMU front end; NextBSD has no QEMU or
+                       # hypervisor yet (nextbsd/nextbsd#804, 28.0)
 }
 
 # What NextBSD ships: the NextBSD-desktop package's apps in
