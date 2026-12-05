@@ -51,34 +51,6 @@
 		</dict>
 		<dict>
 			<key>Identifier</key>
-			<string>addresses</string>
-			<key>Name</key>
-			<string>Addresses</string>
-			<key>AppName</key>
-			<string>AddressManager</string>
-			<key>Description</key>
-			<string>Address and contacts manager</string>
-			<key>Category</key>
-			<string>Productivity</string>
-			<key>Origin</key>
-			<string>nu-gap</string>
-			<key>ListedIn</key>
-			<string>Build.app</string>
-			<key>Repository</key>
-			<string>nu-gap/apps-addresses</string>
-			<key>GitURL</key>
-			<string>https://github.com/nu-gap/apps-addresses</string>
-			<key>Alternatives</key>
-			<array>
-				<string>gnustep/gap/system-apps/Addresses</string>
-			</array>
-			<key>Icon</key>
-			<string>addresses.tiff</string>
-			<key>IconSource</key>
-			<string>AddressManager/AddressManager.tiff</string>
-		</dict>
-		<dict>
-			<key>Identifier</key>
 			<string>batmon</string>
 			<key>Name</key>
 			<string>BatMon</string>
@@ -1094,35 +1066,6 @@
 			<string>macbasic.png</string>
 			<key>IconSource</key>
 			<string>Resources/MacBasicIcon.png</string>
-		</dict>
-		<dict>
-			<key>Identifier</key>
-			<string>mail</string>
-			<key>Name</key>
-			<string>Mail</string>
-			<key>AppName</key>
-			<string>Mail</string>
-			<key>Description</key>
-			<string>Email client for sending and receiving mail</string>
-			<key>Category</key>
-			<string>Internet</string>
-			<key>Origin</key>
-			<string>Gershwin</string>
-			<key>ListedIn</key>
-			<string>Build.app</string>
-			<key>Repository</key>
-			<string>onflapp/gs-mail</string>
-			<key>GitURL</key>
-			<string>https://github.com/onflapp/gs-mail</string>
-			<key>Requires</key>
-			<array>
-				<string>addresses-frameworks</string>
-				<string>pantomime</string>
-			</array>
-			<key>Icon</key>
-			<string>mail.tiff</string>
-			<key>IconSource</key>
-			<string>Resources/Icons/GNUMail.tiff</string>
 		</dict>
 		<dict>
 			<key>Identifier</key>
@@ -2243,38 +2186,6 @@
 			<string>ItemFlow</string>
 			<key>MakefilePath</key>
 			<string>ItemFlow/GNUmakefile</string>
-		</dict>
-		<dict>
-			<key>Identifier</key>
-			<string>pantomime</string>
-			<key>Name</key>
-			<string>Pantomime</string>
-			<key>Description</key>
-			<string>Mail framework: IMAP, POP3, SMTP and MIME, from GNUMail.</string>
-			<key>Repository</key>
-			<string>onflapp/gnumail</string>
-			<key>GitURL</key>
-			<string>https://github.com/onflapp/gnumail</string>
-			<key>RepositoryPath</key>
-			<string>pantomime</string>
-			<key>MakefilePath</key>
-			<string>pantomime/GNUmakefile</string>
-		</dict>
-		<dict>
-			<key>Identifier</key>
-			<string>addresses-frameworks</string>
-			<key>Name</key>
-			<string>Addresses</string>
-			<key>Description</key>
-			<string>The Addresses and AddressView frameworks, with AddressBook-compatible headers, from the Addresses app.</string>
-			<key>Repository</key>
-			<string>nu-gap/apps-addresses</string>
-			<key>GitURL</key>
-			<string>https://github.com/nu-gap/apps-addresses</string>
-			<key>RepositoryPath</key>
-			<string>Frameworks</string>
-			<key>MakefilePath</key>
-			<string>Frameworks/GNUmakefile</string>
 		</dict>
 	</array>
 	<key>NextBSDApps</key>
