@@ -373,7 +373,7 @@
 				<string>probonopd/colloquy</string>
 			</array>
 			<key>BasedOn</key>
-			<string>probonopd/colloquy (GNUstep port by probonopd, of colloquy/colloquy)</string>
+			<string>probonopd's GNUstep port</string>
 			<key>Icon</key>
 			<string>colloquy.png</string>
 			<key>IconSource</key>
@@ -2006,9 +2006,15 @@
 			<key>ListedIn</key>
 			<string>Build.app</string>
 			<key>Repository</key>
-			<string>probonopd/theunarchiver-gnustep</string>
+			<string>nextbsd/theunarchiver-gnustep</string>
 			<key>GitURL</key>
-			<string>https://github.com/probonopd/theunarchiver-gnustep</string>
+			<string>https://github.com/nextbsd/theunarchiver-gnustep</string>
+			<key>Alternatives</key>
+			<array>
+				<string>probonopd/theunarchiver-gnustep</string>
+			</array>
+			<key>BasedOn</key>
+			<string>probonopd's GNUstep port</string>
 			<key>Icon</key>
 			<string>the-unarchiver.png</string>
 			<key>IconSource</key>

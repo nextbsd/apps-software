@@ -209,7 +209,7 @@
    "repo": "nextbsd/colloquy",
    "listedIn": "Build.app",
    "origin": "Gershwin",
-   "basedOn": "probonopd/colloquy (GNUstep port by probonopd, of colloquy/colloquy)"
+   "basedOn": "probonopd's GNUstep port"
   },
   {
    "id": "color",
@@ -1296,8 +1296,10 @@
    "appName": "TheUnarchiver",
    "description": "Archive extractor for 7-Zip, RAR, StuffIt, tar, zip, and more",
    "category": "Utilities",
-   "repo": "probonopd/theunarchiver-gnustep",
-   "listedIn": "Build.app"
+   "repo": "nextbsd/theunarchiver-gnustep",
+   "listedIn": "Build.app",
+   "origin": "Gershwin",
+   "basedOn": "probonopd's GNUstep port"
   },
   {
    "id": "thelounge",
