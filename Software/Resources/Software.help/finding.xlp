@@ -1,0 +1,43 @@
+<p>Software is where you find GNUstep apps for NextBSD, install them,
+keep them up to date and remove them. Its catalog comes with Software, so
+it opens straight away, even without a network connection.</p>
+
+<aside>
+  <h2>From the keyboard</h2>
+  <table>
+    <tr><td><kbd>⌘1</kbd></td><td>Featured</td></tr>
+    <tr><td><kbd>⌘2</kbd></td><td>Categories</td></tr>
+    <tr><td><kbd>⌘3</kbd></td><td>Installed</td></tr>
+    <tr><td><kbd>⌘4</kbd></td><td>Updates</td></tr>
+    <tr><td><kbd>⌘[</kbd> <kbd>⌘]</kbd></td><td>Back, Forward</td></tr>
+    <tr><td><kbd>⌘F</kbd></td><td>Search</td></tr>
+    <tr><td><kbd>⌘,</kbd></td><td>Preferences</td></tr>
+  </table>
+  <related>
+    <ref id="installing">Installing an app</ref>
+    <ref id="installed">Opening and removing apps</ref>
+  </related>
+</aside>
+
+<img src="software-window.png" width="560"/>
+
+<p>The toolbar's buttons go to <b>Featured</b>, <b>Categories</b>,
+<b>Installed</b> and <b>Updates</b>; the arrows at its left go back and
+forward. The list at the left has the same places, every category, <b>All
+Apps</b>, and <b>Libraries</b>; the numbers beside them count the apps
+in each.</p>
+
+<p><b>Featured</b> shows a few apps in turn at the top (the dots switch
+between them, <b>See Details</b> opens one), then New &amp; Noteworthy,
+Games and the categories.</p>
+
+<p>To <b>search</b>, type in the search field at the right of the toolbar.
+The list shows the apps that match; empty the field to go back.</p>
+
+<p>In a list of apps, click one to see its details below: what it does,
+where its source comes from, the libraries it needs, and, once it's
+installed, where it is. An installed app has a ✓ after its name. Click a
+column's title to sort by it.</p>
+
+<tip>Apps that come with NextBSD, such as Workspace and Terminal, aren't
+in the catalog: they're already on your computer.</tip>

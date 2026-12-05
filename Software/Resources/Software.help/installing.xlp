@@ -1,0 +1,47 @@
+<p>Choose an app, then click <b>Install</b>. Software builds the app from
+its source on your computer: it downloads the source, builds any library
+the app needs, builds the app and installs it. The progress bar under the
+app's icon says which step it's on, and <b>Show Log</b> shows everything
+the build writes. <b>Cancel</b> stops it.</p>
+
+<aside>
+  <h2>Who it's for</h2>
+  <table>
+    <tr><td><b>User</b></td><td>Just you, in your Applications folder (~/Applications). No password.</td></tr>
+    <tr><td><b>This computer</b></td><td>Every user of this computer, in /Local/Applications. An administrator approves it.</td></tr>
+    <tr><td><b>Network</b></td><td>Every computer that shares /Network/Applications. An administrator approves it.</td></tr>
+  </table>
+  <note><b>Network</b> is offered only when this computer is joined to a server.</note>
+  <related>
+    <ref id="updates">Updating apps</ref>
+    <ref id="trouble">If something doesn't work</ref>
+  </related>
+</aside>
+
+<p>Under <b>Install</b>, the <b>Install for</b> pop-up says who the app is
+for, and the folder it goes in. For <b>This computer</b> and
+<b>Network</b>, Software builds the app first and then asks an
+administrator to approve putting it in place. If no one approves, the app
+isn't installed.</p>
+
+<p>To change where new apps go unless you say otherwise, choose
+<b>Software › Preferences…</b> and pick <b>User</b>, <b>This computer</b>
+or <b>Network</b>. You can still choose another place for each app.</p>
+
+<p>Building takes a while; you can keep using Software, and install
+other apps at the same time. If you quit while an app is being built,
+Software asks first: quitting stops the build.</p>
+
+<h2>Libraries</h2>
+<p>The libraries an app needs are built and installed with it, in the
+same place. <b>Libraries</b>, in the list at the left, shows each one and
+the apps that use it. A library stays installed when you remove the
+last app that uses it.</p>
+
+<h2>Apps with the same name</h2>
+<ul>
+  <li>Software never installs an app over one that comes with NextBSD. It
+  says <b>Can't Install</b> instead.</li>
+  <li>If there's already an app with that name in the folder that Software
+  didn't install, it asks before replacing it.</li>
+</ul>

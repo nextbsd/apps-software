@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Software Help: the book Help shows for Software (Help → Software
+     Help). The format is XLP; see nextbsd/apps-help's README. -->
+<document>
+<header>
+  <title>Software Help</title>
+</header>
+
+<chapter id="finding-apps" name="Finding apps" src="finding.xlp" keywords="store featured categories all apps search browse details catalog"/>
+<chapter id="installing" name="Installing an app" src="installing.xlp" keywords="install build location user this computer network administrator libraries preferences"/>
+<chapter id="installed" name="Opening and removing apps" src="installed.xlp" keywords="installed open remove delete trash uninstall"/>
+<chapter id="updates" name="Updating apps" src="updates.xlp" keywords="update check now update all newest version"/>
+<chapter id="trouble" name="If something doesn't work" src="trouble.xlp" keywords="problem error failed build log cancelled download"/>
+</document>

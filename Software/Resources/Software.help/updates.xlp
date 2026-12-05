@@ -1,0 +1,27 @@
+<p>When Software opens, it checks whether there's newer source for the
+apps it installed. <b>Updates</b> lists the apps that have an update, with
+when the installed copy was built and what's available. The number
+beside <b>Updates</b> in the list at the left counts them.</p>
+
+<aside>
+  <tip>NextBSD itself is updated with the Update app; Software updates
+  only the apps it installed.</tip>
+  <related>
+    <ref id="trouble">If something doesn't work</ref>
+    <ref book="Update" id="updating">Updating NextBSD</ref>
+  </related>
+</aside>
+
+<ul>
+  <li><b>Check Now</b> checks again.</li>
+  <li><b>Update</b> updates the selected app (double-clicking it does the
+  same).</li>
+  <li><b>Update All</b> updates every app in the list.</li>
+</ul>
+
+<p>Updating builds the app again from its newest source, the same way as
+installing it, and puts it back where it is. An app installed for this
+computer or the network needs an administrator's approval again.</p>
+
+<p>If an app's source couldn't be reached, the bottom of the list says how
+many apps couldn't be checked.</p>

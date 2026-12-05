@@ -1,0 +1,27 @@
+<p><b>Installed</b> lists the apps from the catalog that are in your, this
+computer's and (when there is one) the network's Applications folders,
+with their version and where they are.</p>
+
+<aside>
+  <related>
+    <ref id="installing">Installing an app</ref>
+    <ref id="updates">Updating apps</ref>
+  </related>
+</aside>
+
+<ul>
+  <li><b>Open</b> starts the app, or brings it forward if it's already
+  running. You can also open an installed app from its details, or from
+  your Applications folder in Workspace.</li>
+  <li><b>Show in Store</b> goes to the app's details.</li>
+  <li><b>Remove…</b> asks first, then removes the app.</li>
+</ul>
+
+<h2>Removing an app</h2>
+<p>An app installed just for you is moved to the Trash, so you can put it
+back from there. An app installed for this computer or the network needs
+an administrator's approval, and is removed for everyone; it doesn't go
+to your Trash.</p>
+
+<p>Either way, documents you made with the app, and its preferences,
+stay. Apps that come with NextBSD can't be removed.</p>

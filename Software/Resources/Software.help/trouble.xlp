@@ -1,0 +1,35 @@
+<p>When an app doesn't install, the reason shows in red under its icon,
+and the status line at the bottom of the window says it too.</p>
+
+<aside>
+  <h2>The build log</h2>
+  <p><b>Show Log</b>, under the app's icon, shows everything the last
+  build wrote. Each app's log is also kept in
+  <code>~/Library/Logs/Software</code>, named after the app.</p>
+  <related>
+    <ref id="installing">Installing an app</ref>
+  </related>
+</aside>
+
+<table>
+  <tr><th>What it says</th><th>What to do</th></tr>
+  <tr><td>Couldn't download …</td><td>Check your network connection, then click <b>Install</b> again.</td></tr>
+  <tr><td>Couldn't build …, which … needs</td><td>A library the app needs didn't build. The log has the details.</td></tr>
+  <tr><td>… built, but didn't install</td><td>The log has the details.</td></tr>
+  <tr><td>Not installed: installing for … needs an administrator's approval</td><td>The app was built, but no one approved it. Click <b>Install</b> again and have an administrator approve, or install it for <b>User</b>.</td></tr>
+  <tr><td>Built, but it couldn't be copied into …</td><td>The app was built, but couldn't be put in place. The message says why.</td></tr>
+  <tr><td>Cancelled.</td><td>You stopped the build. Click <b>Install</b> to start again.</td></tr>
+</table>
+
+<p>When a build fails, the folder it was built in is kept, and the end of
+the log says where it is.</p>
+
+<h2>Other problems</h2>
+<ul>
+  <li><b>Can't Install:</b> the app would take the place of an app that
+  comes with NextBSD, so Software doesn't install it.</li>
+  <li><b>An app couldn't be checked for updates:</b> its source couldn't
+  be reached. Click <b>Check Now</b> later.</li>
+  <li><b>An installed app won't open:</b> Software says if it can't find
+  the app's program. Try installing it again.</li>
+</ul>
