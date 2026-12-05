@@ -857,34 +857,6 @@
 		</dict>
 		<dict>
 			<key>Identifier</key>
-			<string>help</string>
-			<key>Name</key>
-			<string>Help</string>
-			<key>AppName</key>
-			<string>Help</string>
-			<key>Description</key>
-			<string>Browse help books for installed applications</string>
-			<key>Category</key>
-			<string>Utilities</string>
-			<key>Origin</key>
-			<string>Gershwin</string>
-			<key>ListedIn</key>
-			<string>gershwin-components</string>
-			<key>Repository</key>
-			<string>gershwin-desktop/gershwin-components</string>
-			<key>GitURL</key>
-			<string>https://github.com/gershwin-desktop/gershwin-components</string>
-			<key>RepositoryPath</key>
-			<string>Help</string>
-			<key>MakefilePath</key>
-			<string>Help/GNUmakefile</string>
-			<key>Icon</key>
-			<string>help.png</string>
-			<key>IconSource</key>
-			<string>Help/Help.png</string>
-		</dict>
-		<dict>
-			<key>Identifier</key>
 			<string>helpviewer</string>
 			<key>Name</key>
 			<string>HelpViewer</string>
@@ -1280,30 +1252,6 @@
 			<string>nfsconfig.png</string>
 			<key>IconSource</key>
 			<string>NFSConfig.png</string>
-		</dict>
-		<dict>
-			<key>Identifier</key>
-			<string>nfsmanager</string>
-			<key>Name</key>
-			<string>NFSManager</string>
-			<key>AppName</key>
-			<string>NFSManager</string>
-			<key>Description</key>
-			<string>Manage NFS network file shares and mounts</string>
-			<key>Category</key>
-			<string>System</string>
-			<key>Origin</key>
-			<string>Gershwin</string>
-			<key>ListedIn</key>
-			<string>Build.app</string>
-			<key>Repository</key>
-			<string>gnustep/apps-nfsmanager</string>
-			<key>GitURL</key>
-			<string>https://github.com/gnustep/apps-nfsmanager</string>
-			<key>Icon</key>
-			<string>nfsmanager.png</string>
-			<key>IconSource</key>
-			<string>NFSManager/Assets.xcassets/AppIcon.appiconset/nfs_manager32 1.png</string>
 		</dict>
 		<dict>
 			<key>Identifier</key>
@@ -2196,6 +2144,7 @@
 		<string>Dock</string>
 		<string>Energy</string>
 		<string>GSSpeechServer</string>
+		<string>Help</string>
 		<string>InnerSpace</string>
 		<string>Installer</string>
 		<string>Keyboard</string>
