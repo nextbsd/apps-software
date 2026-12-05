@@ -67,6 +67,20 @@ NOT_FOR_NEXTBSD = {
                        # hypervisor yet (nextbsd/nextbsd#804, 28.0)
 }
 
+# Apps that need a third-party library NextBSD doesn't ship yet; listed
+# again when it does (E65, nextbsd/nextbsd#805, 28.0).
+NEEDS_LIBRARY = {
+    "camera": "libgphoto2",
+    "droidtransfer": "libmtp",
+    "fontbook": "pango",
+    "mediaplayer": "mpv",
+    "modplugplay": "libmodplug",
+    "simpleagenda": "libical",
+    "remotedesktop": "libvncclient",
+    "dingusppc": "SDL2",
+    "whisper": "whisper.cpp",
+}
+
 # What NextBSD ships: the NextBSD-desktop package's apps in
 # /System/Applications, and its system UI in /System/Library/CoreServices
 # (Workspace, the Dock, loginwindow, ScreenCaptureAgent, and NextBSD-gnustep's
@@ -95,6 +109,8 @@ def left_out(app, icons):
         return "doesn't build from its repository"
     if app["id"] in NOT_FOR_NEXTBSD:
         return "can't work on NextBSD as written"
+    if app["id"] in NEEDS_LIBRARY:
+        return "needs %s, which NextBSD doesn't ship yet" % NEEDS_LIBRARY[app["id"]]
     if app.get("appName", app["name"]) in NEXTBSD_APPS:
         return "builds %s.app, which NextBSD ships" % app.get("appName",
                                                               app["name"])
