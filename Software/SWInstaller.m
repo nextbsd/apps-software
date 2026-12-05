@@ -369,6 +369,12 @@ SWGNUstepScript (void)
               return NO;
             }
         }
+      /* A library in one folder of a larger repository (Pantomime in
+         gnumail, ItemFlow in gershwin-components). */
+      if ([[library objectForKey:@"MakefilePath"] length] > 0)
+        libDir = [libDir stringByAppendingPathComponent:
+                           [[library objectForKey:@"MakefilePath"]
+                             stringByDeletingLastPathComponent]];
       if (![self configureIfNeeded:libDir]
           || ![self make:[NSArray arrayWithObject:@"all"] in:libDir
                    entry:library]
@@ -692,18 +698,34 @@ SWGNUstepScript (void)
 }
 
 /* As Build.app: configure when there's a GNUmakefile.in, or a configure
-   script and no GNUmakefile yet. */
+   script and no GNUmakefile yet. Also when configure would make a
+   config.h or config.make the GNUmakefile needs and they aren't there
+   yet (libs-webservices: #23). */
 - (BOOL)configureIfNeeded:(NSString *)directory
 {
   NSFileManager *fm = [NSFileManager defaultManager];
   NSString *configure = [directory stringByAppendingPathComponent:@"configure"];
+  NSArray *made = [NSArray arrayWithObjects:@"config.h", @"config.make", nil];
+  BOOL needed = NO;
+  NSUInteger i;
 
   if (![fm fileExistsAtPath:configure])
     return YES;
-  if (![fm fileExistsAtPath:[directory stringByAppendingPathComponent:
-                                         @"GNUmakefile.in"]]
-      && [fm fileExistsAtPath:[directory stringByAppendingPathComponent:
-                                           @"GNUmakefile"]])
+  if ([fm fileExistsAtPath:[directory stringByAppendingPathComponent:
+                                        @"GNUmakefile.in"]]
+      || ![fm fileExistsAtPath:[directory stringByAppendingPathComponent:
+                                            @"GNUmakefile"]])
+    needed = YES;
+  for (i = 0; i < [made count] && !needed; i++)
+    {
+      NSString *file = [directory stringByAppendingPathComponent:
+                                    [made objectAtIndex:i]];
+
+      if ([fm fileExistsAtPath:[file stringByAppendingPathExtension:@"in"]]
+          && ![fm fileExistsAtPath:file])
+        needed = YES;
+    }
+  if (!needed)
     return YES;
   return [self runTool:[NSArray arrayWithObjects:@"/bin/sh", @"./configure",
                                 nil]

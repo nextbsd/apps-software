@@ -55,6 +55,8 @@ DOES_NOT_BUILD = {
     "vic20",    # only an Xcode project
     "build",    # links PackageManager.framework from /System, which
                 # Software can't install (it copies into /System itself)
+    "thelounge",  # QuasselSocket.m passes an fd as an object, an ARC error
+                  # (nextbsd/nextbsd E65, 28.0)
 }
 
 # Apps that can't work on NextBSD as written; listed again if they gain a
@@ -79,6 +81,7 @@ NEEDS_LIBRARY = {
     "remotedesktop": "libvncclient",
     "dingusppc": "SDL2",
     "whisper": "whisper.cpp",
+    "mpdcon": "libmpdclient",
 }
 
 # What NextBSD ships: the NextBSD-desktop package's apps in
@@ -180,6 +183,13 @@ def main():
             for key in ("MakefilePath", "MakeArgs", "Submodules"):
                 if key in b:
                     entry[key] = b[key]
+        # Our own correction where Build.app's catalog is out of date: a
+        # makefilePath of null builds from the top of the repository.
+        if "makefilePath" in app:
+            if app["makefilePath"]:
+                entry["MakefilePath"] = app["makefilePath"]
+            else:
+                entry.pop("MakefilePath", None)
         alternatives = list(app.get("alternatives", []))
         for (name, burl), b in sorted(build.items()):
             if name == app["name"] and burl != url:
@@ -200,11 +210,17 @@ def main():
         if app["Category"] not in CATEGORIES:
             sys.exit("%s: unknown category %s" % (app["Name"], app["Category"]))
 
-    libraries = [{"Identifier": lib["id"], "Name": lib["name"],
-                  "Description": lib["description"],
-                  "Repository": lib["repo"],
-                  "GitURL": "https://github.com/" + lib["repo"]}
-                 for lib in data["libraries"]]
+    libraries = []
+    for lib in data["libraries"]:
+        entry = {"Identifier": lib["id"], "Name": lib["name"],
+                 "Description": lib["description"],
+                 "Repository": lib["repo"],
+                 "GitURL": "https://github.com/" + lib["repo"]}
+        # A library in one folder of a larger repository.
+        if lib.get("path"):
+            entry["RepositoryPath"] = lib["path"]
+            entry["MakefilePath"] = lib["path"] + "/GNUmakefile"
+        libraries.append(entry)
 
     catalog = {"Categories": CATEGORIES, "Apps": apps, "Libraries": libraries,
                "NextBSDApps": NEXTBSD_APPS}
