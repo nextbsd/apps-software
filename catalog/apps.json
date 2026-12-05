@@ -634,7 +634,11 @@
    "description": "Email client for sending and receiving mail",
    "category": "Internet",
    "repo": "onflapp/gs-mail",
-   "listedIn": "Build.app"
+   "listedIn": "Build.app",
+   "requires": [
+    "addresses-frameworks",
+    "pantomime"
+   ]
   },
   {
    "id": "mandelbrot",
@@ -935,7 +939,10 @@
    "category": "Music & Video",
    "repo": "gershwin-desktop/gershwin-components",
    "path": "Player",
-   "listedIn": "gershwin-components"
+   "listedIn": "gershwin-components",
+   "requires": [
+    "itemflow"
+   ]
   },
   {
    "id": "ppc",
@@ -1297,7 +1304,8 @@
    "description": "Native desktop client for The Lounge IRC bouncer - no embedded browser",
    "category": "Internet",
    "repo": "probonopd/TheLounge",
-   "listedIn": "Build.app"
+   "listedIn": "Build.app",
+   "makefilePath": null
   },
   {
    "id": "thematic",
@@ -1373,7 +1381,11 @@
    "description": "Shows weather forecasts and current conditions",
    "category": "Utilities",
    "repo": "paulodelgado/Weather.app",
-   "listedIn": "Build.app"
+   "listedIn": "Build.app",
+   "requires": [
+    "libs-performance",
+    "libs-webservices"
+   ]
   },
   {
    "id": "whisper",
@@ -1467,6 +1479,39 @@
    "name": "XCode",
    "description": "Reads and builds Xcode projects; the library Ycode is built on. NextBSD's fork, with NextBSD fixes.",
    "repo": "nextbsd/libs-xcode"
+  },
+  {
+   "id": "libs-performance",
+   "name": "Performance",
+   "description": "GNUstep's caching and performance classes; WebServices and SQLClient link it.",
+   "repo": "gnustep/libs-performance"
+  },
+  {
+   "id": "libs-webservices",
+   "name": "WebServices",
+   "description": "GNUstep's web services library: SOAP, XML-RPC and JSON clients.",
+   "repo": "gnustep/libs-webservices"
+  },
+  {
+   "id": "itemflow",
+   "name": "ItemFlow",
+   "description": "The cover-flow view Player shows its library in.",
+   "repo": "gershwin-desktop/gershwin-components",
+   "path": "ItemFlow"
+  },
+  {
+   "id": "pantomime",
+   "name": "Pantomime",
+   "description": "Mail framework: IMAP, POP3, SMTP and MIME, from GNUMail.",
+   "repo": "onflapp/gnumail",
+   "path": "pantomime"
+  },
+  {
+   "id": "addresses-frameworks",
+   "name": "Addresses",
+   "description": "The Addresses and AddressView frameworks, with AddressBook-compatible headers, from the Addresses app.",
+   "repo": "nu-gap/apps-addresses",
+   "path": "Frameworks"
   }
  ]
 }

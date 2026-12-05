@@ -1160,6 +1160,11 @@
 			<string>onflapp/gs-mail</string>
 			<key>GitURL</key>
 			<string>https://github.com/onflapp/gs-mail</string>
+			<key>Requires</key>
+			<array>
+				<string>addresses-frameworks</string>
+				<string>pantomime</string>
+			</array>
 			<key>Icon</key>
 			<string>mail.tiff</string>
 			<key>IconSource</key>
@@ -1274,34 +1279,6 @@
 			<string>molecule.png</string>
 			<key>IconSource</key>
 			<string>src/Molecule.icns</string>
-		</dict>
-		<dict>
-			<key>Identifier</key>
-			<string>mpdcon</string>
-			<key>Name</key>
-			<string>MPDCon</string>
-			<key>AppName</key>
-			<string>MPDCon</string>
-			<key>Description</key>
-			<string>Client for the Music Player Daemon (MPD)</string>
-			<key>Category</key>
-			<string>Music &amp; Video</string>
-			<key>Origin</key>
-			<string>nu-gap</string>
-			<key>ListedIn</key>
-			<string>Build.app</string>
-			<key>Repository</key>
-			<string>nu-gap/apps-mpdcon</string>
-			<key>GitURL</key>
-			<string>https://github.com/nu-gap/apps-mpdcon</string>
-			<key>Alternatives</key>
-			<array>
-				<string>gnustep/gap/user-apps/MPDCon</string>
-			</array>
-			<key>Icon</key>
-			<string>mpdcon.tiff</string>
-			<key>IconSource</key>
-			<string>Resources/MPDCon.tiff</string>
 		</dict>
 		<dict>
 			<key>Identifier</key>
@@ -1530,6 +1507,10 @@
 			<string>Player</string>
 			<key>MakefilePath</key>
 			<string>Player/GNUmakefile</string>
+			<key>Requires</key>
+			<array>
+				<string>itemflow</string>
+			</array>
 			<key>Icon</key>
 			<string>player.png</string>
 			<key>IconSource</key>
@@ -2029,32 +2010,6 @@
 		</dict>
 		<dict>
 			<key>Identifier</key>
-			<string>thelounge</string>
-			<key>Name</key>
-			<string>TheLounge</string>
-			<key>AppName</key>
-			<string>Messages</string>
-			<key>Description</key>
-			<string>Native desktop client for The Lounge IRC bouncer - no embedded browser</string>
-			<key>Category</key>
-			<string>Internet</string>
-			<key>Origin</key>
-			<string>Gershwin</string>
-			<key>ListedIn</key>
-			<string>Build.app</string>
-			<key>Repository</key>
-			<string>probonopd/TheLounge</string>
-			<key>GitURL</key>
-			<string>https://github.com/probonopd/TheLounge</string>
-			<key>MakefilePath</key>
-			<string>TLNative/GNUmakefile</string>
-			<key>Icon</key>
-			<string>thelounge.png</string>
-			<key>IconSource</key>
-			<string>Messages/Messages.png</string>
-		</dict>
-		<dict>
-			<key>Identifier</key>
 			<string>thematic</string>
 			<key>Name</key>
 			<string>Thematic</string>
@@ -2172,6 +2127,11 @@
 			<string>paulodelgado/Weather.app</string>
 			<key>GitURL</key>
 			<string>https://github.com/paulodelgado/Weather.app</string>
+			<key>Requires</key>
+			<array>
+				<string>libs-performance</string>
+				<string>libs-webservices</string>
+			</array>
 			<key>Icon</key>
 			<string>weather-paulo.png</string>
 			<key>IconSource</key>
@@ -2335,6 +2295,78 @@
 			<string>nextbsd/libs-xcode</string>
 			<key>GitURL</key>
 			<string>https://github.com/nextbsd/libs-xcode</string>
+		</dict>
+		<dict>
+			<key>Identifier</key>
+			<string>libs-performance</string>
+			<key>Name</key>
+			<string>Performance</string>
+			<key>Description</key>
+			<string>GNUstep's caching and performance classes; WebServices and SQLClient link it.</string>
+			<key>Repository</key>
+			<string>gnustep/libs-performance</string>
+			<key>GitURL</key>
+			<string>https://github.com/gnustep/libs-performance</string>
+		</dict>
+		<dict>
+			<key>Identifier</key>
+			<string>libs-webservices</string>
+			<key>Name</key>
+			<string>WebServices</string>
+			<key>Description</key>
+			<string>GNUstep's web services library: SOAP, XML-RPC and JSON clients.</string>
+			<key>Repository</key>
+			<string>gnustep/libs-webservices</string>
+			<key>GitURL</key>
+			<string>https://github.com/gnustep/libs-webservices</string>
+		</dict>
+		<dict>
+			<key>Identifier</key>
+			<string>itemflow</string>
+			<key>Name</key>
+			<string>ItemFlow</string>
+			<key>Description</key>
+			<string>The cover-flow view Player shows its library in.</string>
+			<key>Repository</key>
+			<string>gershwin-desktop/gershwin-components</string>
+			<key>GitURL</key>
+			<string>https://github.com/gershwin-desktop/gershwin-components</string>
+			<key>RepositoryPath</key>
+			<string>ItemFlow</string>
+			<key>MakefilePath</key>
+			<string>ItemFlow/GNUmakefile</string>
+		</dict>
+		<dict>
+			<key>Identifier</key>
+			<string>pantomime</string>
+			<key>Name</key>
+			<string>Pantomime</string>
+			<key>Description</key>
+			<string>Mail framework: IMAP, POP3, SMTP and MIME, from GNUMail.</string>
+			<key>Repository</key>
+			<string>onflapp/gnumail</string>
+			<key>GitURL</key>
+			<string>https://github.com/onflapp/gnumail</string>
+			<key>RepositoryPath</key>
+			<string>pantomime</string>
+			<key>MakefilePath</key>
+			<string>pantomime/GNUmakefile</string>
+		</dict>
+		<dict>
+			<key>Identifier</key>
+			<string>addresses-frameworks</string>
+			<key>Name</key>
+			<string>Addresses</string>
+			<key>Description</key>
+			<string>The Addresses and AddressView frameworks, with AddressBook-compatible headers, from the Addresses app.</string>
+			<key>Repository</key>
+			<string>nu-gap/apps-addresses</string>
+			<key>GitURL</key>
+			<string>https://github.com/nu-gap/apps-addresses</string>
+			<key>RepositoryPath</key>
+			<string>Frameworks</string>
+			<key>MakefilePath</key>
+			<string>Frameworks/GNUmakefile</string>
 		</dict>
 	</array>
 	<key>NextBSDApps</key>
