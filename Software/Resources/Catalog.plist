@@ -1041,30 +1041,6 @@
 		</dict>
 		<dict>
 			<key>Identifier</key>
-			<string>mandelbrot</string>
-			<key>Name</key>
-			<string>Mandelbrot</string>
-			<key>AppName</key>
-			<string>Mandelbrot</string>
-			<key>Description</key>
-			<string>Explore the Mandelbrot set by zooming into an interactive fractal</string>
-			<key>Category</key>
-			<string>Science</string>
-			<key>Origin</key>
-			<string>Gershwin</string>
-			<key>ListedIn</key>
-			<string>Build.app</string>
-			<key>Repository</key>
-			<string>gcasa/Mandelbrot</string>
-			<key>GitURL</key>
-			<string>https://github.com/gcasa/Mandelbrot</string>
-			<key>Icon</key>
-			<string>mandelbrot.png</string>
-			<key>IconSource</key>
-			<string>assets/Mandelbrot.icns</string>
-		</dict>
-		<dict>
-			<key>Identifier</key>
 			<string>markdownviewer</string>
 			<key>Name</key>
 			<string>MarkdownViewer</string>
@@ -1276,30 +1252,6 @@
 			<string>notepad-thomasf.tiff</string>
 			<key>IconSource</key>
 			<string>Resources/AppIcon.tiff</string>
-		</dict>
-		<dict>
-			<key>Identifier</key>
-			<string>nx-void</string>
-			<key>Name</key>
-			<string>NX Void</string>
-			<key>AppName</key>
-			<string>NX_Void</string>
-			<key>Description</key>
-			<string>Play the classic NX_Void arcade game</string>
-			<key>Category</key>
-			<string>Games</string>
-			<key>Origin</key>
-			<string>Gershwin</string>
-			<key>ListedIn</key>
-			<string>Build.app</string>
-			<key>Repository</key>
-			<string>gcasa/NX_Void</string>
-			<key>GitURL</key>
-			<string>https://github.com/gcasa/NX_Void</string>
-			<key>Icon</key>
-			<string>nx-void.png</string>
-			<key>IconSource</key>
-			<string>Resources/NX_Void.png</string>
 		</dict>
 		<dict>
 			<key>Identifier</key>
