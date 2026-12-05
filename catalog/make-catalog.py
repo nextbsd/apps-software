@@ -171,7 +171,9 @@ def main():
             "AppName": app.get("appName", app["name"]),
             "Description": app["description"],
             "Category": app["category"],
-            "Origin": origin(repo),
+            # An app NextBSD carries in a fork keeps its maker's origin
+            # ("origin") and says whose work it's built on ("basedOn").
+            "Origin": app.get("origin", origin(repo)),
             "ListedIn": app["listedIn"],
             "Repository": repo,
             "GitURL": url,
@@ -201,6 +203,8 @@ def main():
                 alternatives.append(alt)
         if alternatives:
             entry["Alternatives"] = alternatives
+        if app.get("basedOn"):
+            entry["BasedOn"] = app["basedOn"]
         if app.get("requires"):
             entry["Requires"] = app["requires"]
         source = icons[app["id"]]["path"]

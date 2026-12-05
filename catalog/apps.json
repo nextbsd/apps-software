@@ -206,8 +206,10 @@
    "name": "Colloquy",
    "description": "Chat on IRC with styled transcripts, several connections at once and file transfers",
    "category": "Internet",
-   "repo": "probonopd/colloquy",
-   "listedIn": "Build.app"
+   "repo": "nextbsd/colloquy",
+   "listedIn": "Build.app",
+   "origin": "Gershwin",
+   "basedOn": "probonopd/colloquy (GNUstep port by probonopd, of colloquy/colloquy)"
   },
   {
    "id": "color",
