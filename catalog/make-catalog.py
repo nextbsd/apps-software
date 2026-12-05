@@ -59,6 +59,9 @@ DOES_NOT_BUILD = {
                   # (nextbsd/nextbsd#808, 28.0)
     "timemon",  # loadave.c: strerror without string.h, an error in
                 # clang 19 (nextbsd/nextbsd#809, 28.0)
+    "gem",  # needs HighlighterKit as a catalog library (nextbsd/nextbsd#812)
+    "flexisheet",  # help panel needs a WebView (nextbsd/nextbsd#813)
+    "st-tos",  # plain Makefile, no gnustep-make install (nextbsd/nextbsd#814)
 }
 
 # Apps that can't work on NextBSD as written; listed again if they gain a

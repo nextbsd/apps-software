@@ -541,34 +541,6 @@
 		</dict>
 		<dict>
 			<key>Identifier</key>
-			<string>flexisheet</string>
-			<key>Name</key>
-			<string>FlexiSheet</string>
-			<key>AppName</key>
-			<string>FlexiSheet</string>
-			<key>Description</key>
-			<string>Spreadsheet application for tables and calculations</string>
-			<key>Category</key>
-			<string>Productivity</string>
-			<key>Origin</key>
-			<string>nu-gap</string>
-			<key>ListedIn</key>
-			<string>Build.app</string>
-			<key>Repository</key>
-			<string>nu-gap/apps-flexisheet</string>
-			<key>GitURL</key>
-			<string>https://github.com/nu-gap/apps-flexisheet</string>
-			<key>Alternatives</key>
-			<array>
-				<string>gnustep/gap/user-apps/FlexiSheet</string>
-			</array>
-			<key>Icon</key>
-			<string>flexisheet.png</string>
-			<key>IconSource</key>
-			<string>Images/Application.icns</string>
-		</dict>
-		<dict>
-			<key>Identifier</key>
 			<string>fortunate</string>
 			<key>Name</key>
 			<string>Fortunate</string>
@@ -618,30 +590,6 @@
 			<string>ftp.tiff</string>
 			<key>IconSource</key>
 			<string>Resources/FTP_icon_gs.tif</string>
-		</dict>
-		<dict>
-			<key>Identifier</key>
-			<string>gem</string>
-			<key>Name</key>
-			<string>Gem</string>
-			<key>AppName</key>
-			<string>Gem</string>
-			<key>Description</key>
-			<string>Edit text in a simple plain text editor</string>
-			<key>Category</key>
-			<string>Productivity</string>
-			<key>Origin</key>
-			<string>Gershwin</string>
-			<key>ListedIn</key>
-			<string>Build.app</string>
-			<key>Repository</key>
-			<string>anthonyc-r/Gem</string>
-			<key>GitURL</key>
-			<string>https://github.com/anthonyc-r/Gem</string>
-			<key>Icon</key>
-			<string>gem.tiff</string>
-			<key>IconSource</key>
-			<string>Resources/Gemas.tiff</string>
 		</dict>
 		<dict>
 			<key>Identifier</key>
@@ -1725,30 +1673,6 @@
 			<string>spim.tiff</string>
 			<key>IconSource</key>
 			<string>spim.tiff</string>
-		</dict>
-		<dict>
-			<key>Identifier</key>
-			<string>st-tos</string>
-			<key>Name</key>
-			<string>ST TOS</string>
-			<key>AppName</key>
-			<string>STSOS</string>
-			<key>Description</key>
-			<string>Pilot a vector-graphics homage to Star Trek: Strategic Operations Simulator, with runtime-generated sound</string>
-			<key>Category</key>
-			<string>Games</string>
-			<key>Origin</key>
-			<string>Gershwin</string>
-			<key>ListedIn</key>
-			<string>Build.app</string>
-			<key>Repository</key>
-			<string>gcasa/ST_TOS</string>
-			<key>GitURL</key>
-			<string>https://github.com/gcasa/ST_TOS</string>
-			<key>Icon</key>
-			<string>st-tos.png</string>
-			<key>IconSource</key>
-			<string>Resources/STSOSIcon.png</string>
 		</dict>
 		<dict>
 			<key>Identifier</key>
