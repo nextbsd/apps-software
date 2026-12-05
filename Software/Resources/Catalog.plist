@@ -2145,30 +2145,6 @@
 		</dict>
 		<dict>
 			<key>Identifier</key>
-			<string>systememulator</string>
-			<key>Name</key>
-			<string>SystemEmulator</string>
-			<key>AppName</key>
-			<string>SystemEmulator</string>
-			<key>Description</key>
-			<string>Run virtual machines through a desktop frontend for the QEMU emulator</string>
-			<key>Category</key>
-			<string>System</string>
-			<key>Origin</key>
-			<string>Gershwin</string>
-			<key>ListedIn</key>
-			<string>Build.app</string>
-			<key>Repository</key>
-			<string>probonopd/SystemEmulator</string>
-			<key>GitURL</key>
-			<string>https://github.com/probonopd/SystemEmulator</string>
-			<key>Icon</key>
-			<string>systememulator.png</string>
-			<key>IconSource</key>
-			<string>Resources/SystemEmulator.png</string>
-		</dict>
-		<dict>
-			<key>Identifier</key>
 			<string>talksoup</string>
 			<key>Name</key>
 			<string>TalkSoup</string>
