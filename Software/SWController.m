@@ -1964,6 +1964,10 @@ SWAddFact (NSView *view, CGFloat y, CGFloat width, NSString *label,
     source = [NSString stringWithFormat:@"%@ / %@", source,
                        [app objectForKey:@"RepositoryPath"]];
   fy = SWAddFact (facts, fy, factsW, @"Source", source, SWMonoFont (11.5));
+  /* NextBSD's fork of someone else's app: credit whose work it is. */
+  if ([app objectForKey:@"BasedOn"] != nil)
+    fy = SWAddFact (facts, fy, factsW, @"Based on",
+                    [app objectForKey:@"BasedOn"], nil);
   if ([[app objectForKey:@"Alternatives"] count] > 0)
     fy = SWAddFact (facts, fy, factsW, @"Also at",
                     [[app objectForKey:@"Alternatives"]

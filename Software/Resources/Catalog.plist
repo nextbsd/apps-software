@@ -365,9 +365,15 @@
 			<key>ListedIn</key>
 			<string>Build.app</string>
 			<key>Repository</key>
-			<string>probonopd/colloquy</string>
+			<string>nextbsd/colloquy</string>
 			<key>GitURL</key>
-			<string>https://github.com/probonopd/colloquy</string>
+			<string>https://github.com/nextbsd/colloquy</string>
+			<key>Alternatives</key>
+			<array>
+				<string>probonopd/colloquy</string>
+			</array>
+			<key>BasedOn</key>
+			<string>probonopd/colloquy (GNUstep port by probonopd, of colloquy/colloquy)</string>
 			<key>Icon</key>
 			<string>colloquy.png</string>
 			<key>IconSource</key>
