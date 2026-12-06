@@ -72,6 +72,8 @@ NOT_FOR_NEXTBSD = {
     "audiomixer",  # Linux only: linux/soundcard.h
     "systememulator",  # a QEMU front end; NextBSD has no QEMU or
                        # hypervisor yet (nextbsd/nextbsd#804, 28.0)
+    "macbasic",  # exits at launch unless DISPLAY is set; a NextBSD
+                 # session has no X display (nextbsd/nextbsd#830)
 }
 
 # Apps that need a third-party library NextBSD doesn't ship yet; listed
@@ -88,6 +90,8 @@ NEEDS_LIBRARY = {
     "whisper": "whisper.cpp",
     "mpdcon": "libmpdclient",
     "diskutility": "util-linux (libblkid, libmount, libfdisk) and e2fsprogs",
+    "remotedesk": "rdesktop",        # nextbsd/nextbsd#830
+    "cellconnect": "KDE Connect",    # nextbsd/nextbsd#830
 }
 
 # Apps NextBSD replaces with its own: TextEdit and Help ship in
