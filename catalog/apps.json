@@ -380,8 +380,10 @@
    "name": "Fortunate",
    "description": "Graphical front-end to BSD fortune",
    "category": "Utilities",
-   "repo": "alexmyczko/Fortunate.app",
-   "listedIn": "Build.app"
+   "repo": "nextbsd/Fortunate.app",
+   "listedIn": "Build.app",
+   "origin": "Gershwin",
+   "basedOn": "alexmyczko's Fortunate"
   },
   {
    "id": "ftp",
