@@ -156,6 +156,12 @@ easydiff.png
   Source:   Resources/EasyDiff.png
   License:  GPL-3.0 (COPYING)
 
+finger.tiff
+  App:      Finger
+  Project:  https://github.com/nextbsd/tests-examples
+  Source:   gui/Finger/finger.tiff
+  License:  GPL-3.0 (COPYING)
+
 flexisheet.png
   App:      FlexiSheet
   Project:  https://github.com/nu-gap/apps-flexisheet

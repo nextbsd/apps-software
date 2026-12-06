@@ -346,6 +346,20 @@
    "kind": "preference pane"
   },
   {
+   "id": "finger",
+   "name": "Finger",
+   "description": "Look up users and hosts with finger, whois, ping and traceroute",
+   "category": "Internet",
+   "repo": "nextbsd/tests-examples",
+   "path": "gui/Finger",
+   "listedIn": "GNUstep",
+   "origin": "GNUstep",
+   "basedOn": "GNUstep's Finger",
+   "alternatives": [
+    "gnustep/tests-examples/gui/Finger"
+   ]
+  },
+  {
    "id": "flexisheet",
    "name": "FlexiSheet",
    "description": "Spreadsheet application for tables and calculations",

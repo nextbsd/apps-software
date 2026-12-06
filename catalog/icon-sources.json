@@ -215,6 +215,12 @@
   "path": "Energy/Energy.png",
   "how": "filename"
  },
+ "finger": {
+  "status": "ok",
+  "repo": "nextbsd/tests-examples",
+  "path": "gui/Finger/finger.tiff",
+  "how": "GNUmakefile"
+ },
  "flexisheet": {
   "status": "ok",
   "repo": "nu-gap/apps-flexisheet",

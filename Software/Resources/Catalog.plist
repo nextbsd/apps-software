@@ -422,30 +422,6 @@
 		</dict>
 		<dict>
 			<key>Identifier</key>
-			<string>dictionary</string>
-			<key>Name</key>
-			<string>Dictionary</string>
-			<key>AppName</key>
-			<string>Dictionary</string>
-			<key>Description</key>
-			<string>Look up words in a classic-style dictionary browser that shows Wikipedia illustrations</string>
-			<key>Category</key>
-			<string>Education</string>
-			<key>Origin</key>
-			<string>Gershwin</string>
-			<key>ListedIn</key>
-			<string>Build.app</string>
-			<key>Repository</key>
-			<string>gcasa/Dictionary</string>
-			<key>GitURL</key>
-			<string>https://github.com/gcasa/Dictionary</string>
-			<key>Icon</key>
-			<string>dictionary.tiff</string>
-			<key>IconSource</key>
-			<string>Dictionary.tiff</string>
-		</dict>
-		<dict>
-			<key>Identifier</key>
 			<string>easydiff</string>
 			<key>Name</key>
 			<string>EasyDiff</string>
@@ -467,6 +443,40 @@
 			<string>easydiff.png</string>
 			<key>IconSource</key>
 			<string>Resources/EasyDiff.png</string>
+		</dict>
+		<dict>
+			<key>Identifier</key>
+			<string>finger</string>
+			<key>Name</key>
+			<string>Finger</string>
+			<key>AppName</key>
+			<string>Finger</string>
+			<key>Description</key>
+			<string>Look up users and hosts with finger, whois, ping and traceroute</string>
+			<key>Category</key>
+			<string>Internet</string>
+			<key>Origin</key>
+			<string>GNUstep</string>
+			<key>ListedIn</key>
+			<string>GNUstep</string>
+			<key>Repository</key>
+			<string>nextbsd/tests-examples</string>
+			<key>GitURL</key>
+			<string>https://github.com/nextbsd/tests-examples</string>
+			<key>RepositoryPath</key>
+			<string>gui/Finger</string>
+			<key>MakefilePath</key>
+			<string>gui/Finger/GNUmakefile</string>
+			<key>Alternatives</key>
+			<array>
+				<string>gnustep/tests-examples/gui/Finger</string>
+			</array>
+			<key>BasedOn</key>
+			<string>GNUstep's Finger</string>
+			<key>Icon</key>
+			<string>finger.tiff</string>
+			<key>IconSource</key>
+			<string>gui/Finger/finger.tiff</string>
 		</dict>
 		<dict>
 			<key>Identifier</key>
