@@ -235,7 +235,7 @@
  },
  "fortunate": {
   "status": "ok",
-  "repo": "alexmyczko/Fortunate.app",
+  "repo": "nextbsd/Fortunate.app",
   "path": "Fortunate.tiff",
   "how": "Info plist"
  },

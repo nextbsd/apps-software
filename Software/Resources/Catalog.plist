@@ -494,9 +494,15 @@
 			<key>ListedIn</key>
 			<string>Build.app</string>
 			<key>Repository</key>
-			<string>alexmyczko/Fortunate.app</string>
+			<string>nextbsd/Fortunate.app</string>
 			<key>GitURL</key>
-			<string>https://github.com/alexmyczko/Fortunate.app</string>
+			<string>https://github.com/nextbsd/Fortunate.app</string>
+			<key>Alternatives</key>
+			<array>
+				<string>alexmyczko/Fortunate.app</string>
+			</array>
+			<key>BasedOn</key>
+			<string>alexmyczko's Fortunate</string>
 			<key>Icon</key>
 			<string>fortunate.tiff</string>
 			<key>IconSource</key>
