@@ -254,30 +254,6 @@
 		</dict>
 		<dict>
 			<key>Identifier</key>
-			<string>cellconnect</string>
-			<key>Name</key>
-			<string>CellConnect</string>
-			<key>AppName</key>
-			<string>CellConnect</string>
-			<key>Description</key>
-			<string>Frontend for KDE Connect - share files, notifications, and your clipboard with a phone</string>
-			<key>Category</key>
-			<string>Internet</string>
-			<key>Origin</key>
-			<string>Gershwin</string>
-			<key>ListedIn</key>
-			<string>Build.app</string>
-			<key>Repository</key>
-			<string>eukara/CellConnect.app</string>
-			<key>GitURL</key>
-			<string>https://github.com/eukara/CellConnect.app</string>
-			<key>Icon</key>
-			<string>cellconnect.tiff</string>
-			<key>IconSource</key>
-			<string>CellConnect.tiff</string>
-		</dict>
-		<dict>
-			<key>Identifier</key>
 			<string>chess</string>
 			<key>Name</key>
 			<string>Chess</string>
@@ -966,34 +942,6 @@
 		</dict>
 		<dict>
 			<key>Identifier</key>
-			<string>macbasic</string>
-			<key>Name</key>
-			<string>MacBasic</string>
-			<key>AppName</key>
-			<string>MacBasic</string>
-			<key>Description</key>
-			<string>Write and run BASIC programs with block statements, functions, and a drawing window</string>
-			<key>Category</key>
-			<string>Developer Tools</string>
-			<key>Origin</key>
-			<string>Gershwin</string>
-			<key>ListedIn</key>
-			<string>Build.app</string>
-			<key>Repository</key>
-			<string>gcasa/MacBasic</string>
-			<key>GitURL</key>
-			<string>https://github.com/gcasa/MacBasic</string>
-			<key>Alternatives</key>
-			<array>
-				<string>nu-gap/MacBasic</string>
-			</array>
-			<key>Icon</key>
-			<string>macbasic.png</string>
-			<key>IconSource</key>
-			<string>Resources/MacBasicIcon.png</string>
-		</dict>
-		<dict>
-			<key>Identifier</key>
 			<string>memwatch</string>
 			<key>Name</key>
 			<string>MemWatch</string>
@@ -1323,34 +1271,6 @@
 			<string>quassel.png</string>
 			<key>IconSource</key>
 			<string>gnustep/UI/Quassel.png</string>
-		</dict>
-		<dict>
-			<key>Identifier</key>
-			<string>remotedesk</string>
-			<key>Name</key>
-			<string>RemoteDesk</string>
-			<key>AppName</key>
-			<string>RemoteDesk</string>
-			<key>Description</key>
-			<string>Remote desktop and VNC client</string>
-			<key>Category</key>
-			<string>Internet</string>
-			<key>Origin</key>
-			<string>nu-gap</string>
-			<key>ListedIn</key>
-			<string>Build.app</string>
-			<key>Repository</key>
-			<string>nu-gap/apps-remotedesk</string>
-			<key>GitURL</key>
-			<string>https://github.com/nu-gap/apps-remotedesk</string>
-			<key>Alternatives</key>
-			<array>
-				<string>gnustep/gap/user-apps/RemoteDesk</string>
-			</array>
-			<key>Icon</key>
-			<string>remotedesk.tiff</string>
-			<key>IconSource</key>
-			<string>Resources/remotedesk.tiff</string>
 		</dict>
 		<dict>
 			<key>Identifier</key>
