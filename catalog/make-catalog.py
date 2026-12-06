@@ -93,6 +93,7 @@ NEEDS_LIBRARY = {
     "mpdcon": "libmpdclient",
     "diskutility": "util-linux (libblkid, libmount, libfdisk) and e2fsprogs",
     "remotedesk": "rdesktop",        # nextbsd/nextbsd#830
+    "dictionary": "dict and a dictionary",  # nextbsd/nextbsd#832, 28.0
     "cellconnect": "KDE Connect",    # nextbsd/nextbsd#830
 }
 
