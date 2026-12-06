@@ -74,6 +74,8 @@ NOT_FOR_NEXTBSD = {
                        # hypervisor yet (nextbsd/nextbsd#804, 28.0)
     "macbasic",  # exits at launch unless DISPLAY is set; a NextBSD
                  # session has no X display (nextbsd/nextbsd#830)
+    "volumecontrol",  # exits at launch: it opens /dev/mixer, and NextBSD
+                      # has no such device (nextbsd/nextbsd#830)
 }
 
 # Apps that need a third-party library NextBSD doesn't ship yet; listed

@@ -1646,30 +1646,6 @@
 		</dict>
 		<dict>
 			<key>Identifier</key>
-			<string>volumecontrol</string>
-			<key>Name</key>
-			<string>VolumeControl</string>
-			<key>AppName</key>
-			<string>VolumeControl</string>
-			<key>Description</key>
-			<string>Control the system output volume</string>
-			<key>Category</key>
-			<string>Utilities</string>
-			<key>Origin</key>
-			<string>Gershwin</string>
-			<key>ListedIn</key>
-			<string>Build.app</string>
-			<key>Repository</key>
-			<string>alexmyczko/VolumeControl.app</string>
-			<key>GitURL</key>
-			<string>https://github.com/alexmyczko/VolumeControl.app</string>
-			<key>Icon</key>
-			<string>volumecontrol.tiff</string>
-			<key>IconSource</key>
-			<string>headphones.tiff</string>
-		</dict>
-		<dict>
-			<key>Identifier</key>
 			<string>weather-paulo</string>
 			<key>Name</key>
 			<string>Weather (paulo)</string>
