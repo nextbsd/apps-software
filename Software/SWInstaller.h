@@ -70,6 +70,18 @@
   NSDate *builtCommitDate;
   SWLocation location;
   NSString *stagingDir;		/* This computer, Network: DESTDIR */
+
+  /* This computer, Network: built for each architecture NextBSD runs on
+     and merged, so the copy a server shares starts on every client
+     (nextbsd/nextbsd#839). The pass being built: */
+  NSString *buildRoot;		/* where its sources are cloned and built */
+  NSString *buildStage;		/* its DESTDIR */
+  NSString *passCPU;		/* aarch64 or x86_64; nil: an ordinary build */
+  NSString *passSDK;		/* the other architecture's SDK, on its pass */
+  NSString *shimDir;		/* clang and clang++ for the pass, first on PATH */
+  BOOL softFail;		/* the other architecture's pass: a failure is
+				   logged, and the app installs for this one */
+  NSString *universalNote;	/* what the result says about it */
 }
 
 - (id)initWithApp:(NSDictionary *)app
