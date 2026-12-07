@@ -1,0 +1,75 @@
+#!/bin/sh
+# universal-cc: clang and clang++ for one architecture of a universal build.
+#
+# Copyright (C) 2026 Joseph Maloney <pkgdemonteam@gmail.com>
+# SPDX-License-Identifier: BSD-2-Clause
+#
+# Software builds an app for Local or Network once for each architecture
+# NextBSD runs on, so the one copy a server shares starts on every client
+# (nextbsd/nextbsd#839). Small scripts named clang, clang++, cc and c++
+# that run this one go first on PATH for each of those builds, so
+# gnustep-make and configure scripts keep calling plain "clang".
+#
+# Environment:
+#   SW_UNIVERSAL_CPU   aarch64 or x86_64: what this build is for   (required)
+#   SW_UNIVERSAL_SDK   that architecture's sysroot (NextBSD's packages
+#                      for it, unpacked), when it isn't this computer's;
+#                      flags that name the system tree (/usr, /lib, /System,
+#                      /Developer) are pointed into it
+#   SW_UNIVERSAL_CLANG the real compilers' directory (default /usr/bin)
+#   SW_UNIVERSAL_DRIVER clang or clang++, when this isn't run by a link of
+#                      that name
+#
+# Every link also gets run paths relative to the binary, to the libraries
+# of its own domain for its own architecture:
+#   <domain>/Applications/App.app/<cpu>-freebsd/ng-gnu-gnu/App
+#   <domain>/Library/Frameworks/F.framework/Versions/N/<cpu>-freebsd/ng-gnu-gnu/libF.so
+#   <domain>/Library/Libraries/<cpu>-freebsd/ng-gnu-gnu/libL.so
+#   <domain>/Library/Tools/<cpu>-freebsd/ng-gnu-gnu/tool
+# so the same files work as /Local on a server and /Network on its clients.
+
+cpu=${SW_UNIVERSAL_CPU:?universal-cc: set SW_UNIVERSAL_CPU}
+s=${SW_UNIVERSAL_SDK:-}
+bindir=${SW_UNIVERSAL_CLANG:-/usr/bin}
+d=$cpu-freebsd/ng-gnu-gnu
+
+case ${SW_UNIVERSAL_DRIVER:-${0##*/}} in
+    *++) drv=clang++ ;;
+    *)   drv=clang ;;
+esac
+
+link=yes
+for a do
+    case $a in
+        -c|-S|-E|-M|-MM|-fsyntax-only) link=no ;;
+    esac
+done
+
+if [ -n "$s" ]; then
+    n=$#
+    for a do
+        case $a in
+            -I/usr/*|-I/System/*|-I/Developer/*)
+                a=-I$s${a#-I} ;;
+            -L/usr/*|-L/lib|-L/lib/*|-L/System/*|-L/Developer/*)
+                a=-L$s${a#-L} ;;
+            /usr/lib/*.so|/usr/lib/*.so.*|/usr/lib/*.a|/lib/*.so|/lib/*.so.*|/System/Library/Libraries/*.so|/System/Library/Libraries/*.so.*)
+                a=$s$a ;;
+        esac
+        set -- "$@" "$a"
+    done
+    shift "$n"
+    set -- --target="$cpu-unknown-freebsd$(uname -r | sed 's/-.*//')" --sysroot="$s" \
+        "$@" -I"$s/usr/X11/include" -L"$s/usr/X11/lib" \
+        -I"$s/System/Library/Headers" -L"$s/System/Library/Libraries"
+fi
+
+if [ $link = yes ]; then
+    set -- "$@" \
+        "-Wl,-rpath,\$ORIGIN" \
+        "-Wl,-rpath,\$ORIGIN/../../../../Library/Libraries/$d" \
+        "-Wl,-rpath,\$ORIGIN/../../../../../../Libraries/$d" \
+        "-Wl,-rpath,\$ORIGIN/../../../Libraries/$d"
+fi
+
+exec "$bindir/$drv" -fuse-ld=lld -Qunused-arguments "$@"

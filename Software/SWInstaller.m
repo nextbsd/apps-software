@@ -3,6 +3,9 @@
  * SPDX-License-Identifier: BSD-2-Clause
  */
 
+#include <sys/stat.h>
+#include <sys/utsname.h>
+#include <string.h>
 #import "SWInstaller.h"
 #import <GNUstepBase/GNUstep.h>
 
@@ -91,6 +94,10 @@ SWGNUstepScript (void)
 - (BOOL)configureIfNeeded:(NSString *)directory;
 - (NSUInteger)countSourcesIn:(NSString *)directory;
 - (void)fail:(NSString *)reason;
+- (void)beginPass:(NSString *)cpu sdk:(NSString *)sdk;
+- (NSString *)otherSDK;
+- (void)buildOtherArchitecture;
+- (BOOL)buildFrom:(NSString *)source;
 - (void)mainLogged:(NSString *)text;
 - (void)mainChanged:(id)unused;
 - (void)mainFinished:(id)unused;
@@ -139,6 +146,12 @@ SWGNUstepScript (void)
   RELEASE (builtCommit);
   RELEASE (builtCommitDate);
   RELEASE (stagingDir);
+  RELEASE (buildRoot);
+  RELEASE (buildStage);
+  RELEASE (passCPU);
+  RELEASE (passSDK);
+  RELEASE (shimDir);
+  RELEASE (universalNote);
   [super dealloc];
 }
 
@@ -301,69 +314,267 @@ SWGNUstepScript (void)
   RELEASE (self);
 }
 
-- (BOOL)work
+/* ---- both architectures (nextbsd/nextbsd#839) ----------------------- */
+
+/* gnustep-make's name for this computer's processor, and the other one
+   NextBSD runs on. */
+static NSString *
+SWThisCPU (void)
 {
-  NSString *name = [app objectForKey:@"Name"];
-  NSString *appName = [app objectForKey:@"AppName"];
-  NSString *home = NSHomeDirectory ();
-  NSString *source, *directory, *makefile, *product;
-  char *path;
+  struct utsname u;
+
+  if (uname (&u) == 0 && (strcmp (u.machine, "arm64") == 0
+                          || strcmp (u.machine, "aarch64") == 0))
+    return @"aarch64";
+  return @"x86_64";
+}
+
+static NSString *
+SWOtherCPU (void)
+{
+  return [SWThisCPU () isEqual:@"aarch64"] ? @"x86_64" : @"aarch64";
+}
+
+/* The processors a CPU name stands for, in words. */
+static NSString *
+SWCPUWords (NSString *cpu)
+{
+  return [cpu isEqual:@"aarch64"] ? @"ARM" : @"Intel and AMD";
+}
+
+/* What NextBSD calls the architecture: the SDK is named by it. */
+static NSString *
+SWCPUArch (NSString *cpu)
+{
+  return [cpu isEqual:@"aarch64"] ? @"arm64" : @"amd64";
+}
+
+/* A pass builds for one architecture: clang and clang++ first on PATH
+   are Resources/universal-cc, told which. With no universal-cc (an
+   incomplete Software.app) the build is an ordinary one. */
+- (void)beginPass:(NSString *)cpu sdk:(NSString *)sdk
+{
+  NSString *cc = [[NSBundle mainBundle] pathForResource:@"universal-cc"
+                                                 ofType:nil];
+  NSString *merge = [[NSBundle mainBundle]
+                      pathForResource:@"universal-merge" ofType:@"sh"];
+  NSFileManager *fm = [NSFileManager defaultManager];
+  NSArray *names = [NSArray arrayWithObjects:@"clang", @"clang++", @"cc",
+                            @"c++", nil];
+  NSString *dir;
   NSUInteger i;
 
-  /* USER puts it in the home folder; never let that be /System. */
-  if ([home length] < 2 || [home hasPrefix:@"/System"])
+  DESTROY (passCPU);
+  DESTROY (passSDK);
+  DESTROY (shimDir);
+  if (cc == nil || merge == nil)
+    return;
+  dir = [workDir stringByAppendingPathComponent:
+                   [@"compilers-" stringByAppendingString:cpu]];
+  if (![fm createDirectoryAtPath:dir withIntermediateDirectories:YES
+                      attributes:nil error:NULL])
+    return;
+  for (i = 0; i < [names count]; i++)
     {
-      [self fail:[NSString stringWithFormat:
-                             @"Won't install into %@: it isn't a home folder "
-                           @"Software may write to.", home]];
-      return NO;
-    }
+      NSString *n = [names objectAtIndex:i];
+      NSString *text = [NSString stringWithFormat:
+        @"#!/bin/sh\nSW_UNIVERSAL_DRIVER=%@ exec /bin/sh '%@' \"$@\"\n",
+        [n hasSuffix:@"++"] ? @"clang++" : @"clang", cc];
+      NSString *p = [dir stringByAppendingPathComponent:n];
 
-  path = strdup ([[NSTemporaryDirectory ()
-                    stringByAppendingPathComponent:
-                      [NSString stringWithFormat:@"Software-%@-XXXXXX",
-                                [app objectForKey:@"Identifier"]]]
-                   fileSystemRepresentation]);
-  if (path == NULL || mkdtemp (path) == NULL)
-    {
-      free (path);
-      [self fail:@"Couldn't make a folder to build in."];
-      return NO;
+      if (![text writeToFile:p atomically:NO encoding:NSUTF8StringEncoding
+                       error:NULL]
+          || chmod ([p fileSystemRepresentation], 0755) != 0)
+        return;
     }
-  ASSIGN (workDir, [[NSFileManager defaultManager]
-                     stringWithFileSystemRepresentation:path
-                                                 length:strlen (path)]);
-  free (path);
-  [self log:[NSString stringWithFormat:@"Building %@ (%@) in %@\n", name,
-                      [app objectForKey:@"GitURL"], workDir]];
-  /* This computer, Network: everything installs into a staging folder in
-     the build folder (which mkdtemp made the user's, 0700), for
-     SettingsHelper to copy into place. */
-  if (location != SWLocationUser)
+  ASSIGN (passCPU, cpu);
+  ASSIGN (passSDK, sdk);
+  ASSIGN (shimDir, dir);
+}
+
+/* NextBSD's packages that make up what an app is compiled and linked
+   against: a computer's headers and libraries. */
+static NSArray *
+SWSysrootPackages (void)
+{
+  return [NSArray arrayWithObjects:@"freebsd-compat", @"userland",
+                  @"gnustep", @"gnustep-support", @"xlibs", @"mesa",
+                  @"mesa-x11", @"displayserver-support", @"printing-support",
+                  @"webkit", @"webkit-support", nil];
+}
+
+/* The other architecture's sysroot: NextBSD's own packages for it,
+   unpacked, so an app is built against exactly what a computer of that
+   kind has installed. Kept in the user's caches, named by the packages'
+   version, and made again when a newer build is published. nil when it
+   can't be had (no network, say). */
+- (NSString *)otherSDK
+{
+  NSFileManager *fm = [NSFileManager defaultManager];
+  NSString *arch = SWCPUArch (SWOtherCPU ());
+  NSString *cache = [[[NSSearchPathForDirectoriesInDomains (
+    NSCachesDirectory, NSUserDomainMask, YES) lastObject]
+    stringByAppendingPathComponent:@"Software/Sysroot"]
+    stringByAppendingPathComponent:arch];
+  NSString *root = [cache stringByAppendingPathComponent:@"root"];
+  NSString *stamp = [cache stringByAppendingPathComponent:@"VERSION"];
+  NSString *base = [NSString stringWithFormat:
+    @"https://github.com/nextbsd/nextbsd-pkg/releases/download/"
+    @"continuous-%@", arch];
+  NSString *api = [NSString stringWithFormat:
+    @"https://api.github.com/repos/nextbsd/nextbsd-pkg/releases/tags/"
+    @"continuous-%@", arch];
+  NSString *have = [NSString stringWithContentsOfFile:stamp
+                                             encoding:NSUTF8StringEncoding
+                                                error:NULL];
+  NSString *listing, *version = nil;
+  NSArray *packages = SWSysrootPackages ();
+  NSData *json;
+  id release;
+  NSUInteger i;
+
+  if (cache == nil)
+    return nil;
+  have = [have stringByTrimmingCharactersInSet:
+                 [NSCharacterSet whitespaceAndNewlineCharacterSet]];
+  /* Which build is published. */
+  listing = [cache stringByAppendingPathComponent:@"release.json"];
+  if ([fm createDirectoryAtPath:cache withIntermediateDirectories:YES
+                     attributes:nil error:NULL]
+      && [self runTool:[NSArray arrayWithObjects:@"fetch", @"-q", @"-o",
+                                listing, api, nil]
+           inDirectory:cache] == 0
+      && (json = [NSData dataWithContentsOfFile:listing]) != nil
+      && (release = [NSJSONSerialization JSONObjectWithData:json options:0
+                                                      error:NULL]) != nil
+      && [release isKindOfClass:[NSDictionary class]])
     {
-      ASSIGN (stagingDir, [workDir stringByAppendingPathComponent:@"stage"]);
-      if (![[NSFileManager defaultManager] createDirectoryAtPath:stagingDir
-                                     withIntermediateDirectories:NO
-                                                      attributes:nil
-                                                           error:NULL])
+      NSEnumerator *e = [[release objectForKey:@"assets"] objectEnumerator];
+      NSDictionary *a;
+
+      while ((a = [e nextObject]) != nil)
         {
-          [self fail:@"Couldn't make a folder to install into."];
-          return NO;
+          NSString *n = [a objectForKey:@"name"];
+
+          if ([n hasPrefix:@"NextBSD-gnustep-"] && [n hasSuffix:@".pkg"]
+              && ![n hasPrefix:@"NextBSD-gnustep-support"])
+            version = [n substringWithRange:
+              NSMakeRange (16, [n length] - 16 - 4)];
         }
     }
+  [fm removeItemAtPath:listing error:NULL];
+  /* The one that's here will do when the published one can't be read. */
+  if (version == nil)
+    return [have length] > 0 && [fm fileExistsAtPath:root] ? root : nil;
+  if ([have isEqual:version] && [fm fileExistsAtPath:root])
+    return root;
 
-  [self setStep:[NSString stringWithFormat:@"Downloading %@…", name]
-       progress:0.02];
-  source = [workDir stringByAppendingPathComponent:@"source"];
-  if (![self clone:app into:source])
+  [self setStep:[NSString stringWithFormat:@"Getting what's needed to "
+                          @"build for %@ computers (once for each NextBSD "
+                          @"update)…", SWCPUWords (SWOtherCPU ())]
+       progress:[self progress]];
+  [fm removeItemAtPath:stamp error:NULL];
+  [fm removeItemAtPath:root error:NULL];
+  if (![fm createDirectoryAtPath:root withIntermediateDirectories:YES
+                      attributes:nil error:NULL])
+    return nil;
+  for (i = 0; i < [packages count]; i++)
     {
-      [self fail:[NSString stringWithFormat:
-                             @"Couldn't download %@ from %@.", name,
-                           [app objectForKey:@"Repository"]]];
-      return NO;
+      NSString *p = [NSString stringWithFormat:@"NextBSD-%@-%@.pkg",
+                              [packages objectAtIndex:i], version];
+      NSString *file = [cache stringByAppendingPathComponent:p];
+      BOOL ok;
+
+      ok = [self runTool:[NSArray arrayWithObjects:@"fetch", @"-q", @"-o",
+                                  file, [NSString stringWithFormat:@"%@/%@",
+                                                  base, p], nil]
+             inDirectory:cache] == 0
+        && [self runTool:[NSArray arrayWithObjects:@"tar", @"-C", root,
+                                  @"--exclude", @"+*", @"-xf", file, nil]
+             inDirectory:cache] == 0;
+      [fm removeItemAtPath:file error:NULL];
+      if (!ok)
+        {
+          [fm removeItemAtPath:root error:NULL];
+          return nil;
+        }
     }
-  [self setProgress:SWCloneDone];
-  [self noteCommitIn:source];
+  if (![version writeToFile:stamp atomically:YES
+                   encoding:NSUTF8StringEncoding error:NULL])
+    return nil;
+  return root;
+}
+
+/* After this computer's build is staged: the same again for the other
+   architecture, into a staging folder of its own, then the two merged
+   (Resources/universal-merge.sh). If that build fails the app still
+   installs, for this kind of computer only, and the result says so. */
+- (void)buildOtherArchitecture
+{
+  NSFileManager *fm = [NSFileManager defaultManager];
+  NSString *other = SWOtherCPU ();
+  NSString *root = [workDir stringByAppendingPathComponent:@"other"];
+  NSString *stage = [workDir stringByAppendingPathComponent:@"stage-other"];
+  NSString *source = [root stringByAppendingPathComponent:@"source"];
+  NSString *merge = [[NSBundle mainBundle]
+                      pathForResource:@"universal-merge" ofType:@"sh"];
+  NSString *name = [app objectForKey:@"Name"];
+  NSString *sdk;
+  BOOL ok = NO;
+
+  softFail = YES;
+  trackCompiles = NO;
+  sdk = [self otherSDK];
+  if (sdk == nil)
+    [self log:[NSString stringWithFormat:@"\nCouldn't get NextBSD's "
+                        @"packages for %@ computers to build against.\n",
+                        SWCPUWords (other)]];
+  else if ([fm createDirectoryAtPath:root withIntermediateDirectories:NO
+                          attributes:nil error:NULL]
+           && [fm createDirectoryAtPath:stage withIntermediateDirectories:NO
+                             attributes:nil error:NULL])
+    {
+      [self setStep:[NSString stringWithFormat:@"Building %@ for %@ "
+                              @"computers too…", name, SWCPUWords (other)]
+           progress:SWBuildDone];
+      [self beginPass:other sdk:sdk];
+      ASSIGN (buildRoot, root);
+      ASSIGN (buildStage, stage);
+      ok = passCPU != nil && [self clone:app into:source]
+        && [self buildFrom:source];
+    }
+  softFail = NO;
+  [self beginPass:SWThisCPU () sdk:nil];
+  ASSIGN (buildRoot, workDir);
+  ASSIGN (buildStage, stagingDir);
+  if (ok)
+    ok = [self runTool:[NSArray arrayWithObjects:@"/bin/sh", merge,
+                                stagingDir, stage, SWThisCPU (), other, nil]
+           inDirectory:workDir] == 0;
+  if (ok)
+    ASSIGN (universalNote, ([NSString stringWithFormat:@" It runs on %@ and "
+                                      @"%@ computers.",
+                                      SWCPUWords (SWThisCPU ()),
+                                      SWCPUWords (other)]));
+  else
+    ASSIGN (universalNote, ([NSString stringWithFormat:@" It runs on %@ "
+                                      @"computers only: it couldn't be built "
+                                      @"for %@ ones (the log says why).",
+                                      SWCPUWords (SWThisCPU ()),
+                                      SWCPUWords (other)]));
+  [self log:[NSString stringWithFormat:@"\n%@\n", universalNote]];
+  [fm removeItemAtPath:root error:NULL];
+  [fm removeItemAtPath:stage error:NULL];
+}
+
+/* The libraries the app needs, then the app: built and installed for the
+   pass, from sources under buildRoot into buildStage (or the user's
+   domain). */
+- (BOOL)buildFrom:(NSString *)source
+{
+  NSString *name = [app objectForKey:@"Name"];
+  NSString *directory, *makefile;
+  NSUInteger i;
 
   for (i = 0; i < [libraries count]; i++)
     {
@@ -380,7 +591,7 @@ SWGNUstepScript (void)
         libDir = source;
       else
         {
-          libDir = [workDir stringByAppendingPathComponent:
+          libDir = [buildRoot stringByAppendingPathComponent:
                               [library objectForKey:@"Identifier"]];
           if (![self clone:library into:libDir])
             {
@@ -445,6 +656,82 @@ SWGNUstepScript (void)
       return NO;
     }
 
+  return YES;
+}
+
+- (BOOL)work
+{
+  NSString *name = [app objectForKey:@"Name"];
+  NSString *appName = [app objectForKey:@"AppName"];
+  NSString *home = NSHomeDirectory ();
+  NSString *source, *product;
+  char *path;
+
+  /* USER puts it in the home folder; never let that be /System. */
+  if ([home length] < 2 || [home hasPrefix:@"/System"])
+    {
+      [self fail:[NSString stringWithFormat:
+                             @"Won't install into %@: it isn't a home folder "
+                           @"Software may write to.", home]];
+      return NO;
+    }
+
+  path = strdup ([[NSTemporaryDirectory ()
+                    stringByAppendingPathComponent:
+                      [NSString stringWithFormat:@"Software-%@-XXXXXX",
+                                [app objectForKey:@"Identifier"]]]
+                   fileSystemRepresentation]);
+  if (path == NULL || mkdtemp (path) == NULL)
+    {
+      free (path);
+      [self fail:@"Couldn't make a folder to build in."];
+      return NO;
+    }
+  ASSIGN (workDir, [[NSFileManager defaultManager]
+                     stringWithFileSystemRepresentation:path
+                                                 length:strlen (path)]);
+  free (path);
+  [self log:[NSString stringWithFormat:@"Building %@ (%@) in %@\n", name,
+                      [app objectForKey:@"GitURL"], workDir]];
+  /* This computer, Network: everything installs into a staging folder in
+     the build folder (which mkdtemp made the user's, 0700), for
+     SettingsHelper to copy into place. */
+  if (location != SWLocationUser)
+    {
+      ASSIGN (stagingDir, [workDir stringByAppendingPathComponent:@"stage"]);
+      if (![[NSFileManager defaultManager] createDirectoryAtPath:stagingDir
+                                     withIntermediateDirectories:NO
+                                                      attributes:nil
+                                                           error:NULL])
+        {
+          [self fail:@"Couldn't make a folder to install into."];
+          return NO;
+        }
+    }
+
+  [self setStep:[NSString stringWithFormat:@"Downloading %@…", name]
+       progress:0.02];
+  source = [workDir stringByAppendingPathComponent:@"source"];
+  if (![self clone:app into:source])
+    {
+      [self fail:[NSString stringWithFormat:
+                             @"Couldn't download %@ from %@.", name,
+                           [app objectForKey:@"Repository"]]];
+      return NO;
+    }
+  [self setProgress:SWCloneDone];
+  [self noteCommitIn:source];
+
+  ASSIGN (buildRoot, workDir);
+  ASSIGN (buildStage, stagingDir);
+  /* This computer, Network: for both architectures. */
+  if (location != SWLocationUser)
+    [self beginPass:SWThisCPU () sdk:nil];
+  if (![self buildFrom:source])
+    return NO;
+  if (passCPU != nil)
+    [self buildOtherArchitecture];
+
   if (stagingDir != nil)
     {
       NSString *staged = [[[stagingDir
@@ -465,7 +752,8 @@ SWGNUstepScript (void)
                                  [appName stringByAppendingPathExtension:@"app"]]);
       ASSIGN (result, ([NSString stringWithFormat:
                                    @"Built. Installing it for %@ needs an "
-                                 @"administrator.", SWLocationName (location)]));
+                                 @"administrator.%@", SWLocationName (location),
+                                 universalNote != nil ? universalNote : @""]));
       [self log:[NSString stringWithFormat:@"\n%@\n", result]];
       [self setStep:result progress:SWBuildDone];
       return YES;
@@ -546,11 +834,11 @@ SWGNUstepScript (void)
 
   [argv addObjectsFromArray:arguments];
   [env setObject:@"0" forKey:@"GIT_TERMINAL_PROMPT"];
-  if (stagingDir != nil)
+  if (buildStage != nil)
     {
       /* The libraries built for this app are in the staging folder, not
          yet in /Local: build against them there. */
-      NSString *lib = [[stagingDir stringByAppendingPathComponent:
+      NSString *lib = [[buildStage stringByAppendingPathComponent:
                                      SWDomainFolder (location)]
                         stringByAppendingPathComponent:@"Library"];
 
@@ -560,13 +848,43 @@ SWGNUstepScript (void)
       [env setObject:[NSString stringWithFormat:@"%@ -I%@/Headers",
                                SWIncludeDirs, lib]
               forKey:@"ADDITIONAL_INCLUDE_DIRS"];
-      [env setObject:[NSString stringWithFormat:@"%@/Libraries", lib]
-              forKey:@"LD_LIBRARY_PATH"];
+      /* What a build runs of its own libraries is this computer's. */
+      if (passSDK == nil)
+        [env setObject:[NSString stringWithFormat:@"%@/Libraries", lib]
+                forKey:@"LD_LIBRARY_PATH"];
     }
   else
     {
       [env setObject:SWLibraryDirs forKey:@"ADDITIONAL_LIB_DIRS"];
       [env setObject:SWIncludeDirs forKey:@"ADDITIONAL_INCLUDE_DIRS"];
+    }
+  if (passCPU != nil && shimDir != nil)
+    {
+      /* One architecture of a universal build: Resources/universal-cc
+         is clang and clang++. GNUstep.sh keeps what's already first on
+         PATH there. */
+      NSString *p = [env objectForKey:@"PATH"];
+
+      [env setObject:[NSString stringWithFormat:@"%@:%@", shimDir,
+                               p != nil ? p : @"/usr/bin:/bin"]
+              forKey:@"PATH"];
+      [env setObject:passCPU forKey:@"SW_UNIVERSAL_CPU"];
+      if (passSDK != nil)
+        {
+          /* A cross build. A configure script that isn't told --host
+             (one a makefile runs) would try to run what it compiles:
+             this says not to. */
+          NSString *site = [shimDir stringByAppendingPathComponent:
+                                      @"cross.site"];
+
+          [@"cross_compiling=yes\n" writeToFile:site atomically:NO
+                                       encoding:NSUTF8StringEncoding
+                                          error:NULL];
+          [env setObject:passSDK forKey:@"SW_UNIVERSAL_SDK"];
+          [env setObject:site forKey:@"CONFIG_SITE"];
+        }
+      else
+        [env removeObjectForKey:@"SW_UNIVERSAL_SDK"];
     }
   t = AUTORELEASE ([[NSTask alloc] init]);
   [t setLaunchPath:@"/bin/sh"];
@@ -714,8 +1032,8 @@ SWGNUstepScript (void)
   [args addObject:SWDomainArgument (location)];
   if (SWAppsArgument (location) != nil)
     [args addObject:SWAppsArgument (location)];
-  if (stagingDir != nil)
-    [args addObject:[@"DESTDIR=" stringByAppendingString:stagingDir]];
+  if (buildStage != nil)
+    [args addObject:[@"DESTDIR=" stringByAppendingString:buildStage]];
   [args addObjectsFromArray:targets];
   return [self runTool:args inDirectory:directory] == 0;
 }
@@ -750,6 +1068,14 @@ SWGNUstepScript (void)
     }
   if (!needed)
     return YES;
+  /* The other architecture's pass is a cross build: say so, or
+     configure tries to run what it compiles. */
+  if (passSDK != nil)
+    return [self runTool:[NSArray arrayWithObjects:@"/bin/sh", @"./configure",
+                                  [NSString stringWithFormat:
+                                    @"--host=%@-unknown-freebsd", passCPU],
+                                  nil]
+             inDirectory:directory] == 0;
   return [self runTool:[NSArray arrayWithObjects:@"/bin/sh", @"./configure",
                                 nil]
            inDirectory:directory] == 0;
@@ -776,6 +1102,12 @@ SWGNUstepScript (void)
 - (void)fail:(NSString *)reason
 {
   BOOL wasCancelled;
+
+  if (softFail)
+    {
+      [self log:[NSString stringWithFormat:@"\n%@\n", reason]];
+      return;
+    }
 
   [lock lock];
   wasCancelled = cancelled;
