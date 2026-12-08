@@ -289,15 +289,53 @@ SWGNUstepScript (void)
 
 @end
 
+/* One install clones and builds at a time; the others wait their turn
+   (nextbsd/nextbsd#867). Several at once fought over the network and the
+   processor, and on a small machine one could sit at "Cloning into..." for
+   as long as the others took. */
+static NSLock *
+SWBuildGate (void)
+{
+  static NSLock *gate = nil;
+
+  @synchronized ([SWInstaller class])
+    {
+      if (gate == nil)
+        gate = [[NSLock alloc] init];
+    }
+  return gate;
+}
+
 @implementation SWInstaller (Thread)
 
 - (void)run:(id)unused
 {
   CREATE_AUTORELEASE_POOL (pool);
-  BOOL ok;
+  NSLock *gate = SWBuildGate ();
+  BOOL ok = NO, mine = NO, waited = NO, stop = NO;
 
   RETAIN (self);
-  ok = [self work];
+  while (!stop && !(mine = [gate tryLock]))
+    {
+      if (!waited)
+        {
+          waited = YES;
+          [self log:@"Waiting for another install to finish.\n"];
+          [self setStep:@"Waiting for another install to finish…"
+               progress:0.0];
+        }
+      [NSThread sleepForTimeInterval:0.3];
+      [lock lock];
+      stop = cancelled;
+      [lock unlock];
+    }
+  if (mine)
+    {
+      ok = [self work];
+      [gate unlock];
+    }
+  else
+    [self fail:@"Cancelled."];
   [lock lock];
   if (cancelled)
     ok = NO;
@@ -834,6 +872,10 @@ SWSysrootPackages (void)
 
   [argv addObjectsFromArray:arguments];
   [env setObject:@"0" forKey:@"GIT_TERMINAL_PROMPT"];
+  /* A download that stops moving ends with an error after a minute,
+     where it used to wait for ever (nextbsd/nextbsd#867). */
+  [env setObject:@"1000" forKey:@"GIT_HTTP_LOW_SPEED_LIMIT"];
+  [env setObject:@"60" forKey:@"GIT_HTTP_LOW_SPEED_TIME"];
   if (buildStage != nil)
     {
       /* The libraries built for this app are in the staging folder, not
