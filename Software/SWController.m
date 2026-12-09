@@ -20,12 +20,22 @@
 #define SWToolbarHeight 36.0
 #define SWStatusHeight 22.0
 #define SWSourceWidth 200.0
-#define SWPad 20.0
+#define SWPad 24.0
 #define SWCardWidth 112.0
 #define SWCardHeight 122.0
 #define SWTileWidth 170.0
 #define SWTileHeight 52.0
 #define SWSideWidth 140.0
+
+/* Spacing from the theme's AppearanceMetrics.h (nextbsd/nextbsd#871).
+   SWPad above is METRICS_CONTENT_SIDE_MARGIN. */
+#define SWTopMargin 15.0	/* METRICS_CONTENT_TOP_MARGIN */
+#define SWBottomMargin 20.0	/* METRICS_CONTENT_BOTTOM_MARGIN */
+#define SWButtonGap 12.0	/* METRICS_BUTTON_HORIZ_INTERSPACE */
+#define SWButtonVGap 12.0	/* METRICS_BUTTON_VERT_INTERSPACE */
+#define SWLabelGap 8.0		/* METRICS_SPACE_8: a control and its label */
+#define SWGroupGap 20.0		/* METRICS_SPACE_20: two groups */
+#define SWBoxInset 16.0		/* METRICS_SPACE_16: a box's edge and content */
 
 /* Where new apps go unless the Install pop-up says otherwise. */
 #define SWDefaultLocationKey @"SWDefaultLocation"
@@ -640,8 +650,19 @@ SWTable (NSScrollView *scroll, NSArray *columns, id owner)
       NSString *note;
       int i;
 
+      /* The note at the bottom, the box over it, its radio buttons and
+         their details inside it. */
+      /* One row for each place offered: two, or three with Network
+         (joined to a server). The details line up with their rows. */
+      const CGFloat panelW = 520, noteH = 52;
+      const CGFloat rowH = 34, matrixW = 130;
+      const CGFloat matrixH = SWLocationsOffered () * rowH;
+      const CGFloat boxH = matrixH + 2 * SWBoxInset + 20; /* + its title */
+      const CGFloat boxY = SWBottomMargin + noteH + SWGroupGap;
+
       prefsPanel = [[NSPanel alloc]
-          initWithContentRect:NSMakeRect (240, 300, 480, 236)
+          initWithContentRect:NSMakeRect (240, 300, panelW,
+                                          boxY + boxH + SWTopMargin)
                     styleMask:NSTitledWindowMask | NSClosableWindowMask
                       backing:NSBackingStoreBuffered
                         defer:YES];
@@ -649,18 +670,23 @@ SWTable (NSScrollView *scroll, NSArray *columns, id owner)
       [prefsPanel setReleasedWhenClosed:NO];
       content = [prefsPanel contentView];
       box = AUTORELEASE ([[NSBox alloc]
-                           initWithFrame:NSMakeRect (16, 74, 448, 150)]);
+                           initWithFrame:NSMakeRect (SWPad, boxY,
+                                                     panelW - 2 * SWPad,
+                                                     boxH)]);
       [box setTitle:@"Install new apps for"];
       [content addSubview:box];
       prototype = AUTORELEASE ([[NSButtonCell alloc] init]);
       [prototype setButtonType:NSRadioButton];
       prefsMatrix = AUTORELEASE ([[NSMatrix alloc]
-                                   initWithFrame:NSMakeRect (8, 8, 130, 102)
+                                   initWithFrame:NSMakeRect (SWBoxInset,
+                                                             SWBoxInset,
+                                                             matrixW,
+                                                             matrixH)
                                             mode:NSRadioModeMatrix
                                        prototype:prototype
                                     numberOfRows:SWLocationsOffered ()
                                  numberOfColumns:1]);
-      [prefsMatrix setCellSize:NSMakeSize (130, 34)];
+      [prefsMatrix setCellSize:NSMakeSize (matrixW, rowH)];
       for (i = 0; i < (int) SWLocationsOffered (); i++)
         {
           NSString *who = i == SWLocationUser ? @"just you"
@@ -675,8 +701,9 @@ SWTable (NSScrollView *scroll, NSArray *columns, id owner)
           [[prefsMatrix cellAtRow:i column:0]
             setTitle:SWLocationName ((SWLocation) i)];
           [[box contentView]
-            addSubview:SWLabel (NSMakeRect (140, 110 - (i + 1) * 34 + 2, 290,
-                                            30),
+            addSubview:SWLabel (NSMakeRect (SWBoxInset + matrixW + SWLabelGap,
+                                            SWBoxInset + matrixH
+                                            - (i + 1) * rowH + 2, 290, 30),
                                 detail, SWFont (11), SWSecondaryTextColor ())];
           [[[[[box contentView] subviews] lastObject] cell] setWraps:YES];
         }
@@ -687,7 +714,9 @@ SWTable (NSScrollView *scroll, NSArray *columns, id owner)
         @"Install pop-up. This computer and Network ask an administrator "
         @"to approve each install and removal. Network is offered when "
         @"this computer is joined to a server.";
-      [content addSubview:SWWrappingLabel (NSMakeRect (18, 16, 444, 52), note,
+      [content addSubview:SWWrappingLabel (NSMakeRect (SWPad, SWBottomMargin,
+                                                       panelW - 2 * SWPad,
+                                                       noteH), note,
                                            SWSmallFont (),
                                            SWSecondaryTextColor ())];
     }
@@ -2052,11 +2081,12 @@ SWAddFact (NSView *view, CGFloat y, CGFloat width, NSString *label,
                          self, @selector (showLog:));
       [[button cell] setRepresentedObject:identifier];
       [view addSubview:button];
-      button = SWButton (NSMakeRect (x + 20, y + 30, w - 40, 24), @"Cancel",
+      button = SWButton (NSMakeRect (x + 20, y + 24 + SWButtonVGap, w - 40,
+                                     24), @"Cancel",
                          self, @selector (cancelInstall:));
       [[button cell] setRepresentedObject:identifier];
       [view addSubview:button];
-      return y + 54;
+      return y + 24 + SWButtonVGap + 24;
     }
 
   if (info != nil)
@@ -2180,8 +2210,9 @@ SWAddFact (NSView *view, CGFloat y, CGFloat width, NSString *label,
   [label setAutoresizingMask:NSViewMinYMargin | NSViewWidthSizable];
   [view addSubview:label];
   *body = AUTORELEASE ([[NSView alloc]
-                         initWithFrame:NSMakeRect (SWPad, 14, w - 2 * SWPad,
-                                                   h - 56 - 14)]);
+                         initWithFrame:NSMakeRect (SWPad, SWBottomMargin,
+                                                   w - 2 * SWPad,
+                                                   h - 56 - SWBottomMargin)]);
   [*body setAutoresizingMask:NSViewWidthSizable | NSViewHeightSizable];
   [view addSubview:*body];
   return view;
@@ -2253,11 +2284,13 @@ SWAddFact (NSView *view, CGFloat y, CGFloat width, NSString *label,
                      self, @selector (openInstalled:));
   [button setAutoresizingMask:NSViewMinXMargin | NSViewMaxYMargin];
   [body addSubview:button];
-  button = SWButton (NSMakeRect (NSWidth (b) - 236, 0, 128, 24),
+  button = SWButton (NSMakeRect (NSWidth (b) - 100 - SWButtonGap - 128, 0,
+                                 128, 24),
                      @"Show in Store", self, @selector (showInstalledInStore:));
   [button setAutoresizingMask:NSViewMinXMargin | NSViewMaxYMargin];
   [body addSubview:button];
-  button = SWButton (NSMakeRect (NSWidth (b) - 344, 0, 100, 24),
+  button = SWButton (NSMakeRect (NSWidth (b) - 100 - 128 - 100
+                                 - 2 * SWButtonGap, 0, 100, 24),
                      @"Remove…", self, @selector (removeInstalled:));
   [button setAutoresizingMask:NSViewMinXMargin | NSViewMaxYMargin];
   [body addSubview:button];
@@ -2345,15 +2378,18 @@ SWAddFact (NSView *view, CGFloat y, CGFloat width, NSString *label,
   [cell setEditable:NO];
   [name setDataCell:cell];
   [body addSubview:scroll];
-  button = SWButton (NSMakeRect (NSWidth (b) - 228, 0, 100, 24), @"Update",
+  button = SWButton (NSMakeRect (NSWidth (b) - 120 - SWButtonGap - 100, 0,
+                                 100, 24), @"Update",
                      self, @selector (updateSelected:));
   [button setAutoresizingMask:NSViewMinXMargin | NSViewMaxYMargin];
   [body addSubview:button];
-  button = SWButton (NSMakeRect (NSWidth (b) - 336, 0, 100, 24),
+  button = SWButton (NSMakeRect (NSWidth (b) - 120 - 200
+                                 - 2 * SWButtonGap, 0, 100, 24),
                      @"Update All", self, @selector (updateAll:));
   [button setAutoresizingMask:NSViewMinXMargin | NSViewMaxYMargin];
   [body addSubview:button];
-  [body addSubview:SWLabel (NSMakeRect (0, 4, NSWidth (b) - 344, 16),
+  [body addSubview:SWLabel (NSMakeRect (0, 4, NSWidth (b) - 320
+                                        - 3 * SWButtonGap, 16),
                             [NSString stringWithFormat:
                                         @"Updating builds the app again from "
                                       @"its newest source. %@", footnote],
