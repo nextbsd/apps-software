@@ -8,10 +8,25 @@
 
 #include <math.h>
 
-#define NBPanelWidth 440.0
-#define NBPanelMargin 20.0
-#define NBIconSize 48.0
+/* Laid out as an alert: AppearanceMetrics.h (nextbsd/nextbsd#871). */
+#define NBPanelWidth 500.0	/* METRICS_WIN_MIN_WIDTH */
+#define NBPanelMargin 24.0	/* METRICS_CONTENT_SIDE_MARGIN */
+#define NBBottomMargin 20.0	/* METRICS_CONTENT_BOTTOM_MARGIN */
+#define NBIconSize 64.0		/* METRICS_ICON_SIDE */
+#define NBIconTop 24.0		/* METRICS_ICON_TOP */
+#define NBTextX 104.0		/* METRICS_TEXT_LEFT */
+#define NBTitleHeight 18.0
+#define NBTitleGap 8.0		/* METRICS_TITLE_MESSAGE_GAP */
+#define NBRowGap 16.0		/* METRICS_SPACE_16: controls stacked */
+#define NBGroupGap 20.0		/* METRICS_SPACE_20: two groups */
+#define NBFieldHeight 22.0	/* METRICS_TEXT_INPUT_FIELD_HEIGHT */
+#define NBButtonWidth 100.0	/* METRICS_BUTTON_MIN_WIDTH */
+#define NBButtonHeight 20.0	/* METRICS_BUTTON_HEIGHT */
+#define NBButtonGap 12.0	/* METRICS_BUTTON_HORIZ_INTERSPACE */
 #define NBLabelWidth 80.0
+/* The default button, rightmost, and the one left of it. */
+#define NBButtonX (NBPanelWidth - NBPanelMargin - NBButtonWidth)
+#define NBButton2X (NBButtonX - NBButtonGap - NBButtonWidth)
 
 static NSTextField *
 NBLabel (NSRect frame, NSString *text, NSFont *font)
@@ -139,7 +154,7 @@ NBAppName (void)
   [panel setHidesOnDeactivate:NO];
   icon = AUTORELEASE ([[NSImageView alloc]
                         initWithFrame:NSMakeRect (NBPanelMargin,
-                                                  height - NBPanelMargin
+                                                  height - NBIconTop
                                                   - NBIconSize,
                                                   NBIconSize, NBIconSize)]);
   [icon setImage:[NSApp applicationIconImage]];
@@ -153,7 +168,9 @@ NBAppName (void)
               action:(SEL)action
 {
   NSButton *b = AUTORELEASE ([[NSButton alloc]
-                               initWithFrame:NSMakeRect (x, 16, 100, 26)]);
+                               initWithFrame:NSMakeRect (x, NBBottomMargin,
+                                                         NBButtonWidth,
+                                                         NBButtonHeight)]);
   [b setTitle:title];
   [b setKeyEquivalent:key];
   [b setTarget:self];
@@ -165,16 +182,21 @@ NBAppName (void)
 /* "Allow changes?" for an account without a password. */
 - (void)buildAllow:(NSString *)reason
 {
-  CGFloat height = 150, textX = NBPanelMargin + NBIconSize + 16;
+  /* Title, three lines of message, then the buttons. */
+  CGFloat message = 48;
+  CGFloat height = NBIconTop + NBTitleHeight + NBTitleGap + message
+    + NBGroupGap + NBButtonHeight + NBBottomMargin, textX = NBTextX;
   CGFloat textW = NBPanelWidth - textX - NBPanelMargin;
   NSTextField *text;
   NSButton *allow;
 
   _panel = [self newPanelWithHeight:height];
   [[_panel contentView] addSubview:
-      NBLabel (NSMakeRect (textX, height - 42, textW, 22), @"Allow changes?",
-               [NSFont boldSystemFontOfSize:14])];
-  text = NBLabel (NSMakeRect (textX, height - 108, textW, 62),
+      NBLabel (NSMakeRect (textX, height - NBIconTop - NBTitleHeight, textW,
+                           NBTitleHeight), @"Allow changes?",
+               [NSFont boldSystemFontOfSize:13])];
+  text = NBLabel (NSMakeRect (textX, height - NBIconTop - NBTitleHeight
+                              - NBTitleGap - message, textW, message),
                   [NSString stringWithFormat:
                      @"%@ wants to %@. Your account (%@) has no password, "
                      @"so none is asked for.", NBAppName (), reason,
@@ -182,10 +204,8 @@ NBAppName (void)
                   nil);
   [[text cell] setWraps:YES];
   [[_panel contentView] addSubview:text];
-  allow = [self button:@"Allow" x:NBPanelWidth - NBPanelMargin - 100
-                   key:@"\r" action:@selector (ok:)];
-  [self button:@"Cancel" x:NBPanelWidth - NBPanelMargin - 212 key:@"\e"
-        action:@selector (cancel:)];
+  allow = [self button:@"Allow" x:NBButtonX key:@"\r" action:@selector (ok:)];
+  [self button:@"Cancel" x:NBButton2X key:@"\e" action:@selector (cancel:)];
   [_panel setInitialFirstResponder:allow];
 }
 
@@ -193,7 +213,12 @@ NBAppName (void)
 - (void)buildPassword:(NSString *)reason
 {
   BOOL owner = [_auth rule] == NBRuleAuthenticateSessionOwner;
-  CGFloat height = 226, textX = NBPanelMargin + NBIconSize + 16;
+  /* Title, two lines of message, the two fields, the error line, then
+     the buttons. */
+  CGFloat message = 40, error = 14;
+  CGFloat height = NBIconTop + NBTitleHeight + NBTitleGap + message
+    + NBRowGap + 2 * NBFieldHeight + NBRowGap + 8 + error + NBGroupGap
+    + NBButtonHeight + NBBottomMargin, textX = NBTextX;
   CGFloat textW = NBPanelWidth - textX - NBPanelMargin;
   CGFloat fieldX = textX + NBLabelWidth + 8, y;
   NSTextField *text, *label;
@@ -201,11 +226,13 @@ NBAppName (void)
 
   _panel = [self newPanelWithHeight:height];
   [[_panel contentView] addSubview:
-      NBLabel (NSMakeRect (textX, height - 42, textW, 22),
+      NBLabel (NSMakeRect (textX, height - NBIconTop - NBTitleHeight, textW,
+                           NBTitleHeight),
                [NSString stringWithFormat:@"%@ wants to make changes.",
                          NBAppName ()],
-               [NSFont boldSystemFontOfSize:14])];
-  text = NBLabel (NSMakeRect (textX, height - 84, textW, 40),
+               [NSFont boldSystemFontOfSize:13])];
+  y = height - NBIconTop - NBTitleHeight - NBTitleGap - message;
+  text = NBLabel (NSMakeRect (textX, y, textW, message),
                   [NSString stringWithFormat:
                      owner ? @"Enter your password to allow this: %@."
                            : @"Enter an administrator's name and password "
@@ -214,40 +241,40 @@ NBAppName (void)
   [[text cell] setWraps:YES];
   [[_panel contentView] addSubview:text];
 
-  y = height - 118;
-  label = NBLabel (NSMakeRect (textX, y + 2, NBLabelWidth, 20), @"Name:", nil);
+  y -= NBRowGap + NBFieldHeight;
+  label = NBLabel (NSMakeRect (textX, y + 1, NBLabelWidth, 20), @"Name:", nil);
   [label setAlignment:NSRightTextAlignment];
   [[_panel contentView] addSubview:label];
   _name = AUTORELEASE ([[NSTextField alloc]
                          initWithFrame:NSMakeRect (fieldX, y,
                                                    NBPanelWidth - fieldX
-                                                   - NBPanelMargin, 24)]);
+                                                   - NBPanelMargin,
+                                                   NBFieldHeight)]);
   [_name setStringValue:user != nil ? user : @""];
   [_name setEditable:!owner];
   [[_panel contentView] addSubview:_name];
 
-  y -= 32;
-  label = NBLabel (NSMakeRect (textX, y + 2, NBLabelWidth, 20), @"Password:",
+  y -= NBRowGap + NBFieldHeight;
+  label = NBLabel (NSMakeRect (textX, y + 1, NBLabelWidth, 20), @"Password:",
                    nil);
   [label setAlignment:NSRightTextAlignment];
   [[_panel contentView] addSubview:label];
   _password = AUTORELEASE ([[NSSecureTextField alloc]
                              initWithFrame:NSMakeRect (fieldX, y,
                                                        NBPanelWidth - fieldX
-                                                       - NBPanelMargin, 24)]);
+                                                       - NBPanelMargin,
+                                                       NBFieldHeight)]);
   [_password setTarget:self];
   [_password setAction:@selector (ok:)];
   [[_panel contentView] addSubview:_password];
 
-  _error = NBLabel (NSMakeRect (fieldX, y - 26, NBPanelWidth - fieldX
-                                - NBPanelMargin, 18), @"",
+  _error = NBLabel (NSMakeRect (fieldX, y - 8 - error, NBPanelWidth - fieldX
+                                - NBPanelMargin, error), @"",
                     [NSFont systemFontOfSize:[NSFont smallSystemFontSize]]);
   [[_panel contentView] addSubview:_error];
 
-  [self button:@"Unlock" x:NBPanelWidth - NBPanelMargin - 100 key:@"\r"
-        action:@selector (ok:)];
-  [self button:@"Cancel" x:NBPanelWidth - NBPanelMargin - 212 key:@"\e"
-        action:@selector (cancel:)];
+  [self button:@"Unlock" x:NBButtonX key:@"\r" action:@selector (ok:)];
+  [self button:@"Cancel" x:NBButton2X key:@"\e" action:@selector (cancel:)];
   [_panel setInitialFirstResponder:([[_name stringValue] length] > 0
                                     ? (NSView *) _password : (NSView *) _name)];
 }
