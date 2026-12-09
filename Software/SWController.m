@@ -652,9 +652,13 @@ SWTable (NSScrollView *scroll, NSArray *columns, id owner)
 
       /* The note at the bottom, the box over it, its radio buttons and
          their details inside it. */
-      const CGFloat panelW = 520, noteH = 52, boxH = 166;
+      /* One row for each place offered: two, or three with Network
+         (joined to a server). The details line up with their rows. */
+      const CGFloat panelW = 520, noteH = 52;
+      const CGFloat rowH = 34, matrixW = 130;
+      const CGFloat matrixH = SWLocationsOffered () * rowH;
+      const CGFloat boxH = matrixH + 2 * SWBoxInset + 20; /* + its title */
       const CGFloat boxY = SWBottomMargin + noteH + SWGroupGap;
-      const CGFloat rowH = 34, matrixH = 3 * rowH, matrixW = 130;
 
       prefsPanel = [[NSPanel alloc]
           initWithContentRect:NSMakeRect (240, 300, panelW,
