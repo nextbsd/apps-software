@@ -4,9 +4,9 @@
 # Copyright (C) 2026 Joseph Maloney <pkgdemonteam@gmail.com>
 # SPDX-License-Identifier: BSD-2-Clause
 #
-# Software builds an app for Local or Network once for each architecture
-# NextBSD runs on, so the one copy a server shares starts on every client
-# (nextbsd/nextbsd#839). Small scripts named clang, clang++, cc and c++
+# Software builds an app once for each architecture NextBSD runs on, so the
+# one copy a server shares, or in a home folder on one, starts on every
+# client (nextbsd/nextbsd#839, #894). Small scripts named clang, clang++, cc and c++
 # that run this one go first on PATH for each of those builds, so
 # gnustep-make and configure scripts keep calling plain "clang".
 #
