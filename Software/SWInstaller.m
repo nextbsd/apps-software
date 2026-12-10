@@ -13,7 +13,7 @@
 #include <string.h>
 
 /* The GNUstep domain for a location, and its top folder in a staging
-   folder (DESTDIR) and on disk. */
+   folder (DESTDIR) and on disk: the home folder's path for the user. */
 static NSString *
 SWDomainArgument (SWLocation location)
 {
@@ -50,6 +50,12 @@ SWAppsArgument (SWLocation location)
 static NSString *
 SWDomainFolder (SWLocation location)
 {
+  if (location == SWLocationUser)
+    {
+      NSString *home = NSHomeDirectory ();
+
+      return [home hasPrefix:@"/"] ? [home substringFromIndex:1] : home;
+    }
   return location == SWLocationNetwork ? @"Network" : @"Local";
 }
 
@@ -98,6 +104,7 @@ SWGNUstepScript (void)
 - (NSString *)otherSDK;
 - (void)buildOtherArchitecture;
 - (BOOL)buildFrom:(NSString *)source;
+- (BOOL)putInHome;
 - (void)mainLogged:(NSString *)text;
 - (void)mainChanged:(id)unused;
 - (void)mainFinished:(id)unused;
@@ -342,7 +349,7 @@ SWBuildGate (void)
   [lock unlock];
   succeeded = ok;
   /* A failed build's folder stays for a look; the log says where. A
-     staged one stays for SettingsHelper to copy (-removeStaging). */
+     staged one SettingsHelper is to copy stays (-removeStaging). */
   if (ok && workDir != nil && stagingDir == nil)
     [[NSFileManager defaultManager] removeItemAtPath:workDir error:NULL];
   [self performSelectorOnMainThread:@selector (mainFinished:)
@@ -606,8 +613,7 @@ SWSysrootPackages (void)
 }
 
 /* The libraries the app needs, then the app: built and installed for the
-   pass, from sources under buildRoot into buildStage (or the user's
-   domain). */
+   pass, from sources under buildRoot into buildStage. */
 - (BOOL)buildFrom:(NSString *)source
 {
   NSString *name = [app objectForKey:@"Name"];
@@ -697,6 +703,44 @@ SWSysrootPackages (void)
   return YES;
 }
 
+/* The user's app, staged: into the home folder (Resources/
+   user-install.sh). */
+- (BOOL)putInHome
+{
+  NSString *home = NSHomeDirectory ();
+  NSString *name = [app objectForKey:@"Name"];
+  NSString *appName = [app objectForKey:@"AppName"];
+  NSString *staged = [stagingDir stringByAppendingPathComponent:
+                                   SWDomainFolder (location)];
+  NSString *script = [[NSBundle mainBundle] pathForResource:@"user-install"
+                                                     ofType:@"sh"];
+  NSString *bundle = [[staged stringByAppendingPathComponent:@"Applications"]
+                       stringByAppendingPathComponent:
+                         [appName stringByAppendingPathExtension:@"app"]];
+
+  if (![[NSFileManager defaultManager] fileExistsAtPath:bundle])
+    {
+      [self fail:[NSString stringWithFormat:
+                             @"%@ built, but installed no %@.app. The "
+                           @"log says where it went.", name, appName]];
+      return NO;
+    }
+  [self setStep:[NSString stringWithFormat:@"Installing %@…", name]
+       progress:SWBuildDone];
+  if (script == nil
+      || [self runTool:[NSArray arrayWithObjects:@"/bin/sh", script, staged,
+                                home, nil]
+           inDirectory:workDir] != 0)
+    {
+      [self fail:[NSString stringWithFormat:
+                             @"%@ built, but couldn't be put in your "
+                           @"Applications folder. The log has the details.",
+                           name]];
+      return NO;
+    }
+  return YES;
+}
+
 - (BOOL)work
 {
   NSString *name = [app objectForKey:@"Name"];
@@ -731,20 +775,17 @@ SWSysrootPackages (void)
   free (path);
   [self log:[NSString stringWithFormat:@"Building %@ (%@) in %@\n", name,
                       [app objectForKey:@"GitURL"], workDir]];
-  /* This computer, Network: everything installs into a staging folder in
-     the build folder (which mkdtemp made the user's, 0700), for
-     SettingsHelper to copy into place. */
-  if (location != SWLocationUser)
+  /* Everything installs into a staging folder in the build folder (which
+     mkdtemp made the user's, 0700). SettingsHelper copies it into place
+     for This computer and Network; for the user, Software does. */
+  ASSIGN (stagingDir, [workDir stringByAppendingPathComponent:@"stage"]);
+  if (![[NSFileManager defaultManager] createDirectoryAtPath:stagingDir
+                                 withIntermediateDirectories:NO
+                                                  attributes:nil
+                                                       error:NULL])
     {
-      ASSIGN (stagingDir, [workDir stringByAppendingPathComponent:@"stage"]);
-      if (![[NSFileManager defaultManager] createDirectoryAtPath:stagingDir
-                                     withIntermediateDirectories:NO
-                                                      attributes:nil
-                                                           error:NULL])
-        {
-          [self fail:@"Couldn't make a folder to install into."];
-          return NO;
-        }
+      [self fail:@"Couldn't make a folder to install into."];
+      return NO;
     }
 
   [self setStep:[NSString stringWithFormat:@"Downloading %@…", name]
@@ -762,15 +803,14 @@ SWSysrootPackages (void)
 
   ASSIGN (buildRoot, workDir);
   ASSIGN (buildStage, stagingDir);
-  /* This computer, Network: for both architectures. */
-  if (location != SWLocationUser)
-    [self beginPass:SWThisCPU () sdk:nil];
+  /* For both architectures. */
+  [self beginPass:SWThisCPU () sdk:nil];
   if (![self buildFrom:source])
     return NO;
   if (passCPU != nil)
     [self buildOtherArchitecture];
 
-  if (stagingDir != nil)
+  if (location != SWLocationUser)
     {
       NSString *staged = [[[stagingDir
                              stringByAppendingPathComponent:SWDomainFolder (location)]
@@ -796,6 +836,8 @@ SWSysrootPackages (void)
       [self setStep:result progress:SWBuildDone];
       return YES;
     }
+  if (![self putInHome])
+    return NO;
   product = [[home stringByAppendingPathComponent:@"Applications"]
               stringByAppendingPathComponent:
                 [appName stringByAppendingPathExtension:@"app"]];
@@ -808,8 +850,11 @@ SWSysrootPackages (void)
       return NO;
     }
   ASSIGN (installedPath, product);
-  ASSIGN (result, ([NSString stringWithFormat:@"Installed in %@.",
-                             [product stringByAbbreviatingWithTildeInPath]]));
+  ASSIGN (result, ([NSString stringWithFormat:@"Installed in %@.%@",
+                             [product stringByAbbreviatingWithTildeInPath],
+                             universalNote != nil ? universalNote : @""]));
+  /* Nothing is left to copy: the build folder can go. */
+  DESTROY (stagingDir);
   [self log:[NSString stringWithFormat:@"\n%@\n", result]];
   [self setStep:result progress:1.0];
   return YES;
@@ -879,7 +924,7 @@ SWSysrootPackages (void)
   if (buildStage != nil)
     {
       /* The libraries built for this app are in the staging folder, not
-         yet in /Local: build against them there. */
+         yet in place: build against them there. */
       NSString *lib = [[buildStage stringByAppendingPathComponent:
                                      SWDomainFolder (location)]
                         stringByAppendingPathComponent:@"Library"];

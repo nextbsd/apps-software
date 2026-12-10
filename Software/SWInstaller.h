@@ -20,13 +20,15 @@
  * Applications folder (GNUSTEP_LOCAL_APPS/GNUSTEP_NETWORK_APPS), which
  * overrides a makefile that moves the app into Applications/Utilities;
  * and with NextBSD's library folders (ADDITIONAL_LIB_DIRS).
- * For the user, USER: the app lands in ~/Applications. For This computer
- * and Network (nextbsd/apps-software#4), LOCAL or NETWORK with
- * DESTDIR=<build folder>/stage: the app and its libraries land in the
- * staging folder, which the libraries' headers and the app's build are
- * pointed at, and SettingsHelper's SoftwareInstall copies it into /Local
- * or /Network once an administrator approves (SWController). Nothing runs
- * as root here and nothing is written under /System.
+ * The domain is USER, LOCAL or NETWORK, with DESTDIR=<build folder>/stage:
+ * the app and its libraries land in the staging folder, which the
+ * libraries' headers and the app's build are pointed at. Both are built
+ * for each architecture NextBSD runs on and merged (nextbsd/nextbsd#839,
+ * #894). For the user, Resources/user-install.sh then puts them in the
+ * home folder; for This computer and Network (nextbsd/apps-software#4),
+ * SettingsHelper's SoftwareInstall copies them into /Local or /Network
+ * once an administrator approves (SWController). Nothing runs as root
+ * here and nothing is written under /System.
  *
  * The tools run through GNUstep.sh, so gmake and gnustep-config are found
  * whatever the session's PATH. Progress is a share for each step, and in
@@ -69,11 +71,11 @@
   NSString *builtCommit;	/* the app's commit, from its clone */
   NSDate *builtCommitDate;
   SWLocation location;
-  NSString *stagingDir;		/* This computer, Network: DESTDIR */
+  NSString *stagingDir;		/* DESTDIR */
 
-  /* This computer, Network: built for each architecture NextBSD runs on
-     and merged, so the copy a server shares starts on every client
-     (nextbsd/nextbsd#839). The pass being built: */
+  /* Built for each architecture NextBSD runs on and merged, so the copy a
+     server shares, or in a home folder on one, starts on every client
+     (nextbsd/nextbsd#839, #894). The pass being built: */
   NSString *buildRoot;		/* where its sources are cloned and built */
   NSString *buildStage;		/* its DESTDIR */
   NSString *passCPU;		/* aarch64 or x86_64; nil: an ordinary build */
@@ -108,7 +110,8 @@
 				   location */
 - (SWLocation)location;
 /* This computer, Network: the DESTDIR the build installed into, whose
-   Local (or Network) folder SoftwareInstall copies; nil for the user. */
+   Local (or Network) folder SoftwareInstall copies; nil once it's done
+   with. */
 - (NSString *)stagingPath;
 /* Done with the staging folder (copied, or given up): the build folder
    goes. */
