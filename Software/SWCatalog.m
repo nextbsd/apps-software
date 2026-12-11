@@ -326,93 +326,41 @@ SWBundleVersion (NSDictionary *info)
   ASSIGN (installed, found);
 }
 
-/* The user's Trash, as File Viewer keeps it (FVOperations +homeTrash). */
-static NSString *
-SWHomeTrash (void)
-{
-  NSString *base = [[[NSProcessInfo processInfo] environment]
-                      objectForKey:@"XDG_DATA_HOME"];
-
-  if (![base isAbsolutePath])
-    base = [NSHomeDirectory () stringByAppendingPathComponent:@".local/share"];
-  return [base stringByAppendingPathComponent:@"Trash"];
-}
-
-/* Moves path into the Trash with its .trashinfo, as File Viewer does, so
-   the Trash can put it back. */
+/* Moves path into the user's Trash, ~/.Trash, as File Viewer does
+   (FVOperations +trashPath:error:): under its own name, or "Name 2" and
+   on if that's taken. */
 static BOOL
 SWTrashPath (NSString *path, NSString **why)
 {
-  NSString *root = SWHomeTrash ();
-  NSString *dirs[3];
-  NSString *name, *info, *dest;
-  NSMutableString *encoded = [NSMutableString string];
-  const unsigned char *bytes;
+  NSString *trash = [NSHomeDirectory () stringByAppendingPathComponent:@".Trash"];
+  NSString *name = [path lastPathComponent], *try = name;
+  const char *t = [trash fileSystemRepresentation];
   struct stat st;
-  char date[40];
-  time_t now;
-  struct tm local;
-  NSData *data;
-  int i, fd;
-  BOOL ok;
+  int n;
 
-  dirs[0] = root;
-  dirs[1] = [root stringByAppendingPathComponent:@"files"];
-  dirs[2] = [root stringByAppendingPathComponent:@"info"];
-  [[NSFileManager defaultManager]
-    createDirectoryAtPath:[root stringByDeletingLastPathComponent]
-    withIntermediateDirectories:YES attributes:nil error:NULL];
-  for (i = 0; i < 3; i++)
+  if (mkdir (t, 0700) != 0 && errno != EEXIST)
     {
-      if (mkdir ([dirs[i] fileSystemRepresentation], 0700) != 0 && errno != EEXIST)
-        {
-          *why = [NSString stringWithFormat:@"The Trash can't be made: %s.",
-                           strerror (errno)];
-          return NO;
-        }
-      if (lstat ([dirs[i] fileSystemRepresentation], &st) != 0
-          || !S_ISDIR (st.st_mode) || st.st_uid != getuid ())
-        {
-          *why = @"The Trash isn't a folder of yours.";
-          return NO;
-        }
-    }
-  name = [[NSProcessInfo processInfo] globallyUniqueString];
-  info = [dirs[2] stringByAppendingPathComponent:
-                    [name stringByAppendingString:@".trashinfo"]];
-  dest = [dirs[1] stringByAppendingPathComponent:name];
-  for (bytes = (const unsigned char *)[path fileSystemRepresentation];
-       *bytes; bytes++)
-    {
-      unsigned char c = *bytes;
-      if ((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z')
-          || (c >= '0' && c <= '9') || c == '/' || c == '-' || c == '_'
-          || c == '.' || c == '~')
-        [encoded appendFormat:@"%c", c];
-      else
-        [encoded appendFormat:@"%%%02X", c];
-    }
-  now = time (NULL);
-  localtime_r (&now, &local);
-  strftime (date, sizeof (date), "%Y-%m-%dT%H:%M:%S", &local);
-  data = [[NSString stringWithFormat:@"[Trash Info]\nPath=%@\nDeletionDate=%s\n",
-                    encoded, date] dataUsingEncoding:NSUTF8StringEncoding];
-  fd = open ([info fileSystemRepresentation],
-             O_WRONLY | O_CREAT | O_EXCL | O_NOFOLLOW, 0600);
-  if (fd < 0)
-    {
-      *why = @"The Trash's record of it can't be written.";
+      *why = [NSString stringWithFormat:@"The Trash can't be made: %s.",
+                       strerror (errno)];
       return NO;
     }
-  ok = write (fd, [data bytes], [data length]) == (ssize_t)[data length];
-  if (close (fd) != 0)
-    ok = NO;
-  if (!ok || rename ([path fileSystemRepresentation],
-                     [dest fileSystemRepresentation]) != 0)
+  if (lstat (t, &st) != 0 || !S_ISDIR (st.st_mode) || st.st_uid != getuid ()
+      || ((st.st_mode & 0077) != 0 && chmod (t, 0700) != 0))
+    {
+      *why = @"The Trash isn't a folder of yours.";
+      return NO;
+    }
+  for (n = 2; lstat ([[trash stringByAppendingPathComponent:try]
+                       fileSystemRepresentation], &st) == 0; n++)
+    try = [[NSString stringWithFormat:@"%@ %d",
+                     [name stringByDeletingPathExtension], n]
+            stringByAppendingPathExtension:[name pathExtension]];
+  if (rename ([path fileSystemRepresentation],
+              [[trash stringByAppendingPathComponent:try]
+                fileSystemRepresentation]) != 0)
     {
       *why = [NSString stringWithFormat:@"It can't be moved to the Trash: %s.",
                        strerror (errno)];
-      unlink ([info fileSystemRepresentation]);
       return NO;
     }
   return YES;

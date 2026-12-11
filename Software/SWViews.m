@@ -404,7 +404,12 @@ SWDrawBevel (NSRect r, BOOL sunken, NSColor *face)
 {
   NSColor *light = [face blendedColorWithFraction:0.22
                                           ofColor:[NSColor whiteColor]];
-  NSColor *dark = [NSColor colorWithCalibratedWhite:0.04 alpha:1.0];
+  NSColor *rgb = [face colorUsingColorSpaceName:NSCalibratedRGBColorSpace];
+  /* Near black beside a dark face; beside a light one that is a hard
+     line, and the edge is the face a shade darker. */
+  NSColor *dark = rgb != nil && [rgb brightnessComponent] > 0.5
+    ? [face blendedColorWithFraction:0.25 ofColor:[NSColor blackColor]]
+    : [NSColor colorWithCalibratedWhite:0.04 alpha:1.0];
   NSColor *topLeft = sunken ? dark : light;
   NSColor *bottomRight = sunken ? light : dark;
 
