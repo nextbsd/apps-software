@@ -919,5 +919,17 @@
   "repo": "nu-gap/apps-zipper",
   "path": "Resources/zipper.tiff",
   "how": "GNUmakefile"
+ },
+ "solitaire": {
+  "status": "ok",
+  "repo": "nu-gap/Solitaire",
+  "path": "Resources/Solitaire.png",
+  "how": "GNUmakefile"
+ },
+ "plisteditor": {
+  "status": "ok",
+  "repo": "nu-gap/PlistEditor",
+  "path": "Resources/PlistEditor.png",
+  "how": "GNUmakefile"
  }
 }
