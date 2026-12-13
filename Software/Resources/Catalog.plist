@@ -1773,6 +1773,54 @@
 			<key>IconSource</key>
 			<string>Resources/zipper.tiff</string>
 		</dict>
+		<dict>
+			<key>Identifier</key>
+			<string>solitaire</string>
+			<key>Name</key>
+			<string>Solitaire</string>
+			<key>AppName</key>
+			<string>Solitaire</string>
+			<key>Description</key>
+			<string>Klondike solitaire: draw one or three, unlimited undo, hints, numbered deals and statistics, with cards that follow Light and Dark</string>
+			<key>Category</key>
+			<string>Games</string>
+			<key>Origin</key>
+			<string>nu-gap</string>
+			<key>ListedIn</key>
+			<string>nu-gap</string>
+			<key>Repository</key>
+			<string>nu-gap/Solitaire</string>
+			<key>GitURL</key>
+			<string>https://github.com/nu-gap/Solitaire</string>
+			<key>Icon</key>
+			<string>solitaire.png</string>
+			<key>IconSource</key>
+			<string>Resources/Solitaire.png</string>
+		</dict>
+		<dict>
+			<key>Identifier</key>
+			<string>plisteditor</string>
+			<key>Name</key>
+			<string>Plist Editor</string>
+			<key>AppName</key>
+			<string>PlistEditor</string>
+			<key>Description</key>
+			<string>Open, check and edit property lists in XML, binary and OpenStep formats, and browse the defaults domains apps keep their settings in</string>
+			<key>Category</key>
+			<string>Developer Tools</string>
+			<key>Origin</key>
+			<string>nu-gap</string>
+			<key>ListedIn</key>
+			<string>nu-gap</string>
+			<key>Repository</key>
+			<string>nu-gap/PlistEditor</string>
+			<key>GitURL</key>
+			<string>https://github.com/nu-gap/PlistEditor</string>
+			<key>Icon</key>
+			<string>plisteditor.png</string>
+			<key>IconSource</key>
+			<string>Resources/PlistEditor.png</string>
+		</dict>
 	</array>
 	<key>Libraries</key>
 	<array>

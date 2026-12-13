@@ -605,3 +605,15 @@ zipper.tiff
   Project:  https://github.com/nu-gap/apps-zipper
   Source:   Resources/zipper.tiff
   License:  no LICENSE or COPYING file found
+
+solitaire.png
+  App:      Solitaire
+  Project:  https://github.com/nu-gap/Solitaire
+  Source:   Resources/Solitaire.png
+  License:  BSD-2-Clause (LICENSE)
+
+plisteditor.png
+  App:      Plist Editor
+  Project:  https://github.com/nu-gap/PlistEditor
+  Source:   Resources/PlistEditor.png
+  License:  BSD-2-Clause (LICENSE)

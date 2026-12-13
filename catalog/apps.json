@@ -1479,6 +1479,23 @@
    "category": "Utilities",
    "repo": "nu-gap/apps-zipper",
    "listedIn": "Build.app"
+  },
+  {
+   "id": "solitaire",
+   "name": "Solitaire",
+   "description": "Klondike solitaire: draw one or three, unlimited undo, hints, numbered deals and statistics, with cards that follow Light and Dark",
+   "category": "Games",
+   "repo": "nu-gap/Solitaire",
+   "listedIn": "nu-gap"
+  },
+  {
+   "id": "plisteditor",
+   "name": "Plist Editor",
+   "appName": "PlistEditor",
+   "description": "Open, check and edit property lists in XML, binary and OpenStep formats, and browse the defaults domains apps keep their settings in",
+   "category": "Developer Tools",
+   "repo": "nu-gap/PlistEditor",
+   "listedIn": "nu-gap"
   }
  ],
  "libraries": [
