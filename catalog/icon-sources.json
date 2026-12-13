@@ -637,7 +637,7 @@
  },
  "quassel": {
   "status": "ok",
-  "repo": "pkgdemon/iquassel",
+  "repo": "nu-gap/iquassel",
   "path": "gnustep/UI/Quassel.png",
   "how": "GNUmakefile"
  },
