@@ -1033,8 +1033,8 @@
    "name": "Quassel",
    "description": "Chat on IRC through your Quassel core: your networks and channels, the whole chat log and who's in each channel",
    "category": "Internet",
-   "repo": "pkgdemon/iquassel",
-   "listedIn": "NextBSD"
+   "repo": "nu-gap/iquassel",
+   "listedIn": "nu-gap"
   },
   {
    "id": "remotedesk",

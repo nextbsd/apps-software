@@ -428,7 +428,7 @@ projectcenter.tiff
 
 quassel.png
   App:      Quassel
-  Project:  https://github.com/pkgdemon/iquassel
+  Project:  https://github.com/nu-gap/iquassel
   Source:   gnustep/UI/Quassel.png
   License:  see LICENSE
 
