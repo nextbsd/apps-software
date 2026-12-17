@@ -477,9 +477,14 @@ SWTable (NSScrollView *scroll, NSArray *columns, id owner)
   [installer start];
   [self setStatus:[NSString stringWithFormat:
                               [catalog isInstalled:app]
-                              ? @"Updating %@ for you…"
-                              : @"Installing %@ for you…",
-                            [app objectForKey:@"Name"]]];
+                              ? @"Updating %@ %@…"
+                              : @"Installing %@ %@…",
+                            [app objectForKey:@"Name"],
+                            location == SWLocationLocal
+                            ? @"for this computer"
+                            : location == SWLocationNetwork
+                            ? @"for the network"
+                            : @"for you"]];
   /* The Install button is in the detail: not from inside its action. */
   [self performSelector:@selector (showDetail) withObject:nil afterDelay:0];
 }
