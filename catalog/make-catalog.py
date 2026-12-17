@@ -172,6 +172,8 @@ def left_out(app, icons):
 def origin(repo):
     if repo.startswith("nu-gap/"):
         return "nu-gap"
+    if repo.startswith("webkit-on-gnustep/"):
+        return "webkit-on-gnustep"
     if repo.startswith("nextbsd/") or repo.startswith("pkgdemon/"):
         # pkgdemon is NextBSD's author: those apps are NextBSD's own too.
         return "NextBSD"
@@ -252,6 +254,11 @@ def main():
             entry["BasedOn"] = app["basedOn"]
         if app.get("requires"):
             entry["Requires"] = app["requires"]
+        # Built for this computer's architecture only, not universal
+        # (nextbsd/nextbsd#839): WebKit's engine finds its own libraries and
+        # helper programs next to itself, which the universal layout moves.
+        if app.get("thisArchitectureOnly"):
+            entry["ThisArchitectureOnly"] = True
         source = icons[app["id"]]["path"]
         entry["Icon"] = icon_file(app["id"], source)
         entry["IconSource"] = source
@@ -271,6 +278,8 @@ def main():
         if lib.get("path"):
             entry["RepositoryPath"] = lib["path"]
             entry["MakefilePath"] = lib["path"] + "/GNUmakefile"
+        if lib.get("thisArchitectureOnly"):
+            entry["ThisArchitectureOnly"] = True
         libraries.append(entry)
 
     catalog = {"Categories": CATEGORIES, "Apps": apps, "Libraries": libraries,
