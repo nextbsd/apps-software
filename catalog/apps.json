@@ -132,8 +132,7 @@
     "webkit-engine",
     "webkit-framework",
     "webkit-gstreamer-plugins"
-   ],
-   "thisArchitectureOnly": true
+   ]
   },
   {
    "id": "brutus",
@@ -1565,21 +1564,21 @@
    "name": "WebKit engine",
    "description": "WebKit's engine for GNUstep: the WPE port with its own GLib, libsoup, GStreamer and FFmpeg, downloaded for this computer",
    "repo": "webkit-on-gnustep/webkit-engine",
-   "thisArchitectureOnly": true
+   "universalMakeArgs": ["WEBKIT_ENGINE_PLATFORM=freebsd15-{arch}", "SDK_ARCH_DIR={cpu}-freebsd/ng-gnu-gnu"]
   },
   {
    "id": "webkit-framework",
    "name": "WebKit.framework",
    "description": "WebKit for GNUstep apps: the WebView API on the WebKit engine",
    "repo": "webkit-on-gnustep/webkit-framework",
-   "thisArchitectureOnly": true
+   "universalMakeArgs": ["ENGINE_ARCH_DIR={cpu}-freebsd/ng-gnu-gnu"]
   },
   {
    "id": "webkit-gstreamer-plugins",
    "name": "WebKit GStreamer plugins",
    "description": "Screen sharing, cameras and sound devices for WebKit through NextBSD's WindowServer, camerad and audiod",
    "repo": "webkit-on-gnustep/gstreamer-plugins",
-   "thisArchitectureOnly": true
+   "universalMakeArgs": ["PLUGINS_TARGET=nextbsd-{arch}", "PLUGINS_ARCH_DIR={cpu}-freebsd"]
   }
  ]
 }

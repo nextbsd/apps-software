@@ -205,8 +205,6 @@
 				<string>webkit-framework</string>
 				<string>webkit-gstreamer-plugins</string>
 			</array>
-			<key>ThisArchitectureOnly</key>
-			<true/>
 			<key>Icon</key>
 			<string>browser.tiff</string>
 			<key>IconSource</key>
@@ -1955,8 +1953,11 @@
 			<string>webkit-on-gnustep/webkit-engine</string>
 			<key>GitURL</key>
 			<string>https://github.com/webkit-on-gnustep/webkit-engine</string>
-			<key>ThisArchitectureOnly</key>
-			<true/>
+			<key>UniversalMakeArgs</key>
+			<array>
+				<string>WEBKIT_ENGINE_PLATFORM=freebsd15-{arch}</string>
+				<string>SDK_ARCH_DIR={cpu}-freebsd/ng-gnu-gnu</string>
+			</array>
 		</dict>
 		<dict>
 			<key>Identifier</key>
@@ -1969,8 +1970,10 @@
 			<string>webkit-on-gnustep/webkit-framework</string>
 			<key>GitURL</key>
 			<string>https://github.com/webkit-on-gnustep/webkit-framework</string>
-			<key>ThisArchitectureOnly</key>
-			<true/>
+			<key>UniversalMakeArgs</key>
+			<array>
+				<string>ENGINE_ARCH_DIR={cpu}-freebsd/ng-gnu-gnu</string>
+			</array>
 		</dict>
 		<dict>
 			<key>Identifier</key>
@@ -1983,8 +1986,11 @@
 			<string>webkit-on-gnustep/gstreamer-plugins</string>
 			<key>GitURL</key>
 			<string>https://github.com/webkit-on-gnustep/gstreamer-plugins</string>
-			<key>ThisArchitectureOnly</key>
-			<true/>
+			<key>UniversalMakeArgs</key>
+			<array>
+				<string>PLUGINS_TARGET=nextbsd-{arch}</string>
+				<string>PLUGINS_ARCH_DIR={cpu}-freebsd</string>
+			</array>
 		</dict>
 	</array>
 	<key>NextBSDApps</key>

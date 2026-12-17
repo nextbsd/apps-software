@@ -259,6 +259,8 @@ def main():
         # helper programs next to itself, which the universal layout moves.
         if app.get("thisArchitectureOnly"):
             entry["ThisArchitectureOnly"] = True
+        if app.get("universalMakeArgs"):
+            entry["UniversalMakeArgs"] = app["universalMakeArgs"]
         source = icons[app["id"]]["path"]
         entry["Icon"] = icon_file(app["id"], source)
         entry["IconSource"] = source
@@ -280,6 +282,12 @@ def main():
             entry["MakefilePath"] = lib["path"] + "/GNUmakefile"
         if lib.get("thisArchitectureOnly"):
             entry["ThisArchitectureOnly"] = True
+        # Make arguments for a universal build only, given once per
+        # architecture with {cpu} (x86_64, aarch64) and {arch} (amd64, arm64)
+        # filled in: WebKit's engine, framework and plugins install whole
+        # into a folder per architecture (nextbsd/apps-software#78).
+        if lib.get("universalMakeArgs"):
+            entry["UniversalMakeArgs"] = lib["universalMakeArgs"]
         libraries.append(entry)
 
     catalog = {"Categories": CATEGORIES, "Apps": apps, "Libraries": libraries,
