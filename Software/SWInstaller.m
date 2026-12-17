@@ -614,9 +614,10 @@ SWSysrootPackages (void)
 }
 
 /* Whether the app, or a library it needs, is built for this computer's
-   architecture only (ThisArchitectureOnly in the catalog): the universal
-   layout moves every binary into a folder per architecture, and WebKit's
-   engine finds its libraries and helper programs next to itself. */
+   architecture only (ThisArchitectureOnly in the catalog): for one whose
+   binaries can't be moved into a folder per architecture, as the
+   universal layout does. (WebKit's engine was, until it could install
+   itself into one: UniversalMakeArgs, nextbsd/apps-software#78.) */
 - (BOOL)thisArchitectureOnly
 {
   NSUInteger i;
@@ -1139,9 +1140,28 @@ SWSysrootPackages (void)
 {
   NSMutableArray *args = [NSMutableArray arrayWithObject:@"gmake"];
   NSArray *extra = [entry objectForKey:@"MakeArgs"];
+  NSArray *universal = [entry objectForKey:@"UniversalMakeArgs"];
+  NSUInteger i;
 
   if ([extra isKindOfClass:[NSArray class]])
     [args addObjectsFromArray:extra];
+  /* One pass of a universal build: what the catalog says to add, for this
+     pass's architecture ({cpu}: x86_64, aarch64; {arch}: amd64, arm64).
+     WebKit's engine, framework and plugins install into a folder per
+     architecture so (nextbsd/apps-software#78). */
+  if (passCPU != nil && [universal isKindOfClass:[NSArray class]])
+    for (i = 0; i < [universal count]; i++)
+      {
+        NSString *a = [universal objectAtIndex:i];
+
+        if (![a isKindOfClass:[NSString class]])
+          continue;
+        a = [a stringByReplacingOccurrencesOfString:@"{cpu}"
+                                         withString:passCPU];
+        a = [a stringByReplacingOccurrencesOfString:@"{arch}"
+                                         withString:SWCPUArch (passCPU)];
+        [args addObject:a];
+      }
   [args addObject:SWDomainArgument (location)];
   if (SWAppsArgument (location) != nil)
     [args addObject:SWAppsArgument (location)];

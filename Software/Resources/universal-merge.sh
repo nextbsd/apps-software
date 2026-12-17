@@ -15,6 +15,10 @@
 #     DIR/NAME that starts the one for the computer it runs on.
 #   - a symbolic link to an ELF file is made again beside each copy.
 #   - everything else (resources, headers) is NATIVE_STAGE's.
+#   - what a build already put in a folder per architecture (a <cpu>-freebsd
+#     folder anywhere: WebKit's engine, its runtime and plugins, installed
+#     whole so, nextbsd/apps-software#78) stays as it is, and OTHER_STAGE's
+#     such folders are copied in whole.
 #
 # Prints the number of files it moved. Fails if OTHER_STAGE lacks a binary
 # NATIVE_STAGE has: the two builds didn't make the same things.
@@ -28,6 +32,21 @@ is_elf() {
     [ -f "$1" ] && [ ! -L "$1" ] && [ "$(head -c 4 "$1" 2>/dev/null | od -An -c | tr -d ' \n')" = '177ELF' ]
 }
 
+# Already per architecture: a path with a <cpu>-freebsd folder in it.
+per_arch() {
+    case /$1/ in
+        */"$NC"-freebsd/*|*/"$OC"-freebsd/*) return 0 ;;
+    esac
+    return 1
+}
+
+# OTHER_STAGE's per-architecture folders, whole (links and modes kept).
+(cd "$O" && find . -type d -name "$OC-freebsd" -prune | sed 's#^\./##') |
+while IFS= read -r d; do
+    mkdir -p "$N/$(dirname "$d")"
+    (cd "$O" && tar -cf - "$d") | (cd "$N" && tar -xpf -)
+done
+
 # The links first: a link to a binary is made beside each copy, pointing
 # at the copy when the two are in the same folder.
 find "$N" -type l | sort > "$N/.universal-links"
@@ -36,6 +55,7 @@ find "$N" -type f ! -name .universal-links | sort > "$N/.universal-files"
 while IFS= read -r f; do
     is_elf "$f" || continue
     rel=${f#"$N"/}
+    per_arch "$rel" && continue
     dir=$(dirname "$f"); name=$(basename "$f")
     other="$O/$rel"
     is_elf "$other" || { echo "universal-merge: $rel was not built for $OC" >&2; exit 1; }
@@ -74,6 +94,7 @@ while [ $pass -lt 6 ]; do
     pass=$((pass + 1)); changed=no
     while IFS= read -r l; do
         [ -L "$l" ] || continue
+        per_arch "${l#"$N"/}" && continue
         target=$(readlink "$l")
         dir=$(dirname "$l"); name=$(basename "$l")
         case $target in
