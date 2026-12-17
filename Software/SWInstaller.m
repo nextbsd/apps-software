@@ -104,6 +104,7 @@ SWGNUstepScript (void)
 - (NSString *)otherSDK;
 - (void)buildOtherArchitecture;
 - (BOOL)buildFrom:(NSString *)source;
+- (BOOL)thisArchitectureOnly;
 - (BOOL)putInHome;
 - (void)mainLogged:(NSString *)text;
 - (void)mainChanged:(id)unused;
@@ -445,7 +446,7 @@ SWSysrootPackages (void)
   return [NSArray arrayWithObjects:@"freebsd-compat", @"userland",
                   @"gnustep", @"gnustep-support", @"xlibs", @"mesa",
                   @"mesa-x11", @"displayserver-support", @"printing-support",
-                  @"webkit", @"webkit-support", nil];
+                  nil];
 }
 
 /* The other architecture's sysroot: NextBSD's own packages for it,
@@ -610,6 +611,23 @@ SWSysrootPackages (void)
   [self log:[NSString stringWithFormat:@"\n%@\n", universalNote]];
   [fm removeItemAtPath:root error:NULL];
   [fm removeItemAtPath:stage error:NULL];
+}
+
+/* Whether the app, or a library it needs, is built for this computer's
+   architecture only (ThisArchitectureOnly in the catalog): the universal
+   layout moves every binary into a folder per architecture, and WebKit's
+   engine finds its libraries and helper programs next to itself. */
+- (BOOL)thisArchitectureOnly
+{
+  NSUInteger i;
+
+  if ([[app objectForKey:@"ThisArchitectureOnly"] boolValue])
+    return YES;
+  for (i = 0; i < [libraries count]; i++)
+    if ([[[libraries objectAtIndex:i] objectForKey:@"ThisArchitectureOnly"]
+          boolValue])
+      return YES;
+  return NO;
 }
 
 /* The libraries the app needs, then the app: built and installed for the
@@ -807,7 +825,15 @@ SWSysrootPackages (void)
   [self beginPass:SWThisCPU () sdk:nil];
   if (![self buildFrom:source])
     return NO;
-  if (passCPU != nil)
+  if (passCPU != nil && [self thisArchitectureOnly])
+    {
+      ASSIGN (universalNote, ([NSString stringWithFormat:@" It runs on %@ "
+                                        @"computers: it's built for this "
+                                        @"kind only.",
+                                        SWCPUWords (SWThisCPU ())]));
+      [self log:[NSString stringWithFormat:@"\n%@\n", universalNote]];
+    }
+  else if (passCPU != nil)
     [self buildOtherArchitecture];
 
   if (location != SWLocationUser)

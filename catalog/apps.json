@@ -126,8 +126,14 @@
    "name": "Browser",
    "description": "Browse the web with real WebKit: tabs, a smart address bar, and video and audio",
    "category": "Internet",
-   "repo": "nextbsd/apps-browser",
-   "listedIn": "NextBSD"
+   "repo": "webkit-on-gnustep/apps-browser",
+   "listedIn": "NextBSD",
+   "requires": [
+    "webkit-engine",
+    "webkit-framework",
+    "webkit-gstreamer-plugins"
+   ],
+   "thisArchitectureOnly": true
   },
   {
    "id": "brutus",
@@ -234,7 +240,7 @@
    "origin": "Gershwin",
    "basedOn": "Gershwin's Console",
    "alternatives": [
-     "gershwin-desktop/gershwin-components/Console"
+    "gershwin-desktop/gershwin-components/Console"
    ]
   },
   {
@@ -964,7 +970,7 @@
    "origin": "Gershwin",
    "basedOn": "Gershwin's Player",
    "alternatives": [
-     "gershwin-desktop/gershwin-components/Player"
+    "gershwin-desktop/gershwin-components/Player"
    ],
    "requires": [
     "itemflow"
@@ -1205,7 +1211,7 @@
    "origin": "Gershwin",
    "basedOn": "Gershwin's Stickies",
    "alternatives": [
-     "gershwin-desktop/gershwin-components/Stickies"
+    "gershwin-desktop/gershwin-components/Stickies"
    ]
   },
   {
@@ -1553,6 +1559,27 @@
    "description": "The cover-flow view Player shows its library in.",
    "repo": "gershwin-desktop/gershwin-components",
    "path": "ItemFlow"
+  },
+  {
+   "id": "webkit-engine",
+   "name": "WebKit engine",
+   "description": "WebKit's engine for GNUstep: the WPE port with its own GLib, libsoup, GStreamer and FFmpeg, downloaded for this computer",
+   "repo": "webkit-on-gnustep/webkit-engine",
+   "thisArchitectureOnly": true
+  },
+  {
+   "id": "webkit-framework",
+   "name": "WebKit.framework",
+   "description": "WebKit for GNUstep apps: the WebView API on the WebKit engine",
+   "repo": "webkit-on-gnustep/webkit-framework",
+   "thisArchitectureOnly": true
+  },
+  {
+   "id": "webkit-gstreamer-plugins",
+   "name": "WebKit GStreamer plugins",
+   "description": "Screen sharing, cameras and sound devices for WebKit through NextBSD's WindowServer, camerad and audiod",
+   "repo": "webkit-on-gnustep/gstreamer-plugins",
+   "thisArchitectureOnly": true
   }
  ]
 }
