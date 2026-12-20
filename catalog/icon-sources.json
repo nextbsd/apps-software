@@ -217,7 +217,7 @@
  },
  "finger": {
   "status": "ok",
-  "repo": "nextbsd/tests-examples",
+  "repo": "nextbsd-apps/tests-examples",
   "path": "gui/Finger/finger.tiff",
   "how": "GNUmakefile"
  },
@@ -235,7 +235,7 @@
  },
  "fortunate": {
   "status": "ok",
-  "repo": "nextbsd/Fortunate.app",
+  "repo": "nextbsd-apps/Fortunate.app",
   "path": "Fortunate.tiff",
   "how": "Info plist"
  },
@@ -910,7 +910,7 @@
  },
  "ycode": {
   "status": "ok",
-  "repo": "nextbsd/libs-xcode",
+  "repo": "nextbsd-apps/libs-xcode",
   "path": "Applications/ycode/Resources/Ycode.tiff",
   "how": "GNUmakefile"
  },

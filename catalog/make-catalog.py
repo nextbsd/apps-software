@@ -11,7 +11,7 @@
 #     (gershwin-components dev, f9e6712), for each app's make arguments.
 # It applies the listing rules (README.md, "Not listed") and prints what
 # it left out and why. Ycode is listed although NextBSD ships it in
-# /System/Applications: it's NextBSD's own fork (nextbsd/libs-xcode), and
+# /System/Applications: it's NextBSD's own fork (nextbsd-apps/libs-xcode), and
 # a user can install a newer one for themselves. Libraries an app
 # requires are built and installed first, into the same domain as the
 # app; they come from NextBSD's fork where it has one. Run it from anywhere after changing any of them:
@@ -174,7 +174,8 @@ def origin(repo):
         return "nu-gap"
     if repo.startswith("webkit-on-gnustep/"):
         return "webkit-on-gnustep"
-    if repo.startswith("nextbsd/") or repo.startswith("pkgdemon/"):
+    if (repo.startswith("nextbsd/") or repo.startswith("nextbsd-apps/")
+            or repo.startswith("pkgdemon/")):
         # pkgdemon is NextBSD's author: those apps are NextBSD's own too.
         return "NextBSD"
     return "Gershwin"
