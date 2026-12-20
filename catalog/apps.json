@@ -76,7 +76,7 @@
    "name": "Billiards",
    "description": "Play pool with smooth, animated ball physics",
    "category": "Games",
-   "repo": "nextbsd/Billiards",
+   "repo": "nextbsd-apps/Billiards",
    "listedIn": "Build.app",
    "alternatives": [
     "nu-gap/Billiards"
@@ -213,7 +213,7 @@
    "name": "Colloquy",
    "description": "Chat on IRC with styled transcripts, several connections at once and file transfers",
    "category": "Internet",
-   "repo": "nextbsd/colloquy",
+   "repo": "nextbsd-apps/colloquy",
    "listedIn": "Build.app",
    "origin": "Gershwin",
    "basedOn": "probonopd's GNUstep port"
@@ -233,7 +233,7 @@
    "name": "Console",
    "description": "Read system and application logs",
    "category": "Utilities",
-   "repo": "nextbsd/gershwin-components",
+   "repo": "nextbsd-apps/gershwin-components",
    "path": "Console",
    "listedIn": "gershwin-components",
    "origin": "Gershwin",
@@ -355,7 +355,7 @@
    "name": "Finger",
    "description": "Look up users and hosts with finger, whois, ping and traceroute",
    "category": "Internet",
-   "repo": "nextbsd/tests-examples",
+   "repo": "nextbsd-apps/tests-examples",
    "path": "gui/Finger",
    "listedIn": "GNUstep",
    "origin": "GNUstep",
@@ -385,7 +385,7 @@
    "name": "Fortunate",
    "description": "Graphical front-end to BSD fortune",
    "category": "Utilities",
-   "repo": "nextbsd/Fortunate.app",
+   "repo": "nextbsd-apps/Fortunate.app",
    "listedIn": "Build.app",
    "origin": "Gershwin",
    "basedOn": "alexmyczko's Fortunate"
@@ -963,7 +963,7 @@
    "name": "Player",
    "description": "Play music and video files",
    "category": "Music & Video",
-   "repo": "nextbsd/gershwin-components",
+   "repo": "nextbsd-apps/gershwin-components",
    "path": "Player",
    "listedIn": "gershwin-components",
    "origin": "Gershwin",
@@ -1007,7 +1007,7 @@
    "name": "Processes",
    "description": "See running processes and quit the ones that misbehave",
    "category": "Utilities",
-   "repo": "nextbsd/gershwin-components",
+   "repo": "nextbsd-apps/gershwin-components",
    "path": "Processes",
    "listedIn": "gershwin-components",
    "origin": "Gershwin",
@@ -1204,7 +1204,7 @@
    "name": "Stickies",
    "description": "Keep short notes on colored sticky notes on the desktop",
    "category": "Productivity",
-   "repo": "nextbsd/gershwin-components",
+   "repo": "nextbsd-apps/gershwin-components",
    "path": "Stickies",
    "listedIn": "gershwin-components",
    "origin": "Gershwin",
@@ -1335,7 +1335,7 @@
    "appName": "TheUnarchiver",
    "description": "Archive extractor for 7-Zip, RAR, StuffIt, tar, zip, and more",
    "category": "Utilities",
-   "repo": "nextbsd/theunarchiver-gnustep",
+   "repo": "nextbsd-apps/theunarchiver-gnustep",
    "listedIn": "Build.app",
    "origin": "Gershwin",
    "basedOn": "probonopd's GNUstep port"
@@ -1470,7 +1470,7 @@
    "name": "Ycode",
    "description": "Develop GNUstep apps in an IDE: projects from templates, an editor with code browsing, building, debugging and Git",
    "category": "Developer Tools",
-   "repo": "nextbsd/libs-xcode",
+   "repo": "nextbsd-apps/libs-xcode",
    "path": "Applications/ycode",
    "listedIn": "NextBSD",
    "requires": [
@@ -1538,7 +1538,7 @@
    "id": "libs-xcode",
    "name": "XCode",
    "description": "Reads and builds Xcode projects; the library Ycode is built on. NextBSD's fork, with NextBSD fixes.",
-   "repo": "nextbsd/libs-xcode"
+   "repo": "nextbsd-apps/libs-xcode"
   },
   {
    "id": "libs-performance",

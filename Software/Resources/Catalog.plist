@@ -113,9 +113,9 @@
 			<key>ListedIn</key>
 			<string>Build.app</string>
 			<key>Repository</key>
-			<string>nextbsd/Billiards</string>
+			<string>nextbsd-apps/Billiards</string>
 			<key>GitURL</key>
-			<string>https://github.com/nextbsd/Billiards</string>
+			<string>https://github.com/nextbsd-apps/Billiards</string>
 			<key>Alternatives</key>
 			<array>
 				<string>nu-gap/Billiards</string>
@@ -322,9 +322,9 @@
 			<key>ListedIn</key>
 			<string>Build.app</string>
 			<key>Repository</key>
-			<string>nextbsd/colloquy</string>
+			<string>nextbsd-apps/colloquy</string>
 			<key>GitURL</key>
-			<string>https://github.com/nextbsd/colloquy</string>
+			<string>https://github.com/nextbsd-apps/colloquy</string>
 			<key>Alternatives</key>
 			<array>
 				<string>probonopd/colloquy</string>
@@ -352,9 +352,9 @@
 			<key>ListedIn</key>
 			<string>gershwin-components</string>
 			<key>Repository</key>
-			<string>nextbsd/gershwin-components</string>
+			<string>nextbsd-apps/gershwin-components</string>
 			<key>GitURL</key>
-			<string>https://github.com/nextbsd/gershwin-components</string>
+			<string>https://github.com/nextbsd-apps/gershwin-components</string>
 			<key>RepositoryPath</key>
 			<string>Console</string>
 			<key>MakefilePath</key>
@@ -466,9 +466,9 @@
 			<key>ListedIn</key>
 			<string>GNUstep</string>
 			<key>Repository</key>
-			<string>nextbsd/tests-examples</string>
+			<string>nextbsd-apps/tests-examples</string>
 			<key>GitURL</key>
-			<string>https://github.com/nextbsd/tests-examples</string>
+			<string>https://github.com/nextbsd-apps/tests-examples</string>
 			<key>RepositoryPath</key>
 			<string>gui/Finger</string>
 			<key>MakefilePath</key>
@@ -500,9 +500,9 @@
 			<key>ListedIn</key>
 			<string>Build.app</string>
 			<key>Repository</key>
-			<string>nextbsd/Fortunate.app</string>
+			<string>nextbsd-apps/Fortunate.app</string>
 			<key>GitURL</key>
-			<string>https://github.com/nextbsd/Fortunate.app</string>
+			<string>https://github.com/nextbsd-apps/Fortunate.app</string>
 			<key>Alternatives</key>
 			<array>
 				<string>alexmyczko/Fortunate.app</string>
@@ -1162,9 +1162,9 @@
 			<key>ListedIn</key>
 			<string>gershwin-components</string>
 			<key>Repository</key>
-			<string>nextbsd/gershwin-components</string>
+			<string>nextbsd-apps/gershwin-components</string>
 			<key>GitURL</key>
-			<string>https://github.com/nextbsd/gershwin-components</string>
+			<string>https://github.com/nextbsd-apps/gershwin-components</string>
 			<key>RepositoryPath</key>
 			<string>Player</string>
 			<key>MakefilePath</key>
@@ -1228,9 +1228,9 @@
 			<key>ListedIn</key>
 			<string>gershwin-components</string>
 			<key>Repository</key>
-			<string>nextbsd/gershwin-components</string>
+			<string>nextbsd-apps/gershwin-components</string>
 			<key>GitURL</key>
-			<string>https://github.com/nextbsd/gershwin-components</string>
+			<string>https://github.com/nextbsd-apps/gershwin-components</string>
 			<key>RepositoryPath</key>
 			<string>Processes</string>
 			<key>MakefilePath</key>
@@ -1490,9 +1490,9 @@
 			<key>ListedIn</key>
 			<string>gershwin-components</string>
 			<key>Repository</key>
-			<string>nextbsd/gershwin-components</string>
+			<string>nextbsd-apps/gershwin-components</string>
 			<key>GitURL</key>
-			<string>https://github.com/nextbsd/gershwin-components</string>
+			<string>https://github.com/nextbsd-apps/gershwin-components</string>
 			<key>RepositoryPath</key>
 			<string>Stickies</string>
 			<key>MakefilePath</key>
@@ -1604,9 +1604,9 @@
 			<key>ListedIn</key>
 			<string>Build.app</string>
 			<key>Repository</key>
-			<string>nextbsd/theunarchiver-gnustep</string>
+			<string>nextbsd-apps/theunarchiver-gnustep</string>
 			<key>GitURL</key>
-			<string>https://github.com/nextbsd/theunarchiver-gnustep</string>
+			<string>https://github.com/nextbsd-apps/theunarchiver-gnustep</string>
 			<key>Alternatives</key>
 			<array>
 				<string>probonopd/theunarchiver-gnustep</string>
@@ -1735,9 +1735,9 @@
 			<key>ListedIn</key>
 			<string>NextBSD</string>
 			<key>Repository</key>
-			<string>nextbsd/libs-xcode</string>
+			<string>nextbsd-apps/libs-xcode</string>
 			<key>GitURL</key>
-			<string>https://github.com/nextbsd/libs-xcode</string>
+			<string>https://github.com/nextbsd-apps/libs-xcode</string>
 			<key>RepositoryPath</key>
 			<string>Applications/ycode</string>
 			<key>MakefilePath</key>
@@ -1898,9 +1898,9 @@
 			<key>Description</key>
 			<string>Reads and builds Xcode projects; the library Ycode is built on. NextBSD's fork, with NextBSD fixes.</string>
 			<key>Repository</key>
-			<string>nextbsd/libs-xcode</string>
+			<string>nextbsd-apps/libs-xcode</string>
 			<key>GitURL</key>
-			<string>https://github.com/nextbsd/libs-xcode</string>
+			<string>https://github.com/nextbsd-apps/libs-xcode</string>
 		</dict>
 		<dict>
 			<key>Identifier</key>

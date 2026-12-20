@@ -158,7 +158,7 @@ easydiff.png
 
 finger.tiff
   App:      Finger
-  Project:  https://github.com/nextbsd/tests-examples
+  Project:  https://github.com/nextbsd-apps/tests-examples
   Source:   gui/Finger/finger.tiff
   License:  GPL-3.0 (COPYING)
 
@@ -176,7 +176,7 @@ fontbook.png
 
 fortunate.tiff
   App:      Fortunate
-  Project:  https://github.com/nextbsd/Fortunate.app
+  Project:  https://github.com/nextbsd-apps/Fortunate.app
   Source:   Fortunate.tiff
   License:  no LICENSE or COPYING file found
 
@@ -596,7 +596,7 @@ world-clock.tiff
 
 ycode.tiff
   App:      Ycode
-  Project:  https://github.com/nextbsd/libs-xcode
+  Project:  https://github.com/nextbsd-apps/libs-xcode
   Source:   Applications/ycode/Resources/Ycode.tiff
   License:  GPL-3.0 (Applications/ycode/COPYING)
 
