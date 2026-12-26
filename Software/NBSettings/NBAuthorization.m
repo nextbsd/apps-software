@@ -165,39 +165,39 @@ NBMonotonicTime (void)
   switch (status)
     {
     case NBAuthorizationOK:
-      return @"Done.";
+      return NSLocalizedString(@"Done.", nil);
     case NBAuthorizationNotConsole:
-      return @"Only the user at the computer's screen can change this.";
+      return NSLocalizedString(@"Only the user at the computer's screen can change this.", nil);
     case NBAuthorizationDenied:
-      return @"You aren't allowed to change this.";
+      return NSLocalizedString(@"You aren't allowed to change this.", nil);
     case NBAuthorizationNeeded:
-      return @"Click the lock to make changes.";
+      return NSLocalizedString(@"Click the lock to make changes.", nil);
     case NBAuthorizationFailed:
-      return @"The name or password wasn't right.";
+      return NSLocalizedString(@"The name or password wasn't right.", nil);
     case NBAuthorizationNotAdmin:
-      return @"That account isn't an administrator's.";
+      return NSLocalizedString(@"That account isn't an administrator's.", nil);
     case NBAuthorizationUnknownRight:
-      return @"This setting has no rule in SettingsRights.plist.";
+      return NSLocalizedString(@"This setting has no rule in SettingsRights.plist.", nil);
     case NBAuthorizationInvalid:
-      return @"That value isn't allowed.";
+      return NSLocalizedString(@"That value isn't allowed.", nil);
     case NBAuthorizationUnsupported:
-      return @"This computer doesn't support that setting.";
+      return NSLocalizedString(@"This computer doesn't support that setting.", nil);
     case NBAuthorizationChangeFailed:
-      return @"The change couldn't be made.";
+      return NSLocalizedString(@"The change couldn't be made.", nil);
     case NBAuthorizationExists:
-      return @"There's already an account with that name.";
+      return NSLocalizedString(@"There's already an account with that name.", nil);
     case NBAuthorizationLastAdmin:
-      return @"That's the only administrator. Make another account an "
-             @"administrator first.";
+      return NSLocalizedString(@"That's the only administrator. Make another account an "
+             @"administrator first.", nil);
     case NBAuthorizationLoggedIn:
-      return @"That account is logged in at the computer's screen.";
+      return NSLocalizedString(@"That account is logged in at the computer's screen.", nil);
     case NBAuthorizationBusy:
-      return @"An update is already being checked for, downloaded or "
-             @"installed.";
+      return NSLocalizedString(@"An update is already being checked for, downloaded or "
+             @"installed.", nil);
     case NBAuthorizationUnavailable:
     default:
-      return @"The settings helper (org.nextbsd.SettingsHelper) isn't "
-             @"available.";
+      return NSLocalizedString(@"The settings helper (org.nextbsd.SettingsHelper) isn't "
+             @"available.", nil);
     }
 }
 

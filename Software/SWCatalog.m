@@ -18,9 +18,9 @@ SWLocationName (SWLocation location)
 {
   switch (location)
     {
-    case SWLocationLocal: return @"This computer";
-    case SWLocationNetwork: return @"Network";
-    default: return @"User";
+    case SWLocationLocal: return NSLocalizedString(@"This computer", nil);
+    case SWLocationNetwork: return NSLocalizedString(@"Network", nil);
+    default: return NSLocalizedString(@"User", nil);
     }
 }
 
@@ -70,7 +70,23 @@ SWLocationsOffered (void)
 NSString *
 SWCategoryLine (NSDictionary *app)
 {
-  return [app objectForKey:@"Category"];
+  return SWCategoryTitle ([app objectForKey:@"Category"]);
+}
+
+/* The catalog's categories, for the strings table (extract-strings.py);
+   the catalog names them in English, and they are shown translated. */
+#define NBMark(s) s
+static NSString *SWCategoryNames[] __attribute__ ((unused)) = {
+  NBMark(@"Games"), NBMark(@"Productivity"), NBMark(@"Graphics"),
+  NBMark(@"Internet"), NBMark(@"Music & Video"), NBMark(@"Education"),
+  NBMark(@"Science"), NBMark(@"Utilities"), NBMark(@"Developer Tools"),
+  NBMark(@"System")
+};
+
+NSString *
+SWCategoryTitle (NSString *category)
+{
+  return category == nil ? nil : NSLocalizedString (category, nil);
 }
 
 /* The version an installed bundle says it is. */
@@ -340,14 +356,14 @@ SWTrashPath (NSString *path, NSString **why)
 
   if (mkdir (t, 0700) != 0 && errno != EEXIST)
     {
-      *why = [NSString stringWithFormat:@"The Trash can't be made: %s.",
+      *why = [NSString stringWithFormat:NSLocalizedString(@"The Trash can't be made: %s.", nil),
                        strerror (errno)];
       return NO;
     }
   if (lstat (t, &st) != 0 || !S_ISDIR (st.st_mode) || st.st_uid != getuid ()
       || ((st.st_mode & 0077) != 0 && chmod (t, 0700) != 0))
     {
-      *why = @"The Trash isn't a folder of yours.";
+      *why = NSLocalizedString(@"The Trash isn't a folder of yours.", nil);
       return NO;
     }
   for (n = 2; lstat ([[trash stringByAppendingPathComponent:try]
@@ -359,7 +375,7 @@ SWTrashPath (NSString *path, NSString **why)
               [[trash stringByAppendingPathComponent:try]
                 fileSystemRepresentation]) != 0)
     {
-      *why = [NSString stringWithFormat:@"It can't be moved to the Trash: %s.",
+      *why = [NSString stringWithFormat:NSLocalizedString(@"It can't be moved to the Trash: %s.", nil),
                        strerror (errno)];
       return NO;
     }
@@ -411,14 +427,14 @@ SWTrashPath (NSString *path, NSString **why)
 
   if (info == nil)
     {
-      *why = @"It isn't installed.";
+      *why = NSLocalizedString(@"It isn't installed.", nil);
       return NO;
     }
   if (![self canRemoveApp:app]
       || SWLocationNeedsAdmin ([[info objectForKey:@"Location"] intValue]))
     {
-      *why = @"It's installed for everyone, and removing it needs an "
-             @"administrator.";
+      *why = NSLocalizedString(@"It's installed for everyone, and removing it needs an "
+             @"administrator.", nil);
       return NO;
     }
   if (!SWTrashPath ([info objectForKey:@"Path"], why))

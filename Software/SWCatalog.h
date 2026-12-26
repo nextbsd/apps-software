@@ -104,3 +104,5 @@ NSUInteger SWLocationsOffered (void);
 
 /* "Games · nu-gap". */
 NSString *SWCategoryLine (NSDictionary *app);
+/* A category as it is shown: translated. */
+NSString *SWCategoryTitle (NSString *category);

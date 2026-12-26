@@ -193,19 +193,19 @@ NBAppName (void)
   _panel = [self newPanelWithHeight:height];
   [[_panel contentView] addSubview:
       NBLabel (NSMakeRect (textX, height - NBIconTop - NBTitleHeight, textW,
-                           NBTitleHeight), @"Allow changes?",
+                           NBTitleHeight), NSLocalizedString(@"Allow changes?", nil),
                [NSFont boldSystemFontOfSize:13])];
   text = NBLabel (NSMakeRect (textX, height - NBIconTop - NBTitleHeight
                               - NBTitleGap - message, textW, message),
                   [NSString stringWithFormat:
-                     @"%@ wants to %@. Your account (%@) has no password, "
-                     @"so none is asked for.", NBAppName (), reason,
+                     NSLocalizedString(@"%@ wants to %@. Your account (%@) has no password, "
+                     @"so none is asked for.", nil), NBAppName (), reason,
                      [_auth consoleUser]],
                   nil);
   [[text cell] setWraps:YES];
   [[_panel contentView] addSubview:text];
-  allow = [self button:@"Allow" x:NBButtonX key:@"\r" action:@selector (ok:)];
-  [self button:@"Cancel" x:NBButton2X key:@"\e" action:@selector (cancel:)];
+  allow = [self button:NSLocalizedString(@"Allow", nil) x:NBButtonX key:@"\r" action:@selector (ok:)];
+  [self button:NSLocalizedString(@"Cancel", nil) x:NBButton2X key:@"\e" action:@selector (cancel:)];
   [_panel setInitialFirstResponder:allow];
 }
 
@@ -228,21 +228,21 @@ NBAppName (void)
   [[_panel contentView] addSubview:
       NBLabel (NSMakeRect (textX, height - NBIconTop - NBTitleHeight, textW,
                            NBTitleHeight),
-               [NSString stringWithFormat:@"%@ wants to make changes.",
+               [NSString stringWithFormat:NSLocalizedString(@"%@ wants to make changes.", nil),
                          NBAppName ()],
                [NSFont boldSystemFontOfSize:13])];
   y = height - NBIconTop - NBTitleHeight - NBTitleGap - message;
   text = NBLabel (NSMakeRect (textX, y, textW, message),
                   [NSString stringWithFormat:
-                     owner ? @"Enter your password to allow this: %@."
-                           : @"Enter an administrator's name and password "
-                             @"to allow this: %@.", reason],
+                     owner ? NSLocalizedString(@"Enter your password to allow this: %@.", nil)
+                           : NSLocalizedString(@"Enter an administrator's name and password "
+                             @"to allow this: %@.", nil), reason],
                   nil);
   [[text cell] setWraps:YES];
   [[_panel contentView] addSubview:text];
 
   y -= NBRowGap + NBFieldHeight;
-  label = NBLabel (NSMakeRect (textX, y + 1, NBLabelWidth, 20), @"Name:", nil);
+  label = NBLabel (NSMakeRect (textX, y + 1, NBLabelWidth, 20), NSLocalizedString(@"Name:", nil), nil);
   [label setAlignment:NSRightTextAlignment];
   [[_panel contentView] addSubview:label];
   _name = AUTORELEASE ([[NSTextField alloc]
@@ -255,7 +255,7 @@ NBAppName (void)
   [[_panel contentView] addSubview:_name];
 
   y -= NBRowGap + NBFieldHeight;
-  label = NBLabel (NSMakeRect (textX, y + 1, NBLabelWidth, 20), @"Password:",
+  label = NBLabel (NSMakeRect (textX, y + 1, NBLabelWidth, 20), NSLocalizedString(@"Password:", nil),
                    nil);
   [label setAlignment:NSRightTextAlignment];
   [[_panel contentView] addSubview:label];
@@ -273,8 +273,8 @@ NBAppName (void)
                     [NSFont systemFontOfSize:[NSFont smallSystemFontSize]]);
   [[_panel contentView] addSubview:_error];
 
-  [self button:@"Unlock" x:NBButtonX key:@"\r" action:@selector (ok:)];
-  [self button:@"Cancel" x:NBButton2X key:@"\e" action:@selector (cancel:)];
+  [self button:NSLocalizedString(@"Unlock", nil) x:NBButtonX key:@"\r" action:@selector (ok:)];
+  [self button:NSLocalizedString(@"Cancel", nil) x:NBButton2X key:@"\e" action:@selector (cancel:)];
   [_panel setInitialFirstResponder:([[_name stringValue] length] > 0
                                     ? (NSView *) _password : (NSView *) _name)];
 }
@@ -450,13 +450,13 @@ NBLockImage (BOOL open)
 {
   [_button setImage:NBLockImage (_unlocked)];
   if ([_auth status] == NBAuthorizationUnavailable)
-    [_label setStringValue:@"The settings helper isn't available."];
+    [_label setStringValue:NSLocalizedString(@"The settings helper isn't available.", nil)];
   else if ([_auth status] == NBAuthorizationNotConsole)
-    [_label setStringValue:@"Only the user at the screen can unlock."];
+    [_label setStringValue:NSLocalizedString(@"Only the user at the screen can unlock.", nil)];
   else
     [_label setStringValue:_unlocked
-                           ? @"Click the lock to prevent further changes."
-                           : @"Click the lock to make changes."];
+                           ? NSLocalizedString(@"Click the lock to prevent further changes.", nil)
+                           : NSLocalizedString(@"Click the lock to make changes.", nil)];
 }
 
 @end
