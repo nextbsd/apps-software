@@ -14,6 +14,8 @@ endif
 include $(GNUSTEP_MAKEFILES)/common.make
 
 APP_NAME = Software
+Software_LANGUAGES = English Japanese
+Software_LOCALIZED_RESOURCE_FILES = Localizable.strings
 Software_OBJC_FILES = main.m SWController.m SWCatalog.m SWInstaller.m \
 	SWUpdates.m SWViews.m
 Software_HEADER_FILES = SWController.h SWCatalog.h SWInstaller.h SWUpdates.h SWViews.h

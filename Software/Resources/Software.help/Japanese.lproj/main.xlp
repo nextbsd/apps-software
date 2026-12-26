@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Software Help: the book Help shows for Software (Help → Software
+     Help). The format is XLP; see nextbsd/apps-help's README. Japanese
+     translation, with the same file names, ids and links as ../. -->
+<document>
+<header>
+  <title>ソフトウェア ヘルプ</title>
+</header>
+
+<chapter id="finding-apps" name="アプリを探す" src="finding.xlp" keywords="store featured categories all apps search browse details catalog ストア おすすめ カテゴリ すべてのアプリ 検索 詳細 カタログ"/>
+<chapter id="installing" name="アプリをインストールする" src="installing.xlp" keywords="install build location user this computer network administrator libraries preferences インストール ビルド 場所 ユーザ このコンピュータ ネットワーク 管理者 ライブラリ 環境設定"/>
+<chapter id="installed" name="アプリを開く、削除する" src="installed.xlp" keywords="installed open remove delete trash uninstall インストール済み 開く 削除 ごみ箱 アンインストール"/>
+<chapter id="updates" name="アプリをアップデートする" src="updates.xlp" keywords="update check now update all newest version アップデート 今すぐ確認 すべて更新 最新 バージョン"/>
+<chapter id="trouble" name="うまくいかないとき" src="trouble.xlp" keywords="problem error failed build log cancelled download 問題 エラー 失敗 ビルド ログ 中止 ダウンロード"/>
+</document>
