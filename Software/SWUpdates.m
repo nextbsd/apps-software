@@ -196,7 +196,7 @@ SWCheckOne (NSDictionary *job)
         return SWResult (SWUpdateCurrent, newest, nil);
       if (builtDate == nil)
         return SWResult (SWUpdateUnknown, newest,
-                         @"Software doesn't know when it was built.");
+                         NSLocalizedString(@"Software doesn't know when it was built.", nil));
       return SWResult ([date compare:builtDate] == NSOrderedDescending
                        ? SWUpdateAvailable : SWUpdateCurrent, newest, nil);
     }
@@ -205,20 +205,20 @@ SWCheckOne (NSDictionary *job)
   head = SWRemoteHead (gitURL);
   if (head == nil)
     return SWResult (SWUpdateUnknown, nil,
-                     [NSString stringWithFormat:@"Couldn't reach %@.",
+                     [NSString stringWithFormat:NSLocalizedString(@"Couldn't reach %@.", nil),
                                [app objectForKey:@"Repository"]]);
   newest = [NSDictionary dictionaryWithObject:head forKey:SWUpdateCommitKey];
   if (builtCommit == nil)
     return SWResult (SWUpdateUnknown, newest,
-                     @"Software doesn't know which version it was built "
-                     @"from.");
+                     NSLocalizedString(@"Software doesn't know which version it was built "
+                     @"from.", nil));
   /* A folder of a larger repository changes less often than the
      repository: without GitHub, a new commit may not touch the app. */
   if ([[app objectForKey:@"RepositoryPath"] length] > 0)
     return SWResult ([head isEqual:builtCommit] ? SWUpdateCurrent
                      : SWUpdateUnknown, newest,
                      [head isEqual:builtCommit] ? nil
-                     : @"Its repository changed; maybe not this app.");
+                     : NSLocalizedString(@"Its repository changed; maybe not this app.", nil));
   return SWResult ([head isEqual:builtCommit] ? SWUpdateCurrent
                    : SWUpdateAvailable, newest, nil);
 }

@@ -182,7 +182,7 @@ SWGNUstepScript (void)
 
 - (void)noteInstalled
 {
-  ASSIGN (result, ([NSString stringWithFormat:@"Installed in %@.",
+  ASSIGN (result, ([NSString stringWithFormat:NSLocalizedString(@"Installed in %@.", nil),
                              installedPath]));
   ASSIGN (step, result);
   [self log:[NSString stringWithFormat:@"\n%@\n", result]];
@@ -218,7 +218,7 @@ SWGNUstepScript (void)
                                           contents:[NSData data]
                                         attributes:nil];
   ASSIGN (logFile, [NSFileHandle fileHandleForWritingAtPath:logPath]);
-  [self setStep:[NSString stringWithFormat:@"Preparing to build %@…",
+  [self setStep:[NSString stringWithFormat:NSLocalizedString(@"Preparing to build %@…", nil),
                           [app objectForKey:@"Name"]]
        progress:0.0];
   /* The thread retains self until it's done. */
@@ -328,8 +328,8 @@ SWBuildGate (void)
       if (!waited)
         {
           waited = YES;
-          [self log:@"Waiting for another install to finish.\n"];
-          [self setStep:@"Waiting for another install to finish…"
+          [self log:NSLocalizedString(@"Waiting for another install to finish.\n", nil)];
+          [self setStep:NSLocalizedString(@"Waiting for another install to finish…", nil)
                progress:0.0];
         }
       [NSThread sleepForTimeInterval:0.3];
@@ -343,7 +343,7 @@ SWBuildGate (void)
       [gate unlock];
     }
   else
-    [self fail:@"Cancelled."];
+    [self fail:NSLocalizedString(@"Cancelled.", nil)];
   [lock lock];
   if (cancelled)
     ok = NO;
@@ -385,7 +385,7 @@ SWOtherCPU (void)
 static NSString *
 SWCPUWords (NSString *cpu)
 {
-  return [cpu isEqual:@"aarch64"] ? @"ARM" : @"Intel and AMD";
+  return [cpu isEqual:@"aarch64"] ? @"ARM" : NSLocalizedString(@"Intel and AMD", nil);
 }
 
 /* What NextBSD calls the architecture: the SDK is named by it. */
@@ -515,9 +515,9 @@ SWSysrootPackages (void)
   if ([have isEqual:version] && [fm fileExistsAtPath:root])
     return root;
 
-  [self setStep:[NSString stringWithFormat:@"Getting what's needed to "
+  [self setStep:[NSString stringWithFormat:NSLocalizedString(@"Getting what's needed to "
                           @"build for %@ computers (once for each NextBSD "
-                          @"update)…", SWCPUWords (SWOtherCPU ())]
+                          @"update)…", nil), SWCPUWords (SWOtherCPU ())]
        progress:[self progress]];
   [fm removeItemAtPath:stamp error:NULL];
   [fm removeItemAtPath:root error:NULL];
@@ -572,16 +572,16 @@ SWSysrootPackages (void)
   trackCompiles = NO;
   sdk = [self otherSDK];
   if (sdk == nil)
-    [self log:[NSString stringWithFormat:@"\nCouldn't get NextBSD's "
-                        @"packages for %@ computers to build against.\n",
+    [self log:[NSString stringWithFormat:NSLocalizedString(@"\nCouldn't get NextBSD's "
+                        @"packages for %@ computers to build against.\n", nil),
                         SWCPUWords (other)]];
   else if ([fm createDirectoryAtPath:root withIntermediateDirectories:NO
                           attributes:nil error:NULL]
            && [fm createDirectoryAtPath:stage withIntermediateDirectories:NO
                              attributes:nil error:NULL])
     {
-      [self setStep:[NSString stringWithFormat:@"Building %@ for %@ "
-                              @"computers too…", name, SWCPUWords (other)]
+      [self setStep:[NSString stringWithFormat:NSLocalizedString(@"Building %@ for %@ "
+                              @"computers too…", nil), name, SWCPUWords (other)]
            progress:SWBuildDone];
       [self beginPass:other sdk:sdk];
       ASSIGN (buildRoot, root);
@@ -598,14 +598,14 @@ SWSysrootPackages (void)
                                 stagingDir, stage, SWThisCPU (), other, nil]
            inDirectory:workDir] == 0;
   if (ok)
-    ASSIGN (universalNote, ([NSString stringWithFormat:@" It runs on %@ and "
-                                      @"%@ computers.",
+    ASSIGN (universalNote, ([NSString stringWithFormat:NSLocalizedString(@" It runs on %@ and "
+                                      @"%@ computers.", nil),
                                       SWCPUWords (SWThisCPU ()),
                                       SWCPUWords (other)]));
   else
-    ASSIGN (universalNote, ([NSString stringWithFormat:@" It runs on %@ "
+    ASSIGN (universalNote, ([NSString stringWithFormat:NSLocalizedString(@" It runs on %@ "
                                       @"computers only: it couldn't be built "
-                                      @"for %@ ones (the log says why).",
+                                      @"for %@ ones (the log says why).", nil),
                                       SWCPUWords (SWThisCPU ()),
                                       SWCPUWords (other)]));
   [self log:[NSString stringWithFormat:@"\n%@\n", universalNote]];
@@ -646,7 +646,7 @@ SWSysrootPackages (void)
       NSString *libDir;
       double share = (SWLibrariesDone - SWCloneDone) / [libraries count];
 
-      [self setStep:[NSString stringWithFormat:@"Building %@, which %@ needs…",
+      [self setStep:[NSString stringWithFormat:NSLocalizedString(@"Building %@, which %@ needs…", nil),
                               libName, name]
            progress:SWCloneDone + share * i];
       if ([[library objectForKey:@"GitURL"]
@@ -659,7 +659,7 @@ SWSysrootPackages (void)
           if (![self clone:library into:libDir])
             {
               [self fail:[NSString stringWithFormat:
-                                     @"Couldn't download %@, which %@ needs.",
+                                     NSLocalizedString(@"Couldn't download %@, which %@ needs.", nil),
                                    libName, name]];
               return NO;
             }
@@ -677,8 +677,8 @@ SWSysrootPackages (void)
                    entry:library])
         {
           [self fail:[NSString stringWithFormat:
-                                 @"Couldn't build %@, which %@ needs. "
-                               @"The log has the details.", libName, name]];
+                                 NSLocalizedString(@"Couldn't build %@, which %@ needs. "
+                               @"The log has the details.", nil), libName, name]];
           return NO;
         }
     }
@@ -691,31 +691,31 @@ SWSysrootPackages (void)
   if (![self configureIfNeeded:directory])
     {
       [self fail:[NSString stringWithFormat:
-                             @"%@'s configure script failed. The log has "
-                           @"the details.", name]];
+                             NSLocalizedString(@"%@'s configure script failed. The log has "
+                           @"the details.", nil), name]];
       return NO;
     }
 
-  [self setStep:[NSString stringWithFormat:@"Building %@…", name]
+  [self setStep:[NSString stringWithFormat:NSLocalizedString(@"Building %@…", nil), name]
        progress:([libraries count] > 0 ? SWLibrariesDone : SWCloneDone)];
   trackCompiles = YES;
   if (![self make:[NSArray arrayWithObject:@"all"] in:directory entry:app])
     {
       [self fail:[NSString stringWithFormat:
-                             @"%@ didn't build. The log has the details.",
+                             NSLocalizedString(@"%@ didn't build. The log has the details.", nil),
                            name]];
       return NO;
     }
 
   trackCompiles = NO;
-  [self setStep:[NSString stringWithFormat:@"Installing %@…", name]
+  [self setStep:[NSString stringWithFormat:NSLocalizedString(@"Installing %@…", nil), name]
        progress:SWBuildDone];
   if (![self make:[NSArray arrayWithObject:@"install"] in:directory
             entry:app])
     {
       [self fail:[NSString stringWithFormat:
-                             @"%@ built, but didn't install. The log has "
-                           @"the details.", name]];
+                             NSLocalizedString(@"%@ built, but didn't install. The log has "
+                           @"the details.", nil), name]];
       return NO;
     }
 
@@ -740,11 +740,11 @@ SWSysrootPackages (void)
   if (![[NSFileManager defaultManager] fileExistsAtPath:bundle])
     {
       [self fail:[NSString stringWithFormat:
-                             @"%@ built, but installed no %@.app. The "
-                           @"log says where it went.", name, appName]];
+                             NSLocalizedString(@"%@ built, but installed no %@.app. The "
+                           @"log says where it went.", nil), name, appName]];
       return NO;
     }
-  [self setStep:[NSString stringWithFormat:@"Installing %@…", name]
+  [self setStep:[NSString stringWithFormat:NSLocalizedString(@"Installing %@…", nil), name]
        progress:SWBuildDone];
   if (script == nil
       || [self runTool:[NSArray arrayWithObjects:@"/bin/sh", script, staged,
@@ -752,8 +752,8 @@ SWSysrootPackages (void)
            inDirectory:workDir] != 0)
     {
       [self fail:[NSString stringWithFormat:
-                             @"%@ built, but couldn't be put in your "
-                           @"Applications folder. The log has the details.",
+                             NSLocalizedString(@"%@ built, but couldn't be put in your "
+                           @"Applications folder. The log has the details.", nil),
                            name]];
       return NO;
     }
@@ -772,8 +772,8 @@ SWSysrootPackages (void)
   if ([home length] < 2 || [home hasPrefix:@"/System"])
     {
       [self fail:[NSString stringWithFormat:
-                             @"Won't install into %@: it isn't a home folder "
-                           @"Software may write to.", home]];
+                             NSLocalizedString(@"Won't install into %@: it isn't a home folder "
+                           @"Software may write to.", nil), home]];
       return NO;
     }
 
@@ -785,14 +785,14 @@ SWSysrootPackages (void)
   if (path == NULL || mkdtemp (path) == NULL)
     {
       free (path);
-      [self fail:@"Couldn't make a folder to build in."];
+      [self fail:NSLocalizedString(@"Couldn't make a folder to build in.", nil)];
       return NO;
     }
   ASSIGN (workDir, [[NSFileManager defaultManager]
                      stringWithFileSystemRepresentation:path
                                                  length:strlen (path)]);
   free (path);
-  [self log:[NSString stringWithFormat:@"Building %@ (%@) in %@\n", name,
+  [self log:[NSString stringWithFormat:NSLocalizedString(@"Building %@ (%@) in %@\n", nil), name,
                       [app objectForKey:@"GitURL"], workDir]];
   /* Everything installs into a staging folder in the build folder (which
      mkdtemp made the user's, 0700). SettingsHelper copies it into place
@@ -803,17 +803,17 @@ SWSysrootPackages (void)
                                                   attributes:nil
                                                        error:NULL])
     {
-      [self fail:@"Couldn't make a folder to install into."];
+      [self fail:NSLocalizedString(@"Couldn't make a folder to install into.", nil)];
       return NO;
     }
 
-  [self setStep:[NSString stringWithFormat:@"Downloading %@…", name]
+  [self setStep:[NSString stringWithFormat:NSLocalizedString(@"Downloading %@…", nil), name]
        progress:0.02];
   source = [workDir stringByAppendingPathComponent:@"source"];
   if (![self clone:app into:source])
     {
       [self fail:[NSString stringWithFormat:
-                             @"Couldn't download %@ from %@.", name,
+                             NSLocalizedString(@"Couldn't download %@ from %@.", nil), name,
                            [app objectForKey:@"Repository"]]];
       return NO;
     }
@@ -828,9 +828,9 @@ SWSysrootPackages (void)
     return NO;
   if (passCPU != nil && [self thisArchitectureOnly])
     {
-      ASSIGN (universalNote, ([NSString stringWithFormat:@" It runs on %@ "
+      ASSIGN (universalNote, ([NSString stringWithFormat:NSLocalizedString(@" It runs on %@ "
                                         @"computers: it's built for this "
-                                        @"kind only.",
+                                        @"kind only.", nil),
                                         SWCPUWords (SWThisCPU ())]));
       [self log:[NSString stringWithFormat:@"\n%@\n", universalNote]];
     }
@@ -848,16 +848,16 @@ SWSysrootPackages (void)
       if (![[NSFileManager defaultManager] fileExistsAtPath:staged])
         {
           [self fail:[NSString stringWithFormat:
-                                 @"%@ built, but installed no %@.app. The "
-                               @"log says where it went.", name, appName]];
+                                 NSLocalizedString(@"%@ built, but installed no %@.app. The "
+                               @"log says where it went.", nil), name, appName]];
           return NO;
         }
       ASSIGN (installedPath, [SWLocationPath (location)
                                stringByAppendingPathComponent:
                                  [appName stringByAppendingPathExtension:@"app"]]);
       ASSIGN (result, ([NSString stringWithFormat:
-                                   @"Built. Installing it for %@ needs an "
-                                 @"administrator.%@", SWLocationName (location),
+                                   NSLocalizedString(@"Built. Installing it for %@ needs an "
+                                 @"administrator.%@", nil), SWLocationName (location),
                                  universalNote != nil ? universalNote : @""]));
       [self log:[NSString stringWithFormat:@"\n%@\n", result]];
       [self setStep:result progress:SWBuildDone];
@@ -871,13 +871,13 @@ SWSysrootPackages (void)
   if (![[NSFileManager defaultManager] fileExistsAtPath:product])
     {
       [self fail:[NSString stringWithFormat:
-                             @"%@ installed, but there's no %@.app in "
-                           @"~/Applications. The log says where it went.",
+                             NSLocalizedString(@"%@ installed, but there's no %@.app in "
+                           @"~/Applications. The log says where it went.", nil),
                            name, appName]];
       return NO;
     }
   ASSIGN (installedPath, product);
-  ASSIGN (result, ([NSString stringWithFormat:@"Installed in %@.%@",
+  ASSIGN (result, ([NSString stringWithFormat:NSLocalizedString(@"Installed in %@.%@", nil),
                              [product stringByAbbreviatingWithTildeInPath],
                              universalNote != nil ? universalNote : @""]));
   /* Nothing is left to copy: the build folder can go. */
@@ -1023,7 +1023,7 @@ SWSysrootPackages (void)
     [t launch];
   NS_HANDLER
     {
-      [self log:[NSString stringWithFormat:@"Couldn't run it: %@\n",
+      [self log:[NSString stringWithFormat:NSLocalizedString(@"Couldn't run it: %@\n", nil),
                           [localException reason]]];
       [lock lock];
       DESTROY (task);
@@ -1081,7 +1081,7 @@ SWSysrootPackages (void)
     status = -1;
   [lock unlock];
   if (status != 0)
-    [self log:[NSString stringWithFormat:@"(exit status %d)\n", status]];
+    [self log:[NSString stringWithFormat:NSLocalizedString(@"(exit status %d)\n", nil), status]];
   return status;
 }
 
@@ -1131,7 +1131,7 @@ SWSysrootPackages (void)
   ASSIGN (builtCommit, [fields objectAtIndex:0]);
   ASSIGN (builtCommitDate, [NSDate dateWithTimeIntervalSince1970:
                                      [[fields objectAtIndex:1] doubleValue]]);
-  [self log:[NSString stringWithFormat:@"Commit %@\n", builtCommit]];
+  [self log:[NSString stringWithFormat:NSLocalizedString(@"Commit %@\n", nil), builtCommit]];
 }
 
 - (BOOL)make:(NSArray *)targets
@@ -1246,11 +1246,11 @@ SWSysrootPackages (void)
   wasCancelled = cancelled;
   [lock unlock];
   if (wasCancelled)
-    reason = @"Cancelled.";
+    reason = NSLocalizedString(@"Cancelled.", nil);
   ASSIGN (result, reason);
   [self log:[NSString stringWithFormat:@"\n%@\n", reason]];
   if (workDir != nil && !wasCancelled)
-    [self log:[NSString stringWithFormat:@"The build folder is kept at %@.\n",
+    [self log:[NSString stringWithFormat:NSLocalizedString(@"The build folder is kept at %@.\n", nil),
                         workDir]];
   [self setStep:reason progress:[self progress]];
 }

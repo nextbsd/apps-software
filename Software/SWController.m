@@ -5,6 +5,9 @@
 
 #import "SWController.h"
 #import "SWViews.h"
+
+/* Marks text that is localized where it is used (extract-strings.py). */
+#define NBMark(s) s
 #import "NBAuthorization.h"
 #import "NBAuthorizationPanel.h"
 #import "NBSettingsHelper.h"
@@ -100,7 +103,7 @@ static NSString *
 SWListedInText (NSString *listedIn)
 {
   if ([listedIn isEqual:@"Build.app"])
-    return @"Gershwin Build.app's catalog";
+    return NSLocalizedString(@"Gershwin Build.app's catalog", nil);
   return listedIn;
 }
 
@@ -146,7 +149,8 @@ SWTable (NSScrollView *scroll, NSArray *columns, id owner)
       NSTableColumn *column = AUTORELEASE ([[NSTableColumn alloc]
           initWithIdentifier:[columns objectAtIndex:i]]);
 
-      [[column headerCell] setStringValue:[columns objectAtIndex:i + 1]];
+      [[column headerCell] setStringValue:
+                             NSLocalizedString ([columns objectAtIndex:i + 1], nil)];
       [column setWidth:[[columns objectAtIndex:i + 2] floatValue]];
       [column setEditable:NO];
       [[column dataCell] setEditable:NO];
@@ -275,10 +279,10 @@ SWTable (NSScrollView *scroll, NSArray *columns, id owner)
   while ((installer = [e nextObject]) != nil)
     busy = busy || [installer isRunning];
   if (busy
-      && NSRunAlertPanel (@"Quit Software?",
-                          @"An app is still being installed. Quitting stops "
-                          @"its build.",
-                          @"Keep Installing", @"Quit", nil)
+      && NSRunAlertPanel (NSLocalizedString(@"Quit Software?", nil),
+                          NSLocalizedString(@"An app is still being installed. Quitting stops "
+                          @"its build.", nil),
+                          NSLocalizedString(@"Keep Installing", nil), NSLocalizedString(@"Quit", nil), nil)
          == NSAlertDefaultReturn)
     return NSTerminateCancel;
   e = [installers objectEnumerator];
@@ -434,12 +438,12 @@ SWTable (NSScrollView *scroll, NSArray *columns, id owner)
   if ([catalog isNextBSDAppName:[app objectForKey:@"AppName"]]
       && ![catalog isInstalled:app])
     {
-      NSRunAlertPanel (@"Can't Install",
+      NSRunAlertPanel (NSLocalizedString(@"Can't Install", nil),
                        [NSString stringWithFormat:
-                                   @"%@ builds %@.app, the name of an app "
+                                   NSLocalizedString(@"%@ builds %@.app, the name of an app "
                                  @"NextBSD comes with. Installing it would "
                                  @"take that app's place, so Software "
-                                 @"doesn't.",
+                                 @"doesn't.", nil),
                                  [app objectForKey:@"Name"],
                                  [app objectForKey:@"AppName"]],
                        @"OK", nil, nil);
@@ -447,17 +451,17 @@ SWTable (NSScrollView *scroll, NSArray *columns, id owner)
     }
   if ([[NSFileManager defaultManager] fileExistsAtPath:bundle]
       && ![catalog isInstalled:app]
-      && NSRunAlertPanel (@"Replace It?",
+      && NSRunAlertPanel (NSLocalizedString(@"Replace It?", nil),
                           [NSString stringWithFormat:
-                                      @"There's already a %@.app in "
+                                      NSLocalizedString(@"There's already a %@.app in "
                                     @"%@ that Software didn't "
                                     @"install for %@. Installing %@ "
-                                    @"replaces it.",
+                                    @"replaces it.", nil),
                                     [app objectForKey:@"AppName"],
                                     SWLocationDisplayPath (location),
                                     [app objectForKey:@"Name"],
                                     [app objectForKey:@"Name"]],
-                          @"Cancel", @"Replace", nil)
+                          NSLocalizedString(@"Cancel", nil), NSLocalizedString(@"Replace", nil), nil)
          == NSAlertDefaultReturn)
     return;
   for (i = 0; i < [requires count]; i++)
@@ -477,14 +481,14 @@ SWTable (NSScrollView *scroll, NSArray *columns, id owner)
   [installer start];
   [self setStatus:[NSString stringWithFormat:
                               [catalog isInstalled:app]
-                              ? @"Updating %@ %@…"
-                              : @"Installing %@ %@…",
+                              ? NSLocalizedString(@"Updating %@ %@…", nil)
+                              : NSLocalizedString(@"Installing %@ %@…", nil),
                             [app objectForKey:@"Name"],
                             location == SWLocationLocal
-                            ? @"for this computer"
+                            ? NSLocalizedString(@"for this computer", nil)
                             : location == SWLocationNetwork
-                            ? @"for the network"
-                            : @"for you"]];
+                            ? NSLocalizedString(@"for the network", nil)
+                            : NSLocalizedString(@"for you", nil)]];
   /* The Install button is in the detail: not from inside its action. */
   [self performSelector:@selector (showDetail) withObject:nil afterDelay:0];
 }
@@ -534,8 +538,8 @@ SWTable (NSScrollView *scroll, NSArray *columns, id owner)
     return;
   if (![catalog canRemoveApp:app])
     {
-      NSRunAlertPanel (@"Software",
-                       @"%@ comes with NextBSD and can't be removed.",
+      NSRunAlertPanel (NSLocalizedString(@"Software", nil),
+                       NSLocalizedString(@"%@ comes with NextBSD and can't be removed.", nil),
                        @"OK", nil, nil, name);
       return;
     }
@@ -552,17 +556,17 @@ SWTable (NSScrollView *scroll, NSArray *columns, id owner)
 
         if ([[installers objectForKey:[app objectForKey:@"Identifier"]] isRunning])
           return;
-        if (NSRunAlertPanel ([NSString stringWithFormat:@"Remove %@?", name],
-                             @"%@ is removed from %@ for everyone on this "
-                             @"computer. Their documents and preferences stay.",
-                             @"Remove", @"Cancel", nil, name,
+        if (NSRunAlertPanel ([NSString stringWithFormat:NSLocalizedString(@"Remove %@?", nil), name],
+                             NSLocalizedString(@"%@ is removed from %@ for everyone on this "
+                             @"computer. Their documents and preferences stay.", nil),
+                             NSLocalizedString(@"Remove", nil), NSLocalizedString(@"Cancel", nil), nil, name,
                              SWLocationDisplayPath (where))
             != NSAlertDefaultReturn)
           return;
         auth = [NBAuthorization authorizationWithRight:SWSoftwareRight];
         if (![NBAuthorizationPanel obtainAuthorization:auth
                                                 reason:[NSString stringWithFormat:
-                                                                   @"remove %@", name]
+                                                                   NSLocalizedString(@"remove %@", nil), name]
                                              forWindow:window])
           return;
         status = [NBSettingsHelper removeSoftware:
@@ -571,14 +575,14 @@ SWTable (NSScrollView *scroll, NSArray *columns, id owner)
                                     authorization:auth];
         if (status != NBAuthorizationOK)
           {
-            NSRunAlertPanel (@"Software", @"%@ couldn't be removed: %@",
+            NSRunAlertPanel (NSLocalizedString(@"Software", nil), NSLocalizedString(@"%@ couldn't be removed: %@", nil),
                              @"OK", nil, nil, name,
                              [NBAuthorization messageForStatus:status]);
             return;
           }
         [catalog forgetApp:app];
         [updates markCurrent:[app objectForKey:@"Identifier"]];
-        [self setStatus:[NSString stringWithFormat:@"%@ was removed.", name]];
+        [self setStatus:[NSString stringWithFormat:NSLocalizedString(@"%@ was removed.", nil), name]];
         [sourceList reloadData];
         if ([[route objectForKey:@"View"] isEqual:@"List"])
           {
@@ -593,20 +597,20 @@ SWTable (NSScrollView *scroll, NSArray *columns, id owner)
   /* not while it's being built (a finished installer stays for its log) */
   if ([[installers objectForKey:[app objectForKey:@"Identifier"]] isRunning])
     return;
-  if (NSRunAlertPanel ([NSString stringWithFormat:@"Remove %@?", name],
-                       @"%@ is moved to the Trash. Your documents and its "
-                       @"preferences stay.",
-                       @"Move to Trash", @"Cancel", nil, name)
+  if (NSRunAlertPanel ([NSString stringWithFormat:NSLocalizedString(@"Remove %@?", nil), name],
+                       NSLocalizedString(@"%@ is moved to the Trash. Your documents and its "
+                       @"preferences stay.", nil),
+                       NSLocalizedString(@"Move to Trash", nil), NSLocalizedString(@"Cancel", nil), nil, name)
       != NSAlertDefaultReturn)
     return;
   if (![catalog removeApp:app error:&why])
     {
-      NSRunAlertPanel (@"Software", @"%@ couldn't be removed. %@",
+      NSRunAlertPanel (NSLocalizedString(@"Software", nil), NSLocalizedString(@"%@ couldn't be removed. %@", nil),
                        @"OK", nil, nil, name, why ?: @"");
       return;
     }
   [updates markCurrent:[app objectForKey:@"Identifier"]];
-  [self setStatus:[NSString stringWithFormat:@"%@ was moved to the Trash.",
+  [self setStatus:[NSString stringWithFormat:NSLocalizedString(@"%@ was moved to the Trash.", nil),
                             name]];
   [sourceList reloadData];
   if ([[route objectForKey:@"View"] isEqual:@"List"])
@@ -671,14 +675,14 @@ SWTable (NSScrollView *scroll, NSArray *columns, id owner)
                     styleMask:NSTitledWindowMask | NSClosableWindowMask
                       backing:NSBackingStoreBuffered
                         defer:YES];
-      [prefsPanel setTitle:@"Software Preferences"];
+      [prefsPanel setTitle:NSLocalizedString(@"Software Preferences", nil)];
       [prefsPanel setReleasedWhenClosed:NO];
       content = [prefsPanel contentView];
       box = AUTORELEASE ([[NSBox alloc]
                            initWithFrame:NSMakeRect (SWPad, boxY,
                                                      panelW - 2 * SWPad,
                                                      boxH)]);
-      [box setTitle:@"Install new apps for"];
+      [box setTitle:NSLocalizedString(@"Install new apps for", nil)];
       [content addSubview:box];
       prototype = AUTORELEASE ([[NSButtonCell alloc] init]);
       [prototype setButtonType:NSRadioButton];
@@ -694,14 +698,14 @@ SWTable (NSScrollView *scroll, NSArray *columns, id owner)
       [prefsMatrix setCellSize:NSMakeSize (matrixW, rowH)];
       for (i = 0; i < (int) SWLocationsOffered (); i++)
         {
-          NSString *who = i == SWLocationUser ? @"just you"
-            : (i == SWLocationLocal ? @"every user of this computer"
-               : @"every computer that shares it");
+          NSString *who = i == SWLocationUser ? NSLocalizedString(@"just you", nil)
+            : (i == SWLocationLocal ? NSLocalizedString(@"every user of this computer", nil)
+               : NSLocalizedString(@"every computer that shares it", nil));
           NSString *detail = [NSString stringWithFormat:@"%@ · %@%@",
                                        SWLocationDisplayPath ((SWLocation) i),
                                        who,
                                        SWLocationNeedsAdmin ((SWLocation) i)
-                                         ? @"\nNeeds an administrator" : @""];
+                                         ? NSLocalizedString(@"\nNeeds an administrator", nil) : @""];
 
           [[prefsMatrix cellAtRow:i column:0]
             setTitle:SWLocationName ((SWLocation) i)];
@@ -715,10 +719,10 @@ SWTable (NSScrollView *scroll, NSArray *columns, id owner)
       [prefsMatrix setTarget:self];
       [prefsMatrix setAction:@selector (defaultLocationChanged:)];
       [[box contentView] addSubview:prefsMatrix];
-      note = @"You can still choose a different place on each app's "
+      note = NSLocalizedString(@"You can still choose a different place on each app's "
         @"Install pop-up. This computer and Network ask an administrator "
         @"to approve each install and removal. Network is offered when "
-        @"this computer is joined to a server.";
+        @"this computer is joined to a server.", nil);
       [content addSubview:SWWrappingLabel (NSMakeRect (SWPad, SWBottomMargin,
                                                        panelW - 2 * SWPad,
                                                        noteH), note,
@@ -780,15 +784,15 @@ SWTable (NSScrollView *scroll, NSArray *columns, id owner)
 
   if (![NBAuthorizationPanel obtainAuthorization:auth
                                           reason:[NSString stringWithFormat:
-                                                             @"install %@ for %@",
+                                                             NSLocalizedString(@"install %@ for %@", nil),
                                                            name,
                                                            [SWLocationName (where)
                                                              lowercaseString]]
                                        forWindow:window])
     {
       [installer failAfterBuild:[NSString stringWithFormat:
-                                            @"Not installed: installing for %@ "
-                                          @"needs an administrator's approval.",
+                                            NSLocalizedString(@"Not installed: installing for %@ "
+                                          @"needs an administrator's approval.", nil),
                                           SWLocationName (where)]];
       [installer removeStaging];
       return;
@@ -801,8 +805,8 @@ SWTable (NSScrollView *scroll, NSArray *columns, id owner)
     [installer noteInstalled];
   else
     [installer failAfterBuild:[NSString stringWithFormat:
-                                          @"Built, but it couldn't be copied "
-                                        @"into %@: %@",
+                                          NSLocalizedString(@"Built, but it couldn't be copied "
+                                        @"into %@: %@", nil),
                                         SWLocationDisplayPath (where),
                                         [NBAuthorization messageForStatus:status]]];
 }
@@ -822,7 +826,7 @@ SWTable (NSScrollView *scroll, NSArray *columns, id owner)
     }
   [catalog rescanInstalled];
   if ([installer succeeded])
-    [self setStatus:[NSString stringWithFormat:@"%@ is installed. %@", name,
+    [self setStatus:[NSString stringWithFormat:NSLocalizedString(@"%@ is installed. %@", nil), name,
                               [installer result]]];
   else
     [self setStatus:[NSString stringWithFormat:@"%@: %@", name,
@@ -849,7 +853,7 @@ SWTable (NSScrollView *scroll, NSArray *columns, id owner)
       [list addObject:[[catalog apps] objectAtIndex:i]];
   [updates checkApps:list catalog:catalog];
   if (sender != nil)
-    [self setStatus:@"Checking for updates…"];
+    [self setStatus:NSLocalizedString(@"Checking for updates…", nil)];
   if ([[route objectForKey:@"View"] isEqual:@"Updates"])
     [self show];
 }
@@ -859,10 +863,10 @@ SWTable (NSScrollView *scroll, NSArray *columns, id owner)
   NSUInteger n = [[checker identifiersWithUpdates] count];
 
   [sourceList reloadData];
-  [self setStatus:n == 0 ? @"Your apps are up to date."
+  [self setStatus:n == 0 ? NSLocalizedString(@"Your apps are up to date.", nil)
                   : [NSString stringWithFormat:
-                                n == 1 ? @"An update is available."
-                              : @"%lu updates are available.",
+                                n == 1 ? NSLocalizedString(@"An update is available.", nil)
+                              : NSLocalizedString(@"%lu updates are available.", nil),
                               (unsigned long) n]];
   if ([[route objectForKey:@"View"] isEqual:@"Updates"])
     [self show];
@@ -924,7 +928,7 @@ SWTable (NSScrollView *scroll, NSArray *columns, id owner)
       for (i = 0; i < [users count]; i++)
         [names addObject:[[users objectAtIndex:i] objectForKey:@"Name"]];
       return [names count] > 0 ? [names componentsJoinedByString:@", "]
-        : @"No catalog app yet";
+        : NSLocalizedString(@"No catalog app yet", nil);
     }
   if (table == updatesTable)
     {
@@ -936,7 +940,7 @@ SWTable (NSScrollView *scroll, NSArray *columns, id owner)
         return [installers objectForKey:[item objectForKey:@"Identifier"]]
           && [[installers objectForKey:[item objectForKey:@"Identifier"]]
                isRunning]
-          ? [NSString stringWithFormat:@"%@  (updating…)",
+          ? [NSString stringWithFormat:NSLocalizedString(@"%@  (updating…)", nil),
                       [item objectForKey:@"Name"]]
           : [item objectForKey:@"Name"];
       r = [[updates results] objectForKey:[item objectForKey:@"Identifier"]];
@@ -956,7 +960,7 @@ SWTable (NSScrollView *scroll, NSArray *columns, id owner)
                         attributesOfItemAtPath:exe error:NULL]
                        fileModificationDate];
               if (date != nil)
-                return [NSString stringWithFormat:@"built %@",
+                return [NSString stringWithFormat:NSLocalizedString(@"built %@", nil),
                                  [date descriptionWithCalendarFormat:
                                          @"%b %e, %Y" timeZone:nil
                                                               locale:nil]];
@@ -1164,54 +1168,54 @@ SWTable (NSScrollView *scroll, NSArray *columns, id owner)
 
 - (void)buildMenu
 {
-  NSMenu *menu = AUTORELEASE ([[NSMenu alloc] initWithTitle:@"Software"]);
-  NSMenu *edit = AUTORELEASE ([[NSMenu alloc] initWithTitle:@"Edit"]);
-  NSMenu *store = AUTORELEASE ([[NSMenu alloc] initWithTitle:@"Store"]);
-  NSMenu *windows = AUTORELEASE ([[NSMenu alloc] initWithTitle:@"Window"]);
+  NSMenu *menu = AUTORELEASE ([[NSMenu alloc] initWithTitle:NSLocalizedString(@"Software", nil)]);
+  NSMenu *edit = AUTORELEASE ([[NSMenu alloc] initWithTitle:NSLocalizedString(@"Edit", nil)]);
+  NSMenu *store = AUTORELEASE ([[NSMenu alloc] initWithTitle:NSLocalizedString(@"Store", nil)]);
+  NSMenu *windows = AUTORELEASE ([[NSMenu alloc] initWithTitle:NSLocalizedString(@"Window", nil)]);
   id<NSMenuItem> item;
 
-  [menu addItemWithTitle:@"About Software"
+  [menu addItemWithTitle:NSLocalizedString(@"About Software", nil)
                   action:@selector (orderFrontStandardAboutPanel:)
            keyEquivalent:@""];
-  [menu addItemWithTitle:@"Preferences…"
+  [menu addItemWithTitle:NSLocalizedString(@"Preferences…", nil)
                   action:@selector (showPreferences:)
            keyEquivalent:@","];
 
-  item = [menu addItemWithTitle:@"Edit" action:NULL keyEquivalent:@""];
-  [edit addItemWithTitle:@"Cut" action:@selector (cut:) keyEquivalent:@"x"];
-  [edit addItemWithTitle:@"Copy" action:@selector (copy:) keyEquivalent:@"c"];
-  [edit addItemWithTitle:@"Paste" action:@selector (paste:) keyEquivalent:@"v"];
-  [edit addItemWithTitle:@"Select All" action:@selector (selectAll:)
+  item = [menu addItemWithTitle:NSLocalizedString(@"Edit", nil) action:NULL keyEquivalent:@""];
+  [edit addItemWithTitle:NSLocalizedString(@"Cut", nil) action:@selector (cut:) keyEquivalent:@"x"];
+  [edit addItemWithTitle:NSLocalizedString(@"Copy", nil) action:@selector (copy:) keyEquivalent:@"c"];
+  [edit addItemWithTitle:NSLocalizedString(@"Paste", nil) action:@selector (paste:) keyEquivalent:@"v"];
+  [edit addItemWithTitle:NSLocalizedString(@"Select All", nil) action:@selector (selectAll:)
            keyEquivalent:@"a"];
   [menu setSubmenu:edit forItem:item];
 
-  item = [menu addItemWithTitle:@"Store" action:NULL keyEquivalent:@""];
-  [store addItemWithTitle:@"Featured" action:@selector (showFeatured:)
+  item = [menu addItemWithTitle:NSLocalizedString(@"Store", nil) action:NULL keyEquivalent:@""];
+  [store addItemWithTitle:NSLocalizedString(@"Featured", nil) action:@selector (showFeatured:)
             keyEquivalent:@"1"];
-  [store addItemWithTitle:@"Categories" action:@selector (showCategories:)
+  [store addItemWithTitle:NSLocalizedString(@"Categories", nil) action:@selector (showCategories:)
             keyEquivalent:@"2"];
-  [store addItemWithTitle:@"Installed" action:@selector (showInstalled:)
+  [store addItemWithTitle:NSLocalizedString(@"Installed", nil) action:@selector (showInstalled:)
             keyEquivalent:@"3"];
-  [store addItemWithTitle:@"Updates" action:@selector (showUpdates:)
+  [store addItemWithTitle:NSLocalizedString(@"Updates", nil) action:@selector (showUpdates:)
             keyEquivalent:@"4"];
-  [store addItemWithTitle:@"Back" action:@selector (back:) keyEquivalent:@"["];
-  [store addItemWithTitle:@"Forward" action:@selector (forward:)
+  [store addItemWithTitle:NSLocalizedString(@"Back", nil) action:@selector (back:) keyEquivalent:@"["];
+  [store addItemWithTitle:NSLocalizedString(@"Forward", nil) action:@selector (forward:)
             keyEquivalent:@"]"];
-  [store addItemWithTitle:@"Search" action:@selector (findApps:)
+  [store addItemWithTitle:NSLocalizedString(@"Search", nil) action:@selector (findApps:)
             keyEquivalent:@"f"];
   [menu setSubmenu:store forItem:item];
 
-  item = [menu addItemWithTitle:@"Window" action:NULL keyEquivalent:@""];
-  [windows addItemWithTitle:@"Minimize"
+  item = [menu addItemWithTitle:NSLocalizedString(@"Window", nil) action:NULL keyEquivalent:@""];
+  [windows addItemWithTitle:NSLocalizedString(@"Minimize", nil)
                      action:@selector (performMiniaturize:)
               keyEquivalent:@"m"];
-  [windows addItemWithTitle:@"Close"
+  [windows addItemWithTitle:NSLocalizedString(@"Close", nil)
                      action:@selector (performClose:)
               keyEquivalent:@"w"];
   [menu setSubmenu:windows forItem:item];
   [NSApp setWindowsMenu:windows];
-  [menu addItemWithTitle:@"Hide" action:@selector (hide:) keyEquivalent:@"h"];
-  [menu addItemWithTitle:@"Quit" action:@selector (terminate:) keyEquivalent:@"q"];
+  [menu addItemWithTitle:NSLocalizedString(@"Hide", nil) action:@selector (hide:) keyEquivalent:@"h"];
+  [menu addItemWithTitle:NSLocalizedString(@"Quit", nil) action:@selector (terminate:) keyEquivalent:@"q"];
   [NSApp setMainMenu:menu];
 }
 
@@ -1223,12 +1227,12 @@ SWTable (NSScrollView *scroll, NSArray *columns, id owner)
   SWSourceItem *item;
   NSUInteger i;
 
-  [items addObject:[SWSourceItem itemWithKey:@"store" title:@"Store" icon:nil]];
-  [items addObject:[SWSourceItem itemWithKey:@"featured" title:@"Featured"
+  [items addObject:[SWSourceItem itemWithKey:@"store" title:NSLocalizedString(@"Store", nil) icon:nil]];
+  [items addObject:[SWSourceItem itemWithKey:@"featured" title:NSLocalizedString(@"Featured", nil)
                                         icon:SWGlyph (@"star", 16, nil)]];
-  [items addObject:[SWSourceItem itemWithKey:@"all" title:@"All Apps"
+  [items addObject:[SWSourceItem itemWithKey:@"all" title:NSLocalizedString(@"All Apps", nil)
                                         icon:SWGlyph (@"all", 16, nil)]];
-  item = [SWSourceItem itemWithKey:@"categories" title:@"Categories"
+  item = [SWSourceItem itemWithKey:@"categories" title:NSLocalizedString(@"Categories", nil)
                               icon:SWGlyph (@"grid", 16, nil)];
   for (i = 0; i < [names count]; i++)
     {
@@ -1237,21 +1241,21 @@ SWTable (NSScrollView *scroll, NSArray *columns, id owner)
       [categories addObject:
                     [SWSourceItem itemWithKey:[@"category:"
                                                 stringByAppendingString:name]
-                                        title:name
+                                        title:SWCategoryTitle (name)
                                          icon:SWCategoryIcon (name, 16)]];
     }
   item->children = [categories copy];
   categoriesItem = item;
   [items addObject:item];
-  [items addObject:[SWSourceItem itemWithKey:@"computer" title:@"This Computer"
+  [items addObject:[SWSourceItem itemWithKey:@"computer" title:NSLocalizedString(@"This Computer", nil)
                                         icon:nil]];
-  [items addObject:[SWSourceItem itemWithKey:@"installed" title:@"Installed"
+  [items addObject:[SWSourceItem itemWithKey:@"installed" title:NSLocalizedString(@"Installed", nil)
                                         icon:SWGlyph (@"disk", 16, nil)]];
-  [items addObject:[SWSourceItem itemWithKey:@"updates" title:@"Updates"
+  [items addObject:[SWSourceItem itemWithKey:@"updates" title:NSLocalizedString(@"Updates", nil)
                                         icon:SWGlyph (@"update", 16, nil)]];
-  [items addObject:[SWSourceItem itemWithKey:@"catalog" title:@"Catalog"
+  [items addObject:[SWSourceItem itemWithKey:@"catalog" title:NSLocalizedString(@"Catalog", nil)
                                         icon:nil]];
-  [items addObject:[SWSourceItem itemWithKey:@"libraries" title:@"Libraries"
+  [items addObject:[SWSourceItem itemWithKey:@"libraries" title:NSLocalizedString(@"Libraries", nil)
                                         icon:SWGlyph (@"books", 16, nil)]];
   sourceItems = [items copy];
 }
@@ -1288,7 +1292,7 @@ SWTable (NSScrollView *scroll, NSArray *columns, id owner)
                           | NSMiniaturizableWindowMask | NSResizableWindowMask
                   backing:NSBackingStoreBuffered
                     defer:NO];
-  [window setTitle:@"Software"];
+  [window setTitle:NSLocalizedString(@"Software", nil)];
   [window setReleasedWhenClosed:NO];
   [window setMinSize:NSMakeSize (760, 520)];
   [window setFrameAutosaveName:@"Software"];
@@ -1305,25 +1309,42 @@ SWTable (NSScrollView *scroll, NSArray *columns, id owner)
   [content addSubview:bar];
   backButton = [self toolButton:nil glyph:@"back" x:10 width:28
                          action:@selector (back:) in:bar];
-  [backButton setToolTip:@"Back"];
+  [backButton setToolTip:NSLocalizedString(@"Back", nil)];
   forwardButton = [self toolButton:nil glyph:@"forward" x:38 width:28
                             action:@selector (forward:) in:bar];
-  [forwardButton setToolTip:@"Forward"];
+  [forwardButton setToolTip:NSLocalizedString(@"Forward", nil)];
   x = 82;
-  toolButtons = RETAIN (([NSDictionary dictionaryWithObjectsAndKeys:
-    [self toolButton:@"Featured" glyph:@"star" x:x width:96
-              action:@selector (showFeatured:) in:bar], @"Featured",
-    [self toolButton:@"Categories" glyph:@"grid" x:x + 102 width:108
-              action:@selector (showCategories:) in:bar], @"Categories",
-    [self toolButton:@"Installed" glyph:@"disk" x:x + 216 width:96
-              action:@selector (showInstalled:) in:bar], @"Installed",
-    [self toolButton:@"Updates" glyph:@"update" x:x + 318 width:92
-              action:@selector (showUpdates:) in:bar], @"Updates",
-    nil]));
+  {
+    /* Each button is as wide as its English one, or its title needs. */
+    NSString *names[] = { @"Featured", @"Categories", @"Installed", @"Updates" };
+    NSString *glyphs[] = { @"star", @"grid", @"disk", @"update" };
+    CGFloat widths[] = { 96, 108, 96, 92 };
+    SEL actions[] = { @selector (showFeatured:), @selector (showCategories:),
+                      @selector (showInstalled:), @selector (showUpdates:) };
+    NSDictionary *font = [NSDictionary dictionaryWithObject:
+                                         [NSFont systemFontOfSize:
+                                                   [NSFont systemFontSize]]
+                                                     forKey:NSFontAttributeName];
+    NSMutableDictionary *buttons = [NSMutableDictionary dictionary];
+    int i;
+
+    for (i = 0; i < 4; i++)
+      {
+        NSString *title = NSLocalizedString (names[i], nil);
+        CGFloat w = MAX (widths[i],
+                         ceil ([title sizeWithAttributes:font].width) + 44);
+
+        [buttons setObject:[self toolButton:title glyph:glyphs[i] x:x width:w
+                                     action:actions[i] in:bar]
+                    forKey:names[i]];
+        x += w + 6;
+      }
+    toolButtons = [buttons copy];
+  }
   searchField = AUTORELEASE ([[NSSearchField alloc]
                                initWithFrame:NSMakeRect (size.width - 230, 6,
                                                          220, 24)]);
-  [[searchField cell] setPlaceholderString:@"Search apps"];
+  [[searchField cell] setPlaceholderString:NSLocalizedString(@"Search apps", nil)];
   [[searchField cell] setSendsWholeSearchString:NO];
   [searchField setTarget:self];
   [searchField setAction:@selector (search:)];
@@ -1489,13 +1510,13 @@ SWTable (NSScrollView *scroll, NSArray *columns, id owner)
   else if ([view isEqual:@"Categories"])
     {
       shown = [self categoriesView:frame];
-      count = [NSString stringWithFormat:@"%lu categories",
+      count = [NSString stringWithFormat:NSLocalizedString(@"%lu categories", nil),
                         (unsigned long) [[catalog categories] count]];
     }
   else if ([view isEqual:@"Installed"])
     {
       shown = [self installedView:frame];
-      count = [NSString stringWithFormat:@"%lu installed",
+      count = [NSString stringWithFormat:NSLocalizedString(@"%lu installed", nil),
                         (unsigned long) [catalog installedCount]];
     }
   else if ([view isEqual:@"Updates"])
@@ -1506,13 +1527,13 @@ SWTable (NSScrollView *scroll, NSArray *columns, id owner)
   else if ([view isEqual:@"Libraries"])
     {
       shown = [self librariesView:frame];
-      count = [NSString stringWithFormat:@"%lu libraries",
+      count = [NSString stringWithFormat:NSLocalizedString(@"%lu libraries", nil),
                         (unsigned long) [[catalog libraries] count]];
     }
   else
     {
       shown = [self featuredView:frame];
-      count = [NSString stringWithFormat:@"%lu apps in the catalog",
+      count = [NSString stringWithFormat:NSLocalizedString(@"%lu apps in the catalog", nil),
                         (unsigned long) n];
     }
   [shown setAutoresizingMask:NSViewWidthSizable | NSViewHeightSizable];
@@ -1574,7 +1595,7 @@ SWTable (NSScrollView *scroll, NSArray *columns, id owner)
       [card setImage:[catalog iconForApp:app]];
       [card setTitle:[app objectForKey:@"Name"]];
       [card setSubtitle:SWCategoryLine (app)];
-      [card setNote:[catalog isInstalled:app] ? @"✓ Installed" : nil];
+      [card setNote:[catalog isInstalled:app] ? NSLocalizedString(@"✓ Installed", nil) : nil];
       [card setRepresentedObject:[app objectForKey:@"Identifier"]];
       [card setToolTip:[app objectForKey:@"Description"]];
       [card setTarget:self];
@@ -1603,8 +1624,8 @@ SWTable (NSScrollView *scroll, NSArray *columns, id owner)
                   style:SWCardCategory]);
 
       [tile setImage:SWCategoryIcon (name, 36)];
-      [tile setTitle:name];
-      [tile setSubtitle:[NSString stringWithFormat:@"%lu apps",
+      [tile setTitle:SWCategoryTitle (name)];
+      [tile setSubtitle:[NSString stringWithFormat:NSLocalizedString(@"%lu apps", nil),
                                   (unsigned long) [[catalog appsInCategory:name]
                                                     count]]];
       [tile setRepresentedObject:[@"category:" stringByAppendingString:name]];
@@ -1695,8 +1716,8 @@ SWFitBox (SWBoxView *box, CGFloat height)
       [iconView setEditable:NO];
       [panel addSubview:iconView];
       [panel addSubview:SWLabel (NSMakeRect (146, 20, inner - 170, 14),
-                                 [[NSString stringWithFormat:@"Featured · %@",
-                                            [hero objectForKey:@"Category"]]
+                                 [[NSString stringWithFormat:NSLocalizedString(@"Featured · %@", nil),
+                                            SWCategoryTitle ([hero objectForKey:@"Category"])]
                                    uppercaseString],
                                  SWBoldFont (10), SWSecondaryTextColor ())];
       [panel addSubview:SWLabel (NSMakeRect (146, 34, inner - 170, 34),
@@ -1708,7 +1729,7 @@ SWFitBox (SWBoxView *box, CGFloat height)
       [panel addSubview:label];
       heroH = MAX (142, NSMaxY ([label frame]) + 10 + 24 + 20);
       button = SWButton (NSMakeRect (146, NSMaxY ([label frame]) + 10, 110, 24),
-                         @"See Details", self, @selector (heroDetails:));
+                         NSLocalizedString(@"See Details", nil), self, @selector (heroDetails:));
       [[button cell] setRepresentedObject:[hero objectForKey:@"Identifier"]];
       [panel addSubview:button];
       for (i = 0; [heroes count] > 1 && i < [heroes count]; i++)
@@ -1722,7 +1743,7 @@ SWFitBox (SWBoxView *box, CGFloat height)
           [dot setState:(i == heroIndex % [heroes count]) ? NSOnState
                                                          : NSOffState];
           [dot setTag:(NSInteger) i];
-          [dot setToolTip:[NSString stringWithFormat:@"Show %@",
+          [dot setToolTip:[NSString stringWithFormat:NSLocalizedString(@"Show %@", nil),
                                     [[heroes objectAtIndex:i]
                                       objectForKey:@"Name"]]];
           [dot setTarget:self];
@@ -1734,19 +1755,19 @@ SWFitBox (SWBoxView *box, CGFloat height)
       y += heroH + 20;
     }
 
-  box = SWAddBox (doc, y, inner, @"New & Noteworthy", @"See All Apps",
+  box = SWAddBox (doc, y, inner, NSLocalizedString(@"New & Noteworthy", nil), NSLocalizedString(@"See All Apps", nil),
                   self, @selector (showAllApps:));
   h = [self addCards:picks to:box y:SWBoxHeading + 10 width:inner];
   SWFitBox (box, h);
   y += h + 18;
 
-  box = SWAddBox (doc, y, inner, @"Games", @"See All Games", self,
+  box = SWAddBox (doc, y, inner, NSLocalizedString(@"Games", nil), NSLocalizedString(@"See All Games", nil), self,
                   @selector (showGames:));
   h = [self addCards:games to:box y:SWBoxHeading + 10 width:inner];
   SWFitBox (box, h);
   y += h + 18;
 
-  box = SWAddBox (doc, y, inner, @"Browse by Category", nil, nil, NULL);
+  box = SWAddBox (doc, y, inner, NSLocalizedString(@"Browse by Category", nil), nil, nil, NULL);
   h = [self addTilesTo:box y:SWBoxHeading + 10 width:inner];
   SWFitBox (box, h + 8);
   y += h + 8 + 24;
@@ -1766,12 +1787,12 @@ SWFitBox (SWBoxView *box, CGFloat height)
                                                                 1000)]);
   SWBoxView *box;
 
-  [doc addSubview:SWLabel (NSMakeRect (SWPad, 16, 200, 24), @"Categories",
+  [doc addSubview:SWLabel (NSMakeRect (SWPad, 16, 200, 24), NSLocalizedString(@"Categories", nil),
                            SWBoldFont (18), SWTextColor ())];
   [doc addSubview:SWLabel (NSMakeRect (SWPad + 130, 22, inner - 130, 16),
-                           @"Each app's category, from the catalog",
+                           NSLocalizedString(@"Each app's category, from the catalog", nil),
                            SWFont (12), SWSecondaryTextColor ())];
-  box = SWAddBox (doc, 52, inner, @"Browse by Category", nil, nil, NULL);
+  box = SWAddBox (doc, 52, inner, NSLocalizedString(@"Browse by Category", nil), nil, nil, NULL);
   h = [self addTilesTo:box y:SWBoxHeading + 10 width:inner];
   SWFitBox (box, h + 8);
   [doc setFrame:NSMakeRect (0, 0, width, MAX (52 + h + 32, NSHeight (frame)))];
@@ -1793,11 +1814,11 @@ SWFitBox (SWBoxView *box, CGFloat height)
 - (NSString *)titleForRoute:(NSDictionary *)r
 {
   if ([r objectForKey:@"Search"] != nil)
-    return [NSString stringWithFormat:@"Results for “%@”",
+    return [NSString stringWithFormat:NSLocalizedString(@"Results for “%@”", nil),
                      [r objectForKey:@"Search"]];
   if ([r objectForKey:@"Category"] != nil)
-    return [r objectForKey:@"Category"];
-  return @"All Apps";
+    return SWCategoryTitle ([r objectForKey:@"Category"]);
+  return NSLocalizedString(@"All Apps", nil);
 }
 
 - (NSView *)listView:(NSRect)frame
@@ -1811,11 +1832,11 @@ SWFitBox (SWBoxView *box, CGFloat height)
 
   [split setVertical:NO];
   appTable = SWTable (top, [NSArray arrayWithObjects:
-                                      @"Name", @"Name",
+                                      @"Name", NBMark(@"Name"),
                                     [NSNumber numberWithFloat:width * 0.36],
-                                    @"Category", @"Category",
+                                    @"Category", NBMark(@"Category"),
                                     [NSNumber numberWithFloat:width * 0.26],
-                                    @"Repository", @"Source",
+                                    @"Repository", NBMark(@"Source"),
                                     [NSNumber numberWithFloat:width * 0.34],
                                     nil],
                       self);
@@ -1916,13 +1937,13 @@ SWFitBox (SWBoxView *box, CGFloat height)
       [glyph setImage:SWGlyph (@"grid", 40, SWLineColor ())];
       [glyph setEditable:NO];
       [doc addSubview:glyph];
-      text = [NSString stringWithFormat:@"%@ · %lu apps\n"
-                       @"Select an app to see its details.",
+      text = [NSString stringWithFormat:NSLocalizedString(@"%@ · %lu apps\n"
+                       @"Select an app to see its details.", nil),
                        [self titleForRoute:route],
                        (unsigned long) [listApps count]];
       if ([listApps count] == 0)
-        text = [NSString stringWithFormat:@"No apps match “%@”.\nTry a "
-                         @"shorter word, or a category like “games”.",
+        text = [NSString stringWithFormat:NSLocalizedString(@"No apps match “%@”.\nTry a "
+                         @"shorter word, or a category like “games”.", nil),
                          [route objectForKey:@"Search"]];
       [doc addSubview:SWWrappingLabel (NSMakeRect (20, size.height / 2,
                                                    size.width - 40, 34),
@@ -1980,7 +2001,7 @@ SWAddFact (NSView *view, CGFloat y, CGFloat width, NSString *label,
                            [app objectForKey:@"Name"], SWBoldFont (20),
                            SWTextColor ())];
   [doc addSubview:SWLabel (NSMakeRect (x, 44, mainW, 16),
-                           [NSString stringWithFormat:@"%@ · Application",
+                           [NSString stringWithFormat:NSLocalizedString(@"%@ · Application", nil),
                                      SWCategoryLine (app)],
                            SWFont (13), SWSecondaryTextColor ())];
   field = SWWrappingLabel (NSMakeRect (x, 68, MIN (mainW, 480), 16),
@@ -1997,27 +2018,27 @@ SWAddFact (NSView *view, CGFloat y, CGFloat width, NSString *label,
   if ([app objectForKey:@"RepositoryPath"] != nil)
     source = [NSString stringWithFormat:@"%@ / %@", source,
                        [app objectForKey:@"RepositoryPath"]];
-  fy = SWAddFact (facts, fy, factsW, @"Source", source, SWMonoFont (11.5));
+  fy = SWAddFact (facts, fy, factsW, NSLocalizedString(@"Source", nil), source, SWMonoFont (11.5));
   /* NextBSD's fork of someone else's app: credit whose work it is. */
   if ([app objectForKey:@"BasedOn"] != nil)
-    fy = SWAddFact (facts, fy, factsW, @"Based on",
+    fy = SWAddFact (facts, fy, factsW, NSLocalizedString(@"Based on", nil),
                     [app objectForKey:@"BasedOn"], nil);
   if ([[app objectForKey:@"Alternatives"] count] > 0)
-    fy = SWAddFact (facts, fy, factsW, @"Also at",
+    fy = SWAddFact (facts, fy, factsW, NSLocalizedString(@"Also at", nil),
                     [[app objectForKey:@"Alternatives"]
                       componentsJoinedByString:@", "], SWMonoFont (11.5));
-  fy = SWAddFact (facts, fy, factsW, @"Catalog",
+  fy = SWAddFact (facts, fy, factsW, NSLocalizedString(@"Catalog", nil),
                   SWListedInText ([app objectForKey:@"ListedIn"]), nil);
   if ([info objectForKey:@"Version"] != nil)
-    fy = SWAddFact (facts, fy, factsW, @"Version",
-                    [NSString stringWithFormat:@"%@ installed; installing "
-                              @"builds the latest source",
+    fy = SWAddFact (facts, fy, factsW, NSLocalizedString(@"Version", nil),
+                    [NSString stringWithFormat:NSLocalizedString(@"%@ installed; installing "
+                              @"builds the latest source", nil),
                               [info objectForKey:@"Version"]], nil);
   else
-    fy = SWAddFact (facts, fy, factsW, @"Version",
-                    @"Built from the latest source when installed", nil);
+    fy = SWAddFact (facts, fy, factsW, NSLocalizedString(@"Version", nil),
+                    NSLocalizedString(@"Built from the latest source when installed", nil), nil);
   if (info != nil)
-    fy = SWAddFact (facts, fy, factsW, @"Location",
+    fy = SWAddFact (facts, fy, factsW, NSLocalizedString(@"Location", nil),
                     [NSString stringWithFormat:@"%@   %@",
                               SWLocationName ([[info objectForKey:@"Location"]
                                                 intValue]),
@@ -2032,18 +2053,18 @@ SWAddFact (NSView *view, CGFloat y, CGFloat width, NSString *label,
                                       : [requires objectAtIndex:i]];
     }
   if ([names count] > 0)
-    fy = SWAddFact (facts, fy, factsW, @"Requires",
-                    [NSString stringWithFormat:@"%@ (built and installed "
-                              @"with it)",
+    fy = SWAddFact (facts, fy, factsW, NSLocalizedString(@"Requires", nil),
+                    [NSString stringWithFormat:NSLocalizedString(@"%@ (built and installed "
+                              @"with it)", nil),
                               [names componentsJoinedByString:@", "]], nil);
   if ([[app objectForKey:@"MakeArgs"] count] > 0)
-    fy = SWAddFact (facts, fy, factsW, @"Builds with",
-                    [NSString stringWithFormat:@"gmake %@",
+    fy = SWAddFact (facts, fy, factsW, NSLocalizedString(@"Builds with", nil),
+                    [NSString stringWithFormat:NSLocalizedString(@"gmake %@", nil),
                               [[app objectForKey:@"MakeArgs"]
                                 componentsJoinedByString:@" "]],
                     SWMonoFont (11.5));
-  fy = SWAddFact (facts, fy, factsW, @"Icon",
-                  [NSString stringWithFormat:@"From the repository: %@",
+  fy = SWAddFact (facts, fy, factsW, NSLocalizedString(@"Icon", nil),
+                  [NSString stringWithFormat:NSLocalizedString(@"From the repository: %@", nil),
                             [app objectForKey:@"IconSource"]], nil);
   [facts setFrame:NSMakeRect (x, y, factsW, fy + 6)];
   [doc addSubview:facts];
@@ -2082,12 +2103,12 @@ SWAddFact (NSView *view, CGFloat y, CGFloat width, NSString *label,
       [detailStep setAlignment:NSCenterTextAlignment];
       [view addSubview:detailStep];
       y += 60;
-      button = SWButton (NSMakeRect (x + 20, y, w - 40, 24), @"Show Log",
+      button = SWButton (NSMakeRect (x + 20, y, w - 40, 24), NSLocalizedString(@"Show Log", nil),
                          self, @selector (showLog:));
       [[button cell] setRepresentedObject:identifier];
       [view addSubview:button];
       button = SWButton (NSMakeRect (x + 20, y + 24 + SWButtonVGap, w - 40,
-                                     24), @"Cancel",
+                                     24), NSLocalizedString(@"Cancel", nil),
                          self, @selector (cancelInstall:));
       [[button cell] setRepresentedObject:identifier];
       [view addSubview:button];
@@ -2098,7 +2119,7 @@ SWAddFact (NSView *view, CGFloat y, CGFloat width, NSString *label,
     {
       SWLocation where = [[info objectForKey:@"Location"] intValue];
 
-      button = SWButton (NSMakeRect (x + 15, y, w - 30, 26), @"Open", self,
+      button = SWButton (NSMakeRect (x + 15, y, w - 30, 26), NSLocalizedString(@"Open", nil), self,
                          @selector (open:));
       [button setKeyEquivalent:@"\r"];
       [[button cell] setRepresentedObject:identifier];
@@ -2118,7 +2139,7 @@ SWAddFact (NSView *view, CGFloat y, CGFloat width, NSString *label,
          (nextbsd/apps-software#4). */
       if ([catalog canRemoveApp:app])
         {
-          button = SWButton (NSMakeRect (x + 15, y, w - 30, 24), @"Remove…",
+          button = SWButton (NSMakeRect (x + 15, y, w - 30, 24), NSLocalizedString(@"Remove…", nil),
                              self, @selector (remove:));
           [[button cell] setRepresentedObject:identifier];
           [view addSubview:button];
@@ -2131,13 +2152,13 @@ SWAddFact (NSView *view, CGFloat y, CGFloat width, NSString *label,
       NSPopUpButton *popup;
       int i;
 
-      button = SWButton (NSMakeRect (x + 15, y, w - 30, 26), @"Install", self,
+      button = SWButton (NSMakeRect (x + 15, y, w - 30, 26), NSLocalizedString(@"Install", nil), self,
                          @selector (install:));
       [button setKeyEquivalent:@"\r"];
       [[button cell] setRepresentedObject:identifier];
       [view addSubview:button];
       y += 32;
-      label = SWLabel (NSMakeRect (x, y, w, 16), @"Install for:", SWFont (11.5),
+      label = SWLabel (NSMakeRect (x, y, w, 16), NSLocalizedString(@"Install for:", nil), SWFont (11.5),
                        SWSecondaryTextColor ());
       [label setAlignment:NSCenterTextAlignment];
       [view addSubview:label];
@@ -2164,8 +2185,8 @@ SWAddFact (NSView *view, CGFloat y, CGFloat width, NSString *label,
       if (SWLocationNeedsAdmin (location))
         {
           label = SWWrappingLabel (NSMakeRect (x, y, w, 16),
-                                   @"For everyone: an administrator "
-                                   @"approves it.",
+                                   NSLocalizedString(@"For everyone: an administrator "
+                                   @"approves it.", nil),
                                    SWFont (11), SWSecondaryTextColor ());
           [label setAlignment:NSCenterTextAlignment];
           [view addSubview:label];
@@ -2184,7 +2205,7 @@ SWAddFact (NSView *view, CGFloat y, CGFloat width, NSString *label,
     }
   if (installer != nil)
     {
-      button = SWButton (NSMakeRect (x + 20, y, w - 40, 24), @"Show Log",
+      button = SWButton (NSMakeRect (x + 20, y, w - 40, 24), NSLocalizedString(@"Show Log", nil),
                          self, @selector (showLog:));
       [[button cell] setRepresentedObject:identifier];
       [view addSubview:button];
@@ -2238,14 +2259,14 @@ SWAddFact (NSView *view, CGFloat y, CGFloat width, NSString *label,
     if ([catalog isInstalled:[[catalog apps] objectAtIndex:i]])
       [list addObject:[[catalog apps] objectAtIndex:i]];
   ASSIGN (installedApps, list);
-  view = [self titledView:frame title:@"Installed"
+  view = [self titledView:frame title:NSLocalizedString(@"Installed", nil)
                  subtitle:[NSString stringWithFormat:
                                       SWLocationsOffered () > SWLocationNetwork
-                                      ? @"%lu catalog apps in your, this "
+                                      ? NSLocalizedString(@"%lu catalog apps in your, this "
                                         @"computer's and the network's "
-                                        @"Applications folders"
-                                      : @"%lu catalog apps in your and this "
-                                        @"computer's Applications folders",
+                                        @"Applications folders", nil)
+                                      : NSLocalizedString(@"%lu catalog apps in your and this "
+                                        @"computer's Applications folders", nil),
                                     (unsigned long) [list count]]
                      body:&body];
   b = [body bounds];
@@ -2253,26 +2274,26 @@ SWAddFact (NSView *view, CGFloat y, CGFloat width, NSString *label,
     {
       NSTextField *label = SWLabel (NSMakeRect (0, NSHeight (b) - 30,
                                                 NSWidth (b), 18),
-                                    @"Nothing from the catalog is installed "
-                                    @"yet.", SWFont (13),
+                                    NSLocalizedString(@"Nothing from the catalog is installed "
+                                    @"yet.", nil), SWFont (13),
                                     SWSecondaryTextColor ());
 
       [label setAutoresizingMask:NSViewMinYMargin | NSViewWidthSizable];
       [body addSubview:label];
       button = SWButton (NSMakeRect (0, NSHeight (b) - 62, 140, 24),
-                         @"Browse Featured", self, @selector (showFeatured:));
+                         NSLocalizedString(@"Browse Featured", nil), self, @selector (showFeatured:));
       [button setAutoresizingMask:NSViewMinYMargin];
       [body addSubview:button];
       return view;
     }
   scroll = SWScroll (NSMakeRect (0, 34, NSWidth (b), NSHeight (b) - 34));
   installedTable = SWTable (scroll, [NSArray arrayWithObjects:
-                                               @"Name", @"Name",
+                                               @"Name", NBMark(@"Name"),
                                              [NSNumber numberWithFloat:
                                                          NSWidth (b) * 0.34],
-                                             @"Version", @"Version",
+                                             @"Version", NBMark(@"Version"),
                                              [NSNumber numberWithFloat:90],
-                                             @"Location", @"Location",
+                                             @"Location", NBMark(@"Location"),
                                              [NSNumber numberWithFloat:
                                                          NSWidth (b) * 0.5],
                                              nil],
@@ -2285,18 +2306,18 @@ SWAddFact (NSView *view, CGFloat y, CGFloat width, NSString *label,
   [cell setEditable:NO];
   [name setDataCell:cell];
   [body addSubview:scroll];
-  button = SWButton (NSMakeRect (NSWidth (b) - 100, 0, 100, 24), @"Open",
+  button = SWButton (NSMakeRect (NSWidth (b) - 100, 0, 100, 24), NSLocalizedString(@"Open", nil),
                      self, @selector (openInstalled:));
   [button setAutoresizingMask:NSViewMinXMargin | NSViewMaxYMargin];
   [body addSubview:button];
   button = SWButton (NSMakeRect (NSWidth (b) - 100 - SWButtonGap - 128, 0,
                                  128, 24),
-                     @"Show in Store", self, @selector (showInstalledInStore:));
+                     NSLocalizedString(@"Show in Store", nil), self, @selector (showInstalledInStore:));
   [button setAutoresizingMask:NSViewMinXMargin | NSViewMaxYMargin];
   [body addSubview:button];
   button = SWButton (NSMakeRect (NSWidth (b) - 100 - 128 - 100
                                  - 2 * SWButtonGap, 0, 100, 24),
-                     @"Remove…", self, @selector (removeInstalled:));
+                     NSLocalizedString(@"Remove…", nil), self, @selector (removeInstalled:));
   [button setAutoresizingMask:NSViewMinXMargin | NSViewMaxYMargin];
   [body addSubview:button];
   return view;
@@ -2326,34 +2347,34 @@ SWAddFact (NSView *view, CGFloat y, CGFloat width, NSString *label,
     }
   ASSIGN (updateApps, list);
   if ([updates isChecking])
-    subtitle = @"Checking your apps' sources…";
+    subtitle = NSLocalizedString(@"Checking your apps' sources…", nil);
   else if ([updates lastChecked] == nil)
-    subtitle = @"Not checked yet";
+    subtitle = NSLocalizedString(@"Not checked yet", nil);
   else
-    subtitle = [NSString stringWithFormat:@"Checked at %@",
+    subtitle = [NSString stringWithFormat:NSLocalizedString(@"Checked at %@", nil),
                          [[updates lastChecked]
                            descriptionWithCalendarFormat:@"%H:%M"
                                                 timeZone:nil locale:nil]];
-  view = [self titledView:frame title:@"Updates" subtitle:subtitle
+  view = [self titledView:frame title:NSLocalizedString(@"Updates", nil) subtitle:subtitle
                      body:&body];
   b = [body bounds];
   footnote = unknown == 0 ? @""
     : [NSString stringWithFormat:
-                  unknown == 1 ? @"1 app couldn't be checked."
-                : @"%lu apps couldn't be checked.",
+                  unknown == 1 ? NSLocalizedString(@"1 app couldn't be checked.", nil)
+                : NSLocalizedString(@"%lu apps couldn't be checked.", nil),
                 (unsigned long) unknown];
   button = SWButton (NSMakeRect (NSWidth (b) - 120, 0, 120, 24),
-                     @"Check Now", self, @selector (checkForUpdates:));
+                     NSLocalizedString(@"Check Now", nil), self, @selector (checkForUpdates:));
   [button setEnabled:![updates isChecking]];
   [button setAutoresizingMask:NSViewMinXMargin | NSViewMaxYMargin];
   [body addSubview:button];
   if ([list count] == 0)
     {
       label = SWLabel (NSMakeRect (0, NSHeight (b) - 30, NSWidth (b), 18),
-                       [updates isChecking] ? @"Checking for updates…"
+                       [updates isChecking] ? NSLocalizedString(@"Checking for updates…", nil)
                        : ([updates lastChecked] == nil
-                          ? @"Updates haven't been checked yet."
-                          : @"Your apps are up to date."),
+                          ? NSLocalizedString(@"Updates haven't been checked yet.", nil)
+                          : NSLocalizedString(@"Your apps are up to date.", nil)),
                        SWFont (13), SWSecondaryTextColor ());
       [label setAutoresizingMask:NSViewMinYMargin | NSViewWidthSizable];
       [body addSubview:label];
@@ -2364,13 +2385,13 @@ SWAddFact (NSView *view, CGFloat y, CGFloat width, NSString *label,
     }
   scroll = SWScroll (NSMakeRect (0, 34, NSWidth (b), NSHeight (b) - 34));
   updatesTable = SWTable (scroll, [NSArray arrayWithObjects:
-                                             @"Name", @"Name",
+                                             @"Name", NBMark(@"Name"),
                                            [NSNumber numberWithFloat:
                                                        NSWidth (b) * 0.4],
-                                           @"Built", @"Installed",
+                                           @"Built", NBMark(@"Installed"),
                                            [NSNumber numberWithFloat:
                                                        NSWidth (b) * 0.22],
-                                           @"Newest", @"Available",
+                                           @"Newest", NBMark(@"Available"),
                                            [NSNumber numberWithFloat:
                                                        NSWidth (b) * 0.3],
                                            nil],
@@ -2384,20 +2405,20 @@ SWAddFact (NSView *view, CGFloat y, CGFloat width, NSString *label,
   [name setDataCell:cell];
   [body addSubview:scroll];
   button = SWButton (NSMakeRect (NSWidth (b) - 120 - SWButtonGap - 100, 0,
-                                 100, 24), @"Update",
+                                 100, 24), NSLocalizedString(@"Update", nil),
                      self, @selector (updateSelected:));
   [button setAutoresizingMask:NSViewMinXMargin | NSViewMaxYMargin];
   [body addSubview:button];
   button = SWButton (NSMakeRect (NSWidth (b) - 120 - 200
                                  - 2 * SWButtonGap, 0, 100, 24),
-                     @"Update All", self, @selector (updateAll:));
+                     NSLocalizedString(@"Update All", nil), self, @selector (updateAll:));
   [button setAutoresizingMask:NSViewMinXMargin | NSViewMaxYMargin];
   [body addSubview:button];
   [body addSubview:SWLabel (NSMakeRect (0, 4, NSWidth (b) - 320
                                         - 3 * SWButtonGap, 16),
                             [NSString stringWithFormat:
-                                        @"Updating builds the app again from "
-                                      @"its newest source. %@", footnote],
+                                        NSLocalizedString(@"Updating builds the app again from "
+                                      @"its newest source. %@", nil), footnote],
                             SWFont (11), SWSecondaryTextColor ())];
   return view;
 }
@@ -2408,21 +2429,21 @@ SWAddFact (NSView *view, CGFloat y, CGFloat width, NSString *label,
   NSScrollView *scroll;
   NSRect b;
 
-  view = [self titledView:frame title:@"Libraries"
-                 subtitle:@"Built and installed with the apps that need "
-                          @"them, in the same place"
+  view = [self titledView:frame title:NSLocalizedString(@"Libraries", nil)
+                 subtitle:NSLocalizedString(@"Built and installed with the apps that need "
+                          @"them, in the same place", nil)
                      body:&body];
   b = [body bounds];
   scroll = SWScroll (b);
   libraryTable = SWTable (scroll, [NSArray arrayWithObjects:
-                                             @"Name", @"Library",
+                                             @"Name", NBMark(@"Library"),
                                            [NSNumber numberWithFloat:110],
-                                           @"Description", @"Description",
+                                           @"Description", NBMark(@"Description"),
                                            [NSNumber numberWithFloat:
                                                        NSWidth (b) * 0.42],
-                                           @"Repository", @"Source",
+                                           @"Repository", NBMark(@"Source"),
                                            [NSNumber numberWithFloat:170],
-                                           @"UsedBy", @"Used by",
+                                           @"UsedBy", NSLocalizedString(@"Used by", nil),
                                            [NSNumber numberWithFloat:
                                                        NSWidth (b) * 0.2],
                                            nil],
@@ -2474,9 +2495,9 @@ SWAddFact (NSView *view, CGFloat y, CGFloat width, NSString *label,
 
   if (binary == nil)
     {
-      NSRunAlertPanel (@"Software",
-                       [NSString stringWithFormat:@"Couldn't find %@'s "
-                                 @"program in %@.", [app objectForKey:@"Name"],
+      NSRunAlertPanel (NSLocalizedString(@"Software", nil),
+                       [NSString stringWithFormat:NSLocalizedString(@"Couldn't find %@'s "
+                                 @"program in %@.", nil), [app objectForKey:@"Name"],
                                  [path stringByAbbreviatingWithTildeInPath]],
                        @"OK", nil, nil);
       return;
@@ -2513,8 +2534,8 @@ SWAddFact (NSView *view, CGFloat y, CGFloat width, NSString *label,
     }
   NS_HANDLER
     {
-      NSRunAlertPanel (@"Software",
-                       [NSString stringWithFormat:@"Couldn't open %@: %@",
+      NSRunAlertPanel (NSLocalizedString(@"Software", nil),
+                       [NSString stringWithFormat:NSLocalizedString(@"Couldn't open %@: %@", nil),
                                  [app objectForKey:@"Name"],
                                  [localException reason]],
                        @"OK", nil, nil);
@@ -2553,7 +2574,7 @@ SWAddFact (NSView *view, CGFloat y, CGFloat width, NSString *label,
       [[logPanel contentView] addSubview:scroll];
     }
   ASSIGN (logShown, identifier);
-  [logPanel setTitle:[NSString stringWithFormat:@"Install Log — %@",
+  [logPanel setTitle:[NSString stringWithFormat:NSLocalizedString(@"Install Log — %@", nil),
                                [app objectForKey:@"Name"]]];
   [logView setString:text != nil ? text : @""];
   [logView setFont:SWMonoFont (11)];
