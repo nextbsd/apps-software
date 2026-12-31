@@ -131,7 +131,7 @@
    "requires": [
     "webkit-engine",
     "webkit-framework",
-    "webkit-gstreamer-plugins"
+    "webkit-media-plugins"
    ]
   },
   {
@@ -1574,10 +1574,10 @@
    "universalMakeArgs": ["ENGINE_ARCH_DIR={cpu}-freebsd/ng-gnu-gnu"]
   },
   {
-   "id": "webkit-gstreamer-plugins",
-   "name": "WebKit GStreamer plugins",
+   "id": "webkit-media-plugins",
+   "name": "WebKit media plugins",
    "description": "Screen sharing, cameras and sound devices for WebKit through NextBSD's WindowServer, camerad and audiod",
-   "repo": "webkit-on-gnustep/gstreamer-plugins",
+   "repo": "webkit-on-gnustep/webkit-media-plugins",
    "universalMakeArgs": ["PLUGINS_TARGET=nextbsd-{arch}", "PLUGINS_ARCH_DIR={cpu}-freebsd"]
   }
  ]

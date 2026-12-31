@@ -203,7 +203,7 @@
 			<array>
 				<string>webkit-engine</string>
 				<string>webkit-framework</string>
-				<string>webkit-gstreamer-plugins</string>
+				<string>webkit-media-plugins</string>
 			</array>
 			<key>Icon</key>
 			<string>browser.tiff</string>
@@ -1977,15 +1977,15 @@
 		</dict>
 		<dict>
 			<key>Identifier</key>
-			<string>webkit-gstreamer-plugins</string>
+			<string>webkit-media-plugins</string>
 			<key>Name</key>
-			<string>WebKit GStreamer plugins</string>
+			<string>WebKit media plugins</string>
 			<key>Description</key>
 			<string>Screen sharing, cameras and sound devices for WebKit through NextBSD's WindowServer, camerad and audiod</string>
 			<key>Repository</key>
-			<string>webkit-on-gnustep/gstreamer-plugins</string>
+			<string>webkit-on-gnustep/webkit-media-plugins</string>
 			<key>GitURL</key>
-			<string>https://github.com/webkit-on-gnustep/gstreamer-plugins</string>
+			<string>https://github.com/webkit-on-gnustep/webkit-media-plugins</string>
 			<key>UniversalMakeArgs</key>
 			<array>
 				<string>PLUGINS_TARGET=nextbsd-{arch}</string>
